@@ -1,0 +1,9 @@
+{"v": 1, "at": "2026-12-02T01:04:11-07:00", "session": "5e550001", "sid": "5e550001-0000-4000-8000-000000000001", "event": "prompt", "state": "running", "task": null}
+{"v": 1, "at": "2026-12-02T01:04:40-07:00", "session": "5e550001", "sid": "5e550001-0000-4000-8000-000000000001", "event": "end", "state": "gone"}
+{"v": 1, "at": "2026-12-02T01:04:41-07:00", "session": "5e550002", "sid": "5e550002-0000-4000-8000-000000000002", "event": "prompt", "state": "running", "task": "T1"}
+{"v": 1, "at": "2026-12-02T01:05:00-07:00", "session": "5e550002", "sid": "5e550002-0000-4000-8000-000000000002", "event": "block", "state": "waiting", "task": "T1", "expect_by": "2026-12-02T17:00:00-07:00", "waiting_on": "who", "pointer": "pointer", "ask": "A1", "background": 0}
+{"v": 1, "at": "2026-12-02T01:05:00-07:00", "session": "5e550002", "sid": "5e550002-0000-4000-8000-000000000002", "event": "end", "state": "gone"}
+{"v": 1, "at": "2026-12-02T01:05:03-07:00", "session": "5e550003", "sid": "5e550003-0000-4000-8000-000000000003", "event": "prompt", "state": "running", "task": "T1"}
+{"v": 1, "at": "2026-12-02T01:05:03-07:00", "session": "5e550003", "sid": "5e550003-0000-4000-8000-000000000003", "event": "told", "about": "answer", "ref": "A1", "answer": "87e4e789100519f8b16318cfb9322bbe6eaa2498238662a24d374cc2c8417ac2", "mac": "c5c6fbc19f8238548cd4afce2f2a806ae145d134d5ce900c1d532a71ffc31ad8"}
+{"v": 1, "at": "2026-12-02T01:05:29-07:00", "session": "5e550003", "sid": "5e550003-0000-4000-8000-000000000003", "event": "block", "state": "returned", "task": "T1", "expect_by": null, "waiting_on": null, "pointer": "pointer", "ask": null, "background": 0}
+{"v": 1, "at": "2026-12-02T01:05:29-07:00", "session": "5e550003", "sid": "5e550003-0000-4000-8000-000000000003", "event": "end", "state": "gone"}

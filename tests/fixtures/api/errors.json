@@ -1,0 +1,20 @@
+{
+  "about": "Every refusal the server gives: its fixed code and its status. The body is {\"ok\": false, \"error\": <code>} and nothing else.",
+  "not-signed-in": 401,
+  "bad-host": 403,
+  "bad-origin": 403,
+  "not-found": 404,
+  "bad-method": 405,
+  "too-large": 413,
+  "bad-request": 400,
+  "unknown-id": 404,
+  "not-allowed": 403,
+  "paused": 409,
+  "off": 409,
+  "busy": 503,
+  "failed": 500,
+  "bad-pref": 400,
+  "prefs-full": 409,
+  "newer": 409,
+  "has-open-question": 409
+}

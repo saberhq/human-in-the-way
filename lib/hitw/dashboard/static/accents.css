@@ -1,0 +1,13 @@
+/* The dashboard's one accent, by name: a light block and a dark block each, on the page or on any element that names one. To add one, copy a pair, rename it, and add the name to ACCENTS in config.py and kit.js. */
+:root,[data-accent="carmine"]{--accent:#A62B4D;--accent-strong:#8A2240;--accent-wash:#F7E4EA}
+[data-theme="dark"],[data-theme="dark"][data-accent="carmine"],[data-theme="dark"] [data-accent="carmine"]{--accent:#EC7A90;--accent-strong:#F59AAC;--accent-wash:#352430}
+[data-accent="vermillion"]{--accent:#A94A00;--accent-strong:#873C00;--accent-wash:#F7E9DE}
+[data-theme="dark"][data-accent="vermillion"],[data-theme="dark"] [data-accent="vermillion"]{--accent:#F08A3E;--accent-strong:#FFA057;--accent-wash:#37312C}
+[data-accent="ochre"]{--accent:#855C00;--accent-strong:#6B4A00;--accent-wash:#F3EAD6}
+[data-theme="dark"][data-accent="ochre"],[data-theme="dark"] [data-accent="ochre"]{--accent:#E9B949;--accent-strong:#F5CD70;--accent-wash:#33301F}
+[data-accent="green"]{--accent:#00734F;--accent-strong:#005C3F;--accent-wash:#E0EFE6}
+[data-theme="dark"][data-accent="green"],[data-theme="dark"] [data-accent="green"]{--accent:#5DC290;--accent-strong:#80D4A9;--accent-wash:#22302A}
+[data-accent="teal"]{--accent:#006D8F;--accent-strong:#005873;--accent-wash:#DEEDF2}
+[data-theme="dark"][data-accent="teal"],[data-theme="dark"] [data-accent="teal"]{--accent:#5FC9E3;--accent-strong:#86DAEE;--accent-wash:#1F3036}
+[data-accent="indigo"]{--accent:#554E9B;--accent-strong:#443E80;--accent-wash:#E8E6F4}
+[data-theme="dark"][data-accent="indigo"],[data-theme="dark"] [data-accent="indigo"]{--accent:#A39BEF;--accent-strong:#BDB7F5;--accent-wash:#2B2A3D}

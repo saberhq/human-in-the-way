@@ -1,0 +1,63 @@
+#!/bin/sh
+# The command-line tool's launcher. It finds the plugin's folder from its own
+# location, because Claude Code's plugin variables are absent in the Bash tool.
+
+# The first executable plain file of that name in PATH's absolute folders; an empty or relative entry is skipped,
+# so no program of the current folder runs.
+find_program() {
+  IFS=:
+  set -f
+  for entry in $PATH; do
+    case $entry in
+      /*) if [ -f "$entry/$1" ] && [ -x "$entry/$1" ]; then printf '%s\n' "$entry/$1"; return 0; fi ;;
+    esac
+  done
+  return 1
+}
+
+# Under the login service (`--service` among the arguments) every refusal of this launcher exits 0, so that the
+# system does not start it again and again.
+fail=1
+for arg in "$@"; do
+  [ "$arg" = --service ] && fail=0
+done
+
+self=$0
+hops=0
+while [ -L "$self" ] && [ "$hops" -lt 8 ]; do
+  readlink=$(find_program readlink) || break
+  link=$("$readlink" "$self") || break
+  case $link in
+    /*) self=$link ;;
+    *) case $self in
+         */*) self=${self%/*}/$link ;;
+         *) self=$link ;;
+       esac ;;
+  esac
+  hops=$((hops + 1))
+done
+
+case $self in
+  */*) dir=${self%/*} ;;
+  *) dir=. ;;
+esac
+here=$(CDPATH= cd -- "$dir" 2>/dev/null && pwd -P) || {
+  echo "hitw: cannot find its own folder" >&2
+  exit $fail
+}
+root=${here%/*}
+
+py=$(find_program python3) || {
+  echo "hitw: needs python3 (3.9 or later) in an absolute folder of the path" >&2
+  exit $fail
+}
+# On macOS, /usr/bin/python3 without the developer tools only opens an install dialog.
+if [ "$py" = /usr/bin/python3 ] && [ "$(/usr/bin/uname -s 2>/dev/null)" = Darwin ]; then
+  /usr/bin/xcode-select -p >/dev/null 2>&1 || {
+    echo "hitw: /usr/bin/python3 is the macOS placeholder; install Python 3.9 or later" >&2
+    exit $fail
+  }
+fi
+
+# -I: ignore PYTHONPATH, the user's own packages and the current folder.
+exec "$py" -I "$root/lib/hitw_main.py" "$@"

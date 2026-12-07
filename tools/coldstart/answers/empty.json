@@ -1,0 +1,11 @@
+{
+  "start": "empty",
+  "reader_answer": 2,
+  "rules_file": "CLAUDE.md",
+  "taken": ["rules", "tasks", "ideas"],
+  "folders_travel": true,
+  "copy_todo": false,
+  "todo": null,
+  "planted": null,
+  "contradiction": null
+}

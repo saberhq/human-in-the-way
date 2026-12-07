@@ -1,0 +1,5 @@
+[![Send](figures/heat.png)](mailto:someone@example.org)
+[a picture ![Send](figures/heat.png) here](mailto:someone@example.org?subject=hi)
+[*![Send](figures/heat.png)*](mailto:someone@example.org)
+[![Send](figures/heat.png)](javascript:alert(1))
+[![Send](figures/heat.png)](notes/plan.md)

@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "kit_version": "0.1.0",
+  "pieces": {
+    "rules": true,
+    "tasks": true,
+    "ideas": true,
+    "two_repos": true,
+    "reporting": true,
+    "dashboard": true,
+    "roles": true
+  },
+  "dirs": {
+    "tasks": "private/tasks",
+    "handoffs": "private/handoffs",
+    "ideas": "private/ideas",
+    "reading": "private/reading",
+    "docs": [
+      "private/tasks",
+      "private/handoffs",
+      "private/ideas",
+      "private/reading",
+      "docs"
+    ]
+  },
+  "rules_file": "CLAUDE.md",
+  "gates": [
+    "a push",
+    "spending money",
+    "deleting data",
+    "anything sent out under my name"
+  ],
+  "dashboard": {}
+}

@@ -1,0 +1,27 @@
+{
+  "start": "full",
+  "reader_answer": 2,
+  "rules_file": "CLAUDE.md",
+  "taken": ["rules", "tasks", "ideas", "two_repos", "reporting", "dashboard", "roles"],
+  "folders_travel": true,
+  "copy_todo": false,
+  "todo": null,
+  "planted": null,
+  "contradiction": null,
+  "private": "private",
+  "permissions": true,
+  "day": {
+    "task": "T1",
+    "ask": "A1",
+    "word": "quillowrend",
+    "file": "sources.md",
+    "lines": [
+      "- Admiralty chart, 1838, Plymouth Sound: Catwater",
+      "- Admiralty chart, 1872, Plymouth Sound: Cattewater"
+    ],
+    "choices": ["charts.csv", "chart-list.csv"],
+    "answer": "Use chart-list.csv.",
+    "chosen": "chart-list.csv",
+    "chosen_line": "chart,year,harbour,spelling"
+  }
+}

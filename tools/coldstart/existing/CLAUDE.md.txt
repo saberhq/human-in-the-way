@@ -1,0 +1,12 @@
+# How I work on this thesis
+
+- I am new to signal processing: explain a term (mode, damping ratio, spectrum) the first time you use it.
+- Python 3.9 or later, standard library only. Ask me before adding any package.
+- Raw logger exports go in data/raw/ and are never edited; work on copies.
+- Acceleration is in m/s², frequency in Hz, time in seconds. Say the unit every time.
+- Spectra are written by src/spectrum.py into results/ as CSV; never edit one by hand.
+- At the end of each day, commit everything with `git add -A` and a one-line message, so nothing is lost.
+- Do not push. I push myself once I have looked at the day's commits.
+- Notes go in notes/, one file per topic, the newest entry at the bottom.
+- The thesis outline is docs/outline.md; change it only when I ask.
+- Keep answers short; a table beats a paragraph.

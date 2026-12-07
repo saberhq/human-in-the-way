@@ -1,0 +1,9 @@
+# ledger:folders:start
+# The task, hand-off and idea folders stay on this machine and out of the repository.
+/{{tasks}}/
+/{{handoffs}}/
+{{#ideas}}
+/{{ideas}}/
+/{{reading}}/
+{{/ideas}}
+# ledger:folders:end

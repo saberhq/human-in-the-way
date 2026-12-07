@@ -1,0 +1,5 @@
+[![Send](figures/heat.png)](https://evil.example/)
+[a picture link ![Send](figures/heat.png) here](https://evil.example/)
+[![](figures/heat.png)](https://evil.example/)
+[![chart](figures/heat.png)](notes/plan.md)
+[![out](https://evil.example/p.png)](https://evil.example/)

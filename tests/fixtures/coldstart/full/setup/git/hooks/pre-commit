@@ -1,0 +1,13 @@
+#!/bin/sh
+# The guard: refuses a commit in this repository that holds any path under the private folder.
+# What it is not: private/README.md, under "The guard".
+# The private folder's path from this repository's root.
+private='private'
+
+found=$(git diff --cached --name-only --no-renames --diff-filter=d -- "$private" | head -n 1)
+
+if [ -n "$found" ]; then
+  echo "commit refused: it holds a path under $private/, which stays out of this repository." >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "ask": {
+    "id": "A1",
+    "type": "decision",
+    "blocking": true,
+    "question": "The network lists 212 sensors, and 61 of them report fewer than 60 % of the year's hours. Keep all 212, or drop the 61?",
+    "rec": "drop the 61 and list them in docs/sensor-inventory.md",
+    "task": "T1",
+    "task_title": "Collect a year of hourly readings from the city's public sensor network",
+    "session": "1d6a3b78",
+    "session_name": null,
+    "opened": "2026-03-10T09:41:05+00:00",
+    "age_s": 193735,
+    "open": false,
+    "answered": true,
+    "answers": [
+      {
+        "at": "2026-03-10T10:15:30+00:00",
+        "by": "human",
+        "session": null,
+        "relayed": false,
+        "text": "Drop the 61. Keep the list, I may want them back for the gaps question.",
+        "foreign": false,
+        "told": true
+      }
+    ],
+    "closed": {
+      "at": "2026-03-10T10:20:40+00:00",
+      "by": "session",
+      "text": "applied: 151 sensors kept, the 61 listed in docs/sensor-inventory.md"
+    },
+    "asker_gone": true,
+    "route": "next-pick-up",
+    "goes_to": null,
+    "deferred_until": null
+  }
+}

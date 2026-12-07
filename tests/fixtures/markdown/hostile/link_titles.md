@@ -1,0 +1,6 @@
+[a](https://ok.example "double \" quote <and> angle")
+[b](https://ok.example 'single \' quote <and> angle')
+[c](https://ok.example (paren "quote" <angle>))
+[d](notes/plan.md "\"><script>alert(1)</script>")
+[e](mailto:someone@example.org "\" onclick=\"x")
+[f](https://ok.example "unclosed title)

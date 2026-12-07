@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "doc": {
+    "path": "docs/sensor-drift.md",
+    "kind": "doc",
+    "title": "Drift, gaps and sun: the cleaning rules",
+    "html": "<h1 id=\"md-drift-gaps-and-sun-the-cleaning-rules\">Drift, gaps and sun: the cleaning rules <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-drift-gaps-and-sun-the-cleaning-rules\" aria-label=\"Link to this heading\">#</a></h1>\n<p>Cheap sensors go wrong in a few known ways. This page holds one written rule for each, numbered, with\nwhat each rule removed. It belongs to <a class=\"d-ref\" href=\"#/task/T3\">T3</a>, and every rule is written here before it is run.</p>\n<h2 id=\"md-1-what-can-go-wrong\">1. What can go wrong <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-1-what-can-go-wrong\" aria-label=\"Link to this heading\">#</a></h2>\n<ul>\n<li>Drift: a sensor&#x27;s reading wanders slowly away from the truth over weeks, as its parts age.</li>\n<li>Gaps: a sensor stops reporting for hours or days, after a power cut or a lost connection.</li>\n<li>Sun: a shield in direct afternoon sun warms up and passes that heat to the thermometer inside.</li>\n<li>Height: a sensor near the pavement sits in warmer air than one on a lamp-post arm.</li>\n</ul>\n<h2 id=\"md-2-drift\">2. Drift <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-2-drift\" aria-label=\"Link to this heading\">#</a></h2>\n<p>For each sensor and each night, take the lowest hourly reading between 00:00 and 06:00: the nightly\nminimum. At that hour the sun is down and the air is most even across the city, so neighbours should\nagree. Subtract the mean nightly minimum of the sensor&#x27;s three nearest neighbours. If that difference\nmoves by more than 0.8 °C over any 30 days, flag the sensor from the night the move starts, and drop its\nreadings from then on.</p>\n<p>Three neighbours, not one, so that a neighbour that is itself drifting is outvoted. 0.8 °C is above the\n0.5 °C drift seen in the bench test of <a class=\"d-ref\" href=\"#/doc/reading/2026-03-07-low-cost-sensor-bias.md\">reading/2026-03-07-low-cost-sensor-bias.md</a>, and a real change in a\nblock, such as a new building, takes longer than 30 days to show.</p>\n<p>Tried on the 46 sensors of the central district in July, it flagged 2: N-031 and N-118. It has not been\nrun on all 151 kept sensors yet (<a class=\"d-ref\" href=\"#/ask/A3\">A3</a>).</p>\n<h2 id=\"md-3-gaps\">3. Gaps <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-3-gaps\" aria-label=\"Link to this heading\">#</a></h2>\n<p>An afternoon (13:00 to 17:00) counts only when at least 4 of its 5 hourly readings are there, and a night\n(00:00 to 06:00) only when at least 5 of its 7. A sensor with fewer than 20 usable July afternoons is left\nout of the fit: in July that is 3 sensors.</p>\n<h2 id=\"md-4-sun-on-the-mount\">4. Sun on the mount <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-4-sun-on-the-mount\" aria-label=\"Link to this heading\">#</a></h2>\n<p>Nine of the 32 kept wall sensors face south. On clear afternoons they read up to 2.1 °C above their shaded\nneighbours within 200 m; on cloudy afternoons they agree within 0.3 °C. <a class=\"d-ref\" href=\"#/ask/A7\">A7</a> asks whether to drop them or\nkeep them with a correction fitted from their shaded neighbours. Dropping is the recommendation: a\ncorrection fitted from the neighbours would lean on the very effect the project measures.</p>\n<h2 id=\"md-5-mounting-height\">5. Mounting height <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-5-mounting-height\" aria-label=\"Link to this heading\">#</a></h2>\n<p>Kept on 2026-03-11 (<a class=\"d-ref\" href=\"#/idea/sensor-height-bias\">[[sensor-height-bias]]</a>): on summer afternoons, 0.4 °C is subtracted from every reading\nof the 42 kept sensors mounted below 3 m. Nights are left as they are, because the pairs showed no gap\nafter dark.</p>\n<h2 id=\"md-6-what-each-rule-removed\">6. What each rule removed <a class=\"d-self\" href=\"#/doc/docs/sensor-drift.md#md-6-what-each-rule-removed\" aria-label=\"Link to this heading\">#</a></h2>\n<div class=\"d-table\" tabindex=\"0\" role=\"region\" aria-label=\"Table\"><table>\n<thead>\n<tr><th>rule</th><th class=\"d-right\">sensors affected in July</th><th>what happens to them</th></tr>\n</thead>\n<tbody>\n<tr><td>2, drift</td><td class=\"d-right\">2 of the 46 tried</td><td>readings dropped from the night the move starts</td></tr>\n<tr><td>3, gaps</td><td class=\"d-right\">3</td><td>left out of the fit</td></tr>\n<tr><td>4, sun</td><td class=\"d-right\">9</td><td>waiting on <a class=\"d-ref\" href=\"#/ask/A7\">A7</a></td></tr>\n<tr><td>5, height</td><td class=\"d-right\">42</td><td>0.4 °C subtracted on afternoons</td></tr>\n</tbody>\n</table></div>",
+    "headings": [
+      {
+        "level": 2,
+        "text": "1. What can go wrong",
+        "anchor": "md-1-what-can-go-wrong"
+      },
+      {
+        "level": 2,
+        "text": "2. Drift",
+        "anchor": "md-2-drift"
+      },
+      {
+        "level": 2,
+        "text": "3. Gaps",
+        "anchor": "md-3-gaps"
+      },
+      {
+        "level": 2,
+        "text": "4. Sun on the mount",
+        "anchor": "md-4-sun-on-the-mount"
+      },
+      {
+        "level": 2,
+        "text": "5. Mounting height",
+        "anchor": "md-5-mounting-height"
+      },
+      {
+        "level": 2,
+        "text": "6. What each rule removed",
+        "anchor": "md-6-what-each-rule-removed"
+      }
+    ],
+    "entries": [],
+    "plain_text": false,
+    "trimmed": false,
+    "problem": null,
+    "lines": 54
+  }
+}

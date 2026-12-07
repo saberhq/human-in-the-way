@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "id": "tasks",
+  "order": 2,
+  "name": "Tasks and hand-offs",
+  "purpose": "Each piece of work becomes a file with a permanent id, a plain-words summary, a next step and a log, so that a new session reads the file and not your memory. A session that stops in the middle of a task leaves a one-page hand-off for the next one.",
+  "question": "Tasks and hand-offs, each one a file in a folder of its own?",
+  "usual": true,
+  "needs_plugin": false,
+  "needs_git": false,
+  "needs": [],
+  "choices": [
+    {
+      "key": "dirs.tasks",
+      "question": "Which folder should hold the tasks?",
+      "default": "tasks"
+    },
+    {
+      "key": "dirs.handoffs",
+      "question": "Which folder should hold the hand-offs?",
+      "default": "handoffs"
+    },
+    {
+      "key": "copy_todo",
+      "question": "Copy each item of the to-do list found here into a task file of its own, leaving the list as it is?",
+      "default": false
+    },
+    {
+      "key": "folders_travel",
+      "question": "Do the task, hand-off and idea folders travel with the repository, or stay on this machine and out of it?",
+      "default": true
+    }
+  ],
+  "adds": [
+    {
+      "kind": "file",
+      "to": "{tasks}/README.md",
+      "from": "templates/tasks/README.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{tasks}/TEMPLATE.md",
+      "from": "templates/tasks/TEMPLATE.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{tasks}/T1.md",
+      "from": "templates/tasks/first-task.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{handoffs}/README.md",
+      "from": "templates/handoffs/README.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{handoffs}/TEMPLATE.md",
+      "from": "templates/handoffs/TEMPLATE.md",
+      "marker": null
+    },
+    {
+      "kind": "block",
+      "to": ".gitignore",
+      "from": "templates/tasks/gitignore-folders.txt",
+      "marker": "folders"
+    }
+  ],
+  "cannot_undo": [
+    "No task or hand-off is ever deleted, the first task and the copies of a to-do list included. A README or TEMPLATE.md goes only while it is byte for byte the kit's template as setup wrote it, and a folder only when it is recorded and empty.",
+    "The tool's remove leaves rules 3 and 10 in the rules block; a removal by an agent ends by writing the block again without them.",
+    "Without the folders block in .gitignore, folders that stayed out of the repository show as untracked again, so one careless git add could commit them.",
+    "An auto-compact window (autoCompactWindow) the person set stays as it is: it is their own setting, as the transcript one is."
+  ]
+}

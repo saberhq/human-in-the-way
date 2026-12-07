@@ -1,0 +1,192 @@
+{
+  "v": 1,
+  "folder": "tasks",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Collect a year of hourly readings from the city's public sensor network",
+      "type": "ops",
+      "status": "open",
+      "priority": "p1",
+      "parent": null,
+      "hold": "",
+      "opened": "2026-03-02",
+      "retired": "",
+      "lede": "Download one year of hourly air temperature from every sensor in the city's open network, and keep a list of what each sensor is and where it sits.",
+      "path": "tasks/T1.md",
+      "owner": null,
+      "owner_name": null,
+      "owner_state": null,
+      "co_owners": [],
+      "asks": [
+        "A2"
+      ],
+      "ideas": [
+        "citizen-sensors"
+      ],
+      "problems": []
+    },
+    {
+      "id": "T2",
+      "title": "Map tree canopy for every block from the city's tree inventory",
+      "type": "build",
+      "status": "open",
+      "priority": "p1",
+      "parent": null,
+      "hold": "",
+      "opened": "2026-03-02",
+      "retired": "",
+      "lede": "Turn the city's open tree inventory into one number per block: the share of the block that sits under a tree's crown.",
+      "path": "tasks/T2.md",
+      "owner": null,
+      "owner_name": null,
+      "owner_state": null,
+      "co_owners": [],
+      "asks": [
+        "A5"
+      ],
+      "ideas": [],
+      "problems": []
+    },
+    {
+      "id": "T3",
+      "title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+      "type": "review",
+      "status": "open",
+      "priority": "p1",
+      "parent": null,
+      "hold": "",
+      "opened": "2026-03-04",
+      "retired": "",
+      "lede": "Find the readings that cannot be trusted and decide, with a written rule for each kind, which ones stay.",
+      "path": "tasks/T3.md",
+      "owner": "3f9a1c2e",
+      "owner_name": null,
+      "owner_state": "waiting",
+      "co_owners": [],
+      "asks": [
+        "A3",
+        "A7"
+      ],
+      "ideas": [
+        "sensor-height-bias"
+      ],
+      "problems": []
+    },
+    {
+      "id": "T4",
+      "title": "Pair each sensor with the canopy share of its own block",
+      "type": "build",
+      "status": "open",
+      "priority": "p2",
+      "parent": null,
+      "hold": "blocked",
+      "opened": "2026-03-05",
+      "retired": "",
+      "lede": "Join the cleaned sensors to the canopy map, and flag every sensor that stands on the edge of two blocks.",
+      "path": "tasks/T4.md",
+      "owner": null,
+      "owner_name": null,
+      "owner_state": null,
+      "co_owners": [],
+      "asks": [],
+      "ideas": [
+        "block-size-normalisation"
+      ],
+      "problems": []
+    },
+    {
+      "id": "T5",
+      "title": "Fit the cooling effect: afternoon temperature against canopy share",
+      "type": "measure",
+      "status": "open",
+      "priority": "p2",
+      "parent": null,
+      "hold": "",
+      "opened": "2026-03-06",
+      "retired": "",
+      "lede": "Estimate how much cooler a block's summer afternoons are for every ten points of canopy share, with an honest interval.",
+      "path": "tasks/T5.md",
+      "owner": "8b2d4f60",
+      "owner_name": "the fit",
+      "owner_state": "running",
+      "co_owners": [],
+      "asks": [
+        "A6"
+      ],
+      "ideas": [
+        "night-cooling-differs",
+        "paved-share-instead"
+      ],
+      "problems": []
+    },
+    {
+      "id": "T6",
+      "title": "Check the effect against wind and distance to water",
+      "type": "measure",
+      "status": "open",
+      "priority": "p2",
+      "parent": "T5",
+      "hold": "",
+      "opened": "2026-03-09",
+      "retired": "",
+      "lede": "Test whether the tree effect is still there once wind and the distance to the river are in the model.",
+      "path": "tasks/T6.md",
+      "owner": "e05b7d92",
+      "owner_name": null,
+      "owner_state": "idle",
+      "co_owners": [],
+      "asks": [
+        "A4"
+      ],
+      "ideas": [
+        "irrigated-lawns-confound"
+      ],
+      "problems": []
+    },
+    {
+      "id": "T7",
+      "title": "Write the methods note",
+      "type": "write",
+      "status": "open",
+      "priority": "p3",
+      "parent": null,
+      "hold": "later",
+      "opened": "2026-03-09",
+      "retired": "",
+      "lede": "Four pages on what was measured, how, and what could be wrong with it, for a reader who plans streets and does not fit models.",
+      "path": "tasks/T7.md",
+      "owner": null,
+      "owner_name": null,
+      "owner_state": null,
+      "co_owners": [],
+      "asks": [],
+      "ideas": [],
+      "problems": []
+    },
+    {
+      "id": "T8",
+      "title": "Try satellite surface temperature as a second source",
+      "type": "research",
+      "status": "retired",
+      "priority": "p3",
+      "parent": null,
+      "hold": "",
+      "opened": "2026-03-05",
+      "retired": "2026-03-11",
+      "lede": "Test whether the temperature a satellite sees can stand in for the sensors where there are none.",
+      "path": "tasks/T8.md",
+      "owner": null,
+      "owner_name": null,
+      "owner_state": null,
+      "co_owners": [],
+      "asks": [],
+      "ideas": [
+        "satellite-as-truth"
+      ],
+      "problems": []
+    }
+  ],
+  "next_task_id": "T9",
+  "problems": []
+}

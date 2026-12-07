@@ -1,0 +1,39 @@
+# human-in-the-way
+
+> A kit for one person who runs several Claude Code sessions on one large project of their own: each piece of work is a file a new session can read, each session ends its work with three lines that a hook files in a local ledger of questions, and one dashboard on the person's own machine shows what waits for them. The person's own agent adds it to a project by following SETUP.md, one piece at a time, only adding.
+
+Base URL: https://raw.githubusercontent.com/saberhq/human-in-the-way/main/
+
+Pieces 1 to 4 are plain files any agent can write; pieces 5 to 7 need Claude Code and the kit's plugin. The plugin reaches no host, sends no telemetry, and reads Claude Code's own files only where the person turns that on for its dashboard.
+
+## Setting a project up
+
+- [AGENTS.md](AGENTS.md): what an agent needs in its first read: what the kit is, what setup will and will not do, and where to go next
+- [SETUP.md](SETUP.md): the instructions an agent follows to set a project up, one question at a time, each with its default
+- [README.md](README.md): what the kit is, the story behind it, the one sentence that starts setup, the seven pieces and what it needs
+- [docs/install.md](docs/install.md): the demo, the two commands that install the plugin and the line that turns it on, what a person types day to day, updating and removing
+- [docs/updating.md](docs/updating.md): what the kit knows of its own version with no network, how to update it by hand, and Claude Code's switch for updates
+
+## The seven pieces
+
+- [docs/rules.md](docs/rules.md): the rules file, one marked block every session reads at its start
+- [docs/tasks-and-handoffs.md](docs/tasks-and-handoffs.md): tasks as files with permanent ids, and the hand-off a session leaves when it stops
+- [docs/ideas.md](docs/ideas.md): one file per idea for life, and reading notes
+- [docs/two-repositories.md](docs/two-repositories.md): a private repository inside the public one, with a guard on public commits
+- [docs/three-lines.md](docs/three-lines.md): the three lines' grammar, the seven hook events and the ledger of questions
+- [docs/dashboard.md](docs/dashboard.md): the local dashboard's four views, its settings (its title, its colour and this machine's three choices), and how an answer reaches a session
+- [docs/helpers-and-review.md](docs/helpers-and-review.md): the four helper roles and the review tiers
+
+## Safety
+
+- [SECURITY.md](SECURITY.md): who the kit is built to be safe against, every path it reads or writes, and what it cannot protect against
+
+## Optional
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): the checks to run and the rules a change keeps
+- [docs/why.md](docs/why.md): the reason behind each piece and each choice that runs through the kit, in short
+- [Human in the way](https://saberh.com/sidechain/posts/human-in-the-way/): the author's post on why the kit is set up this way; background for a person's questions, never part of setup
+- [docs/architecture.md](docs/architecture.md): each module of the code in one line, and where its tests live
+- [CHANGELOG.md](CHANGELOG.md): what each release holds
+- [CITATION.cff](CITATION.cff): how to cite the kit
+- [LICENSE](LICENSE): the MIT licence; the dashboard's Geist fonts, in lib/hitw/dashboard/static/fonts/, are under the SIL Open Font License 1.1, in their OFL.txt

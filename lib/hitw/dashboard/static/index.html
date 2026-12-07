@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="color-scheme" content="light dark">
+<title>Dashboard</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/static/icon-32.png">
+<link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="stylesheet" href="/static/accents.css">
+<link rel="stylesheet" href="/static/board.css">
+<link rel="stylesheet" href="/static/dbview.css">
+<link rel="stylesheet" href="/static/docview.css">
+<link rel="stylesheet" href="/static/settings.css">
+<script defer src="/static/kit.js"></script>
+<script defer src="/static/core.js"></script>
+<script defer src="/static/reader.js"></script>
+<script defer src="/static/dbview.js"></script>
+<script defer src="/static/docview.js"></script>
+<script defer src="/static/home.js"></script>
+<script defer src="/static/tasks.js"></script>
+<script defer src="/static/ideas.js"></script>
+<script defer src="/static/docs.js"></script>
+<script defer src="/static/lookup.js"></script>
+<script defer src="/static/settings.js"></script>
+<script defer src="/static/start.js"></script>
+</head>
+<body>
+<noscript><p>The dashboard needs JavaScript.</p></noscript>
+<header class="top"><div class="hin">
+<a class="wordmark" href="#board" id="mark"><span class="wm" id="mark-word"></span></a>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-board" aria-selected="true" aria-controls="view-board">Board</button>
+    <button class="tab" role="tab" id="tab-docs" aria-selected="false" aria-controls="view-docs">Docs</button>
+    <button class="tab" role="tab" id="tab-tasks" aria-selected="false" aria-controls="view-tasks">Tasks</button>
+    <button class="tab" role="tab" id="tab-ideas" aria-selected="false" aria-controls="view-ideas">Ideas</button>
+  </nav>
+  <span class="spacer"></span>
+  <div class="sync" id="sync"><span class="t" id="gen-clock">—</span><button class="rbtn" id="refresh" title="refresh now" aria-label="refresh now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.96 4.04"/><path d="M12.6 1.4v3.2H9.4"/></svg><span class="lamp" id="lamp" aria-hidden="true"></span></button></div>
+  <button class="tab gear" id="tab-settings" aria-selected="false" aria-controls="view-settings" title="settings" aria-label="settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.84 3.65L6.97 1.48L9.03 1.48L9.16 3.65L10.25 4.10L11.88 2.66L13.34 4.12L11.90 5.75L12.35 6.84L14.52 6.97L14.52 9.03L12.35 9.16L11.90 10.25L13.34 11.88L11.88 13.34L10.25 11.90L9.16 12.35L9.03 14.52L6.97 14.52L6.84 12.35L5.75 11.90L4.12 13.34L2.66 11.88L4.10 10.25L3.65 9.16L1.48 9.03L1.48 6.97L3.65 6.84L4.10 5.75L2.66 4.12L4.12 2.66L5.75 4.10Z"/><circle cx="8" cy="8" r="1.9"/></svg></button>
+  <button class="toggle" id="theme" role="switch" aria-checked="false" aria-label="dark theme" title="the dark theme"><span class="sw"><span class="knob"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.05 1.05M11.35 11.35l1.05 1.05M3.6 12.4l1.05-1.05M11.35 4.65l1.05-1.05"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.9 9.7A5.1 5.1 0 0 1 6.3 3.1a5.1 5.1 0 1 0 6.6 6.6z"/></svg></span></span></button>
+</div>
+<div class="lkrow"><div class="lk" id="lk">
+  <span class="lkh" title="press / to jump here">/</span>
+  <div class="lkhint" id="lk-hint" aria-hidden="true"><span class="h-task">T12</span><i>•</i><span class="h-ask">A7</span><i>•</i><span class="h-sess">0f3a9c21</span><i>•</i><span class="h-idea">[idea-slug]</span><i>•</i><span class="h-hand">t12-first-pass</span><i>•</i><span class="h-hand">docs/notes.md</span></div>
+  <div class="lkf"><input id="lk-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="look up an id: a task, a question, a session, an idea, a hand-off or a file"><div class="lkr" id="lk-res"></div></div>
+  <button class="lkc" id="lk-chev" title="open or shut the rest of it" aria-label="open the rest">▾</button><button class="lkx" id="lk-x" title="clear" aria-label="clear">✕</button>
+</div><div class="lkpop" id="lk-pop" hidden></div></div>
+</header>
+
+<div class="page">
+
+<div class="down" id="down">The dashboard does not answer; it may have stopped.</div>
+<div class="down" id="store-note" role="status"></div>
+
+<section id="view-board" role="tabpanel">
+<div class="hbar"><div class="hb-l"><span class="askchips" id="home-tids"></span></div><div class="hb-r"><span class="fk">in flight</span><span class="flt" id="home-flight"></span><span class="aside" id="home-aside"></span></div></div>
+<div class="home">
+  <div class="hrail">
+
+    <section class="panel" id="p-sessions">
+      <div class="rhead">
+        <div class="ph"><span class="label">Sessions</span><span class="aside" id="sessions-aside"></span></div>
+        <div id="sessions-top"></div>
+      </div>
+      <div class="cards" id="sessions-cards"></div>
+    </section>
+
+  </div>
+  <div class="hpane">
+  <div class="col" id="home-all">
+
+    <section class="panel fold" id="p-asks" data-fold="asks">
+      <div class="ph"><button class="foldall" data-foldall="asks" title="open or shut every question">&#8862;</button><span class="label">Needs you</span><span class="askchips" id="asks-chips"></span><span class="aside" id="asks-aside"></span></div>
+      <div class="rows" id="asks-rows"></div>
+    </section>
+
+    <section class="panel fold shut" id="p-flags" data-fold="flags">
+      <div class="ph"><span class="label">Flags</span><span class="aside" id="flags-aside"></span></div>
+      <div class="rows" id="flags-rows"></div>
+    </section>
+
+  </div>
+  <div class="col" id="home-one" hidden>
+    <section class="panel" id="p-one">
+      <div class="ph"><span class="onehd" id="one-head"></span><span class="aside" id="one-acts"></span></div>
+      <div id="one-asks"></div>
+      <div class="onelog" hidden>
+        <div class="sh"><span>log</span><span class="aside" id="log-aside"></span></div>
+        <div class="loghead" id="log-head"></div>
+        <div class="logfeed" id="log-feed"></div>
+      </div>
+    </section>
+  </div>
+  </div>
+</div>
+</section>
+
+<section id="view-tasks" role="tabpanel" hidden>
+  <section class="panel wide" id="p-tasks"></section>
+</section>
+<section id="view-ideas" role="tabpanel" hidden>
+  <section class="panel wide" id="p-ideas"></section>
+</section>
+
+<section id="view-docs" role="tabpanel" hidden><div id="docview"></div></section>
+<section id="view-settings" role="tabpanel" hidden>
+  <section class="panel wide" id="p-settings"></section>
+</section>
+
+</div>
+
+<footer class="foot" id="foot"><div class="fin" id="foot-in"></div></footer>
+
+<div class="tip" id="tip" aria-live="polite"></div>
+<div class="snzmenu" id="snzmenu" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<aside class="reader" id="reader" hidden aria-label="a file">
+  <div class="rh"><b id="reader-who">—</b><span class="dim" id="reader-when"></span><span class="spacer"></span><button class="btn" id="reader-close">close · esc</button></div>
+  <div class="rbody" id="reader-body"></div>
+</aside>
+</body>
+</html>

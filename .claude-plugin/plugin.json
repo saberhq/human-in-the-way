@@ -1,0 +1,31 @@
+{
+  "name": "human-in-the-way",
+  "version": "0.1.0",
+  "description": "For one person directing many Claude Code sessions: each session ends its work with a three-line report, a hook files it in a local ledger of questions, and a local dashboard shows what needs you. No network, no telemetry; it reads Claude Code's own files only where you turn that on.",
+  "author": {
+    "name": "Saber HQ",
+    "url": "https://github.com/saberhq"
+  },
+  "homepage": "https://github.com/saberhq/human-in-the-way",
+  "repository": "https://github.com/saberhq/human-in-the-way",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "workflow",
+    "tasks",
+    "status",
+    "hooks",
+    "dashboard",
+    "local",
+    "multi-session",
+    "parallel-sessions",
+    "human-in-the-loop",
+    "handoff",
+    "questions",
+    "project-management",
+    "no-telemetry"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

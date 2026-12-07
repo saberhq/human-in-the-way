@@ -1,0 +1,492 @@
+{
+  "v": 1,
+  "now": "2026-03-12T15:30:00+00:00",
+  "project": {
+    "title": "street-trees",
+    "mark": "street-trees",
+    "accent": "carmine",
+    "pieces": {
+      "rules": true,
+      "tasks": true,
+      "ideas": true,
+      "two_repos": false,
+      "reporting": true,
+      "dashboard": true,
+      "roles": true
+    }
+  },
+  "store": {
+    "state": "on",
+    "reason": null,
+    "skipped_lines": 0
+  },
+  "kit": {
+    "version": "0.1.0",
+    "released": "2026-12-07",
+    "project_version": "0.1.0",
+    "behind": false,
+    "ahead": false,
+    "old": false,
+    "age_days": null,
+    "sentences": [],
+    "release_url": "https://github.com/saberhq/human-in-the-way/releases/tag/v0.1.0",
+    "releases_url": "https://github.com/saberhq/human-in-the-way/releases"
+  },
+  "sessions": [
+    {
+      "short": "3f9a1c2e",
+      "name": null,
+      "archived": false,
+      "state": "waiting",
+      "said": "waiting",
+      "since": "2026-03-12T14:52:30+00:00",
+      "age_s": 2250,
+      "last": "2026-03-12T14:52:30+00:00",
+      "quiet": false,
+      "needs_you": true,
+      "unreported": false,
+      "empty": false,
+      "task": {
+        "id": "T3",
+        "held": true,
+        "exists": true,
+        "title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+        "lede": "Find the readings that cannot be trusted and decide, with a written rule for each kind, which ones stay.",
+        "plain": "Cheap sensors go wrong in three ways: they drift slowly, they drop out for days, and the ones in direct sun read too warm. This task finds each kind and decides, with a written rule, which readings stay."
+      },
+      "pointer": {
+        "text": "docs/sensor-drift.md",
+        "href": "#/doc/docs/sensor-drift.md",
+        "broken": false
+      },
+      "expect_by": "2026-03-12T17:00:00+00:00",
+      "overdue": false,
+      "waiting_on": "you",
+      "background": 0,
+      "asks": [
+        {
+          "id": "A3",
+          "type": "review",
+          "blocking": false,
+          "answered": false,
+          "own": true,
+          "deferred_until": null
+        },
+        {
+          "id": "A7",
+          "type": "decision",
+          "blocking": true,
+          "answered": false,
+          "own": true,
+          "deferred_until": null
+        }
+      ],
+      "helpers": {
+        "running": 0,
+        "done": 0
+      },
+      "refused": null
+    },
+    {
+      "short": "8b2d4f60",
+      "name": "the fit",
+      "archived": false,
+      "state": "running",
+      "said": "running",
+      "since": "2026-03-12T15:05:30+00:00",
+      "age_s": 1470,
+      "last": "2026-03-12T15:21:00+00:00",
+      "quiet": false,
+      "needs_you": false,
+      "unreported": false,
+      "empty": false,
+      "task": {
+        "id": "T5",
+        "held": true,
+        "exists": true,
+        "title": "Fit the cooling effect: afternoon temperature against canopy share",
+        "lede": "Estimate how much cooler a block's summer afternoons are for every ten points of canopy share, with an honest interval.",
+        "plain": "This is the project's main number: how much cooler a block's summer afternoons are for every ten points of canopy share. This task fits it and says how sure we can be."
+      },
+      "pointer": {
+        "text": "docs/first-fit.md",
+        "href": "#/doc/docs/first-fit.md",
+        "broken": false
+      },
+      "expect_by": null,
+      "overdue": false,
+      "waiting_on": null,
+      "background": 1,
+      "asks": [
+        {
+          "id": "A6",
+          "type": "review",
+          "blocking": false,
+          "answered": true,
+          "own": true,
+          "deferred_until": null
+        }
+      ],
+      "helpers": {
+        "running": 1,
+        "done": 1
+      },
+      "refused": null
+    },
+    {
+      "short": "e05b7d92",
+      "name": null,
+      "archived": false,
+      "state": "idle",
+      "said": "running",
+      "since": "2026-03-12T14:32:05+00:00",
+      "age_s": 3475,
+      "last": "2026-03-12T14:32:05+00:00",
+      "quiet": false,
+      "needs_you": false,
+      "unreported": false,
+      "empty": false,
+      "task": {
+        "id": "T6",
+        "held": true,
+        "exists": true,
+        "title": "Check the effect against wind and distance to water",
+        "lede": "Test whether the tree effect is still there once wind and the distance to the river are in the model.",
+        "plain": "Blocks near the river are cooler whether or not they have trees, and windy days mix the air. This task checks that the tree effect survives once both are in the model."
+      },
+      "pointer": {
+        "text": "ideas/irrigated-lawns-confound.md",
+        "href": "#/doc/ideas/irrigated-lawns-confound.md",
+        "broken": false
+      },
+      "expect_by": null,
+      "overdue": false,
+      "waiting_on": null,
+      "background": 0,
+      "asks": [
+        {
+          "id": "A4",
+          "type": "fyi",
+          "blocking": false,
+          "answered": false,
+          "own": true,
+          "deferred_until": null
+        }
+      ],
+      "helpers": {
+        "running": 0,
+        "done": 0
+      },
+      "refused": {
+        "reason": "waiting-needs-a-question",
+        "at": "2026-03-12T14:31:00+00:00",
+        "text": "<any>"
+      }
+    },
+    {
+      "short": "c47e9a13",
+      "name": null,
+      "archived": false,
+      "state": "returned",
+      "said": "returned",
+      "since": "2026-03-12T13:40:12+00:00",
+      "age_s": 6588,
+      "last": "2026-03-12T13:40:12+00:00",
+      "quiet": false,
+      "needs_you": false,
+      "unreported": false,
+      "empty": false,
+      "task": {
+        "id": "T2",
+        "held": false,
+        "exists": true,
+        "title": "Map tree canopy for every block from the city's tree inventory",
+        "lede": "Turn the city's open tree inventory into one number per block: the share of the block that sits under a tree's crown.",
+        "plain": "The city's open tree inventory lists every street tree with its position and crown width. This task turns that list into one number per block: the share of the block's area that sits under a crown."
+      },
+      "pointer": {
+        "text": "docs/canopy-by-block.md",
+        "href": "#/doc/docs/canopy-by-block.md",
+        "broken": false
+      },
+      "expect_by": null,
+      "overdue": false,
+      "waiting_on": null,
+      "background": 0,
+      "asks": [
+        {
+          "id": "A5",
+          "type": "fyi",
+          "blocking": false,
+          "answered": false,
+          "own": true,
+          "deferred_until": null
+        }
+      ],
+      "helpers": {
+        "running": 0,
+        "done": 0
+      },
+      "refused": null
+    },
+    {
+      "short": "1d6a3b78",
+      "name": null,
+      "archived": false,
+      "state": "gone",
+      "said": "waiting",
+      "since": "2026-03-11T18:02:00+00:00",
+      "age_s": 77280,
+      "last": "2026-03-11T18:02:00+00:00",
+      "quiet": false,
+      "needs_you": true,
+      "unreported": false,
+      "empty": false,
+      "task": {
+        "id": "T1",
+        "held": false,
+        "exists": true,
+        "title": "Collect a year of hourly readings from the city's public sensor network",
+        "lede": "Download one year of hourly air temperature from every sensor in the city's open network, and keep a list of what each sensor is and where it sits.",
+        "plain": "The city publishes hourly air temperature from about 200 small sensors on lamp posts and buildings. Everything else in the project needs one clean year of those readings, so this task downloads them and records where each sensor is mounted."
+      },
+      "pointer": {
+        "text": "handoffs/2026-03-11-t1-sensor-download.md",
+        "href": "#/doc/handoffs/2026-03-11-t1-sensor-download.md",
+        "broken": false
+      },
+      "expect_by": "2026-03-12T09:00:00+00:00",
+      "overdue": false,
+      "waiting_on": "you",
+      "background": 0,
+      "asks": [
+        {
+          "id": "A2",
+          "type": "decision",
+          "blocking": true,
+          "answered": false,
+          "own": true,
+          "deferred_until": null
+        }
+      ],
+      "helpers": {
+        "running": 0,
+        "done": 0
+      },
+      "refused": null
+    }
+  ],
+  "more_sessions": [],
+  "needs_you": [
+    {
+      "id": "A2",
+      "type": "decision",
+      "blocking": true,
+      "question": "The city's service gives 90 days per request, so a year is five requests per sensor and about 13 minutes per run. Fetch the whole year now, or the three summer months first?",
+      "rec": "the summer months first: the effect is largest then, and the fit can start a day sooner",
+      "task": "T1",
+      "task_title": "Collect a year of hourly readings from the city's public sensor network",
+      "session": "1d6a3b78",
+      "session_name": null,
+      "opened": "2026-03-11T17:55:10+00:00",
+      "age_s": 77690,
+      "open": true,
+      "answered": false,
+      "answers": [],
+      "closed": null,
+      "asker_gone": true,
+      "route": "next-pick-up",
+      "goes_to": null
+    },
+    {
+      "id": "A7",
+      "type": "decision",
+      "blocking": true,
+      "question": "Nine sensors sit on south-facing walls and read up to 2.1 °C high on clear afternoons. Drop them, or keep them with a correction fitted from their shaded neighbours?",
+      "rec": "drop them: nine of 151, and a fitted correction would lean on the very effect we are measuring",
+      "task": "T3",
+      "task_title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+      "session": "3f9a1c2e",
+      "session_name": null,
+      "opened": "2026-03-12T14:52:30+00:00",
+      "age_s": 2250,
+      "open": true,
+      "answered": false,
+      "answers": [],
+      "closed": null,
+      "asker_gone": false,
+      "route": "asker",
+      "goes_to": "3f9a1c2e"
+    },
+    {
+      "id": "A3",
+      "type": "review",
+      "blocking": false,
+      "question": "The drift rule flags a sensor whose nightly minimum moves more than 0.8 °C against its three nearest neighbours over 30 days. Will you read the rule before it is applied to all 151 sensors?",
+      "rec": "read section 2 of docs/sensor-drift.md; it is one page",
+      "task": "T3",
+      "task_title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+      "session": "3f9a1c2e",
+      "session_name": null,
+      "opened": "2026-03-12T11:20:45+00:00",
+      "age_s": 14955,
+      "open": true,
+      "answered": false,
+      "answers": [],
+      "closed": null,
+      "asker_gone": false,
+      "route": "asker",
+      "goes_to": "3f9a1c2e"
+    },
+    {
+      "id": "A6",
+      "type": "review",
+      "blocking": false,
+      "question": "The first fit gives 0.9 °C less afternoon heat for every 10 points of canopy share, on 142 sensors. Will you look at the residual plot before I add wind and distance to water?",
+      "rec": "look at figure 2 in docs/first-fit.md",
+      "task": "T5",
+      "task_title": "Fit the cooling effect: afternoon temperature against canopy share",
+      "session": "8b2d4f60",
+      "session_name": "the fit",
+      "opened": "2026-03-12T14:20:00+00:00",
+      "age_s": 4200,
+      "open": true,
+      "answered": true,
+      "answers": [
+        {
+          "at": "2026-03-12T15:05:40+00:00",
+          "by": "session",
+          "session": "8b2d4f60",
+          "relayed": true,
+          "text": "Looked at it. Go on, and report the fit without the nine wall sensors as well.",
+          "foreign": false,
+          "told": false
+        }
+      ],
+      "closed": null,
+      "asker_gone": false,
+      "route": "asker",
+      "goes_to": "8b2d4f60"
+    }
+  ],
+  "notes": [
+    {
+      "id": "A4",
+      "type": "fyi",
+      "blocking": false,
+      "question": "Wind comes from one airport station 6 km away. I use it as one value for the whole city and say so in the task file.",
+      "rec": "",
+      "task": "T6",
+      "task_title": "Check the effect against wind and distance to water",
+      "session": "e05b7d92",
+      "session_name": null,
+      "opened": "2026-03-12T12:35:00+00:00",
+      "age_s": 10500,
+      "open": true,
+      "answered": false,
+      "answers": [],
+      "closed": null,
+      "asker_gone": false,
+      "route": "asker",
+      "goes_to": "e05b7d92"
+    },
+    {
+      "id": "A5",
+      "type": "fyi",
+      "blocking": false,
+      "question": "Canopy share is computed for 1,840 blocks. 37 blocks have no tree in the inventory and are kept as zero, not dropped.",
+      "rec": "",
+      "task": "T2",
+      "task_title": "Map tree canopy for every block from the city's tree inventory",
+      "session": "c47e9a13",
+      "session_name": null,
+      "opened": "2026-03-12T13:40:12+00:00",
+      "age_s": 6588,
+      "open": true,
+      "answered": false,
+      "answers": [],
+      "closed": null,
+      "asker_gone": false,
+      "route": "asker",
+      "goes_to": "c47e9a13"
+    }
+  ],
+  "deferred": [],
+  "closed": 1,
+  "in_flight": [
+    {
+      "id": "T1",
+      "title": "Collect a year of hourly readings from the city's public sensor network",
+      "type": "ops",
+      "priority": "p1",
+      "parent": null,
+      "hold": "",
+      "owner": null,
+      "owner_name": null,
+      "owner_state": null,
+      "co_owners": [],
+      "named_by": [],
+      "asks": 1
+    },
+    {
+      "id": "T3",
+      "title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+      "type": "review",
+      "priority": "p1",
+      "parent": null,
+      "hold": "",
+      "owner": "3f9a1c2e",
+      "owner_name": null,
+      "owner_state": "waiting",
+      "co_owners": [],
+      "named_by": [],
+      "asks": 2
+    },
+    {
+      "id": "T5",
+      "title": "Fit the cooling effect: afternoon temperature against canopy share",
+      "type": "measure",
+      "priority": "p2",
+      "parent": null,
+      "hold": "",
+      "owner": "8b2d4f60",
+      "owner_name": "the fit",
+      "owner_state": "running",
+      "co_owners": [],
+      "named_by": [],
+      "asks": 1
+    },
+    {
+      "id": "T6",
+      "title": "Check the effect against wind and distance to water",
+      "type": "measure",
+      "priority": "p2",
+      "parent": "T5",
+      "hold": "",
+      "owner": "e05b7d92",
+      "owner_name": null,
+      "owner_state": "idle",
+      "co_owners": [],
+      "named_by": [],
+      "asks": 0
+    }
+  ],
+  "task_types": [
+    "build",
+    "measure",
+    "write",
+    "review",
+    "research",
+    "ops"
+  ],
+  "next_task_id": "T9",
+  "usage": null,
+  "repo": null,
+  "choices": {
+    "dashboard.port": null,
+    "dashboard.remember": false,
+    "reads.claude_code": false,
+    "shared_ok": false,
+    "service": false
+  }
+}

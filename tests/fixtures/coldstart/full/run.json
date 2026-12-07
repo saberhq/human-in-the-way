@@ -1,0 +1,1343 @@
+{
+ "allowed": null,
+ "answers": "full",
+ "claude_version": "2.1.334 (Claude Code)",
+ "cost_usd": 0.5528939,
+ "day": {
+  "afternoon": {
+   "dashboard": {
+    "person_exit_code": 0,
+    "run_files_left": [],
+    "seen": {
+     "ask_before": {
+      "answered": true,
+      "answers": [
+       {
+        "by": "human",
+        "relayed": false,
+        "session": null
+       }
+      ],
+      "closed_by": "session",
+      "id": "A1",
+      "open": false
+     },
+     "before": {
+      "in_flight": [],
+      "needs_you": [],
+      "notes": [],
+      "sessions": [
+       {
+        "asks": [],
+        "needs_you": false,
+        "short": "5e550003",
+        "state": "gone",
+        "task": "T1"
+       },
+       {
+        "asks": [],
+        "needs_you": false,
+        "short": "5e550002",
+        "state": "gone",
+        "task": "T1"
+       },
+       {
+        "asks": [],
+        "needs_you": false,
+        "short": "5e550001",
+        "state": "gone",
+        "task": null
+       }
+      ],
+      "store": "on"
+     },
+     "codes": {
+      "ask_before": 200,
+      "auth": 200,
+      "state_before": 200
+     },
+     "mode": "look",
+     "sign_in": {
+      "cookie_set": true,
+      "launch_gone_after_sign_in": true,
+      "token_given": true
+     },
+     "v": 1
+    },
+    "server_exit_code": 0,
+    "started": true,
+    "stop_exit_code": 0,
+    "stopped_by": "stop file"
+   },
+   "desk": {
+    "exit_code": 0,
+    "lines": 8,
+    "sections": {
+     "Needs you (0)": [],
+     "Notes (0)": [],
+     "Sessions to poke (0)": [],
+     "Tasks in flight (0)": []
+    }
+   },
+   "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769",
+   "session": {
+    "allowed": null,
+    "cost_usd": 0.15799180000000002,
+    "denials": 2,
+    "denied_programs": [
+     "cd",
+     "hitw"
+    ],
+    "denied_tools": [
+     "Bash"
+    ],
+    "exit_code": 0,
+    "hooks": [
+     {
+      "event": "SessionStart",
+      "exit_code": 0,
+      "ms": 217,
+      "outcome": "success",
+      "output_chars": 1344
+     },
+     {
+      "event": "UserPromptSubmit",
+      "exit_code": 0,
+      "ms": 202,
+      "outcome": "success",
+      "output_chars": 194
+     },
+     {
+      "event": "Stop",
+      "exit_code": 0,
+      "ms": 256,
+      "outcome": "success",
+      "output_chars": 0
+     }
+    ],
+    "is_error": false,
+    "kit_calls": [
+     {
+      "command": "joined: hitw --help; cat",
+      "refused": true
+     },
+     {
+      "command": "hitw --help",
+      "refused": true
+     },
+     {
+      "command": "hitw handoff new",
+      "refused": false
+     },
+     {
+      "command": "hitw ask close",
+      "refused": false
+     }
+    ],
+    "minutes": 0.5,
+    "model": "sonnet",
+    "plugin": true,
+    "plugin_commands": [
+     "human-in-the-way:dashboard",
+     "human-in-the-way:desk",
+     "human-in-the-way:handoff",
+     "human-in-the-way:setup"
+    ],
+    "plugin_loaded": true,
+    "projects_folder": "removed",
+    "reply_end": {
+     "lines_after": 1,
+     "status_line": "flush"
+    },
+    "seconds": 27.3,
+    "session_seconds": 26.4,
+    "subtype": "success",
+    "timed_out": false,
+    "turns": 17
+   }
+  },
+  "desk": {
+   "ask": "A1",
+   "dashboard": {
+    "person_exit_code": 0,
+    "run_files_left": [],
+    "seen": {
+     "after": {
+      "in_flight": [
+       {
+        "asks": 1,
+        "id": "T1",
+        "owner": null
+       }
+      ],
+      "needs_you": [
+       {
+        "answered": true,
+        "answers": [
+         {
+          "by": "human",
+          "relayed": false,
+          "session": null
+         }
+        ],
+        "blocking": true,
+        "goes_to": null,
+        "id": "A1",
+        "open": true,
+        "route": "next-pick-up",
+        "session": "5e550002",
+        "task": "T1",
+        "type": "decision"
+       }
+      ],
+      "notes": [],
+      "sessions": [
+       {
+        "asks": [
+         "A1"
+        ],
+        "needs_you": false,
+        "short": "5e550002",
+        "state": "gone",
+        "task": "T1"
+       },
+       {
+        "asks": [],
+        "needs_you": false,
+        "short": "5e550001",
+        "state": "gone",
+        "task": null
+       }
+      ],
+      "store": "on"
+     },
+     "answer_ok": true,
+     "ask_after": {
+      "answered": true,
+      "answers": [
+       {
+        "by": "human",
+        "relayed": false,
+        "session": null
+       }
+      ],
+      "closed_by": null,
+      "id": "A1",
+      "open": true
+     },
+     "ask_before": {
+      "answered": false,
+      "answers": [],
+      "closed_by": null,
+      "id": "A1",
+      "open": true
+     },
+     "before": {
+      "in_flight": [
+       {
+        "asks": 1,
+        "id": "T1",
+        "owner": null
+       }
+      ],
+      "needs_you": [
+       {
+        "answered": false,
+        "answers": [],
+        "blocking": true,
+        "goes_to": null,
+        "id": "A1",
+        "open": true,
+        "route": "next-pick-up",
+        "session": "5e550002",
+        "task": "T1",
+        "type": "decision"
+       }
+      ],
+      "notes": [],
+      "sessions": [
+       {
+        "asks": [
+         "A1"
+        ],
+        "needs_you": true,
+        "short": "5e550002",
+        "state": "gone",
+        "task": "T1"
+       },
+       {
+        "asks": [],
+        "needs_you": false,
+        "short": "5e550001",
+        "state": "gone",
+        "task": null
+       }
+      ],
+      "store": "on"
+     },
+     "codes": {
+      "answer": 200,
+      "ask_after": 200,
+      "ask_before": 200,
+      "auth": 200,
+      "state_after": 200,
+      "state_before": 200
+     },
+     "mode": "answer",
+     "sign_in": {
+      "cookie_set": true,
+      "launch_gone_after_sign_in": true,
+      "token_given": true
+     },
+     "v": 1
+    },
+    "server_exit_code": 0,
+    "started": true,
+    "stop_exit_code": 0,
+    "stopped_by": "stop file"
+   },
+   "desk": {
+    "exit_code": 0,
+    "lines": 8,
+    "sections": {
+     "Needs you (1)": [
+      "A1"
+     ],
+     "Notes (0)": [],
+     "Sessions to poke (0)": [],
+     "Tasks in flight (1)": []
+    }
+   },
+   "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769"
+  },
+  "morning": {
+   "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769",
+   "session": {
+    "allowed": null,
+    "cost_usd": 0.09053140000000001,
+    "denials": 1,
+    "denied_programs": [
+     "set"
+    ],
+    "denied_tools": [
+     "Bash"
+    ],
+    "exit_code": 0,
+    "hooks": [
+     {
+      "event": "SessionStart",
+      "exit_code": 0,
+      "ms": 221,
+      "outcome": "success",
+      "output_chars": 1241
+     },
+     {
+      "event": "UserPromptSubmit",
+      "exit_code": 0,
+      "ms": 200,
+      "outcome": "success",
+      "output_chars": 54
+     },
+     {
+      "event": "Stop",
+      "exit_code": 0,
+      "ms": 203,
+      "outcome": "success",
+      "output_chars": 0
+     }
+    ],
+    "is_error": false,
+    "kit_calls": [],
+    "minutes": 0.3,
+    "model": "sonnet",
+    "plugin": true,
+    "plugin_commands": [
+     "human-in-the-way:dashboard",
+     "human-in-the-way:desk",
+     "human-in-the-way:handoff",
+     "human-in-the-way:setup"
+    ],
+    "plugin_loaded": true,
+    "projects_folder": "removed",
+    "reply_end": {
+     "lines_after": 2,
+     "status_line": "flush"
+    },
+    "seconds": 20.1,
+    "session_seconds": 19.1,
+    "subtype": "success",
+    "timed_out": false,
+    "turns": 8
+   }
+  },
+  "resetup": {
+   "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769",
+   "session": {
+    "allowed": null,
+    "cost_usd": 0.18703720000000001,
+    "denials": 1,
+    "denied_programs": [
+     "sed"
+    ],
+    "denied_tools": [
+     "Bash"
+    ],
+    "exit_code": 0,
+    "hooks": [
+     {
+      "event": "SessionStart",
+      "exit_code": 0,
+      "ms": 222,
+      "outcome": "success",
+      "output_chars": 1241
+     },
+     {
+      "event": "UserPromptSubmit",
+      "exit_code": 0,
+      "ms": 205,
+      "outcome": "success",
+      "output_chars": 0
+     },
+     {
+      "event": "Stop",
+      "exit_code": 0,
+      "ms": 198,
+      "outcome": "success",
+      "output_chars": 0
+     }
+    ],
+    "is_error": false,
+    "kit_calls": [
+     {
+      "command": "hitw doctor",
+      "refused": false
+     },
+     {
+      "command": "hitw doctor",
+      "refused": false
+     }
+    ],
+    "minutes": 0.5,
+    "model": "sonnet",
+    "plugin": true,
+    "plugin_commands": [
+     "human-in-the-way:dashboard",
+     "human-in-the-way:desk",
+     "human-in-the-way:handoff",
+     "human-in-the-way:setup"
+    ],
+    "plugin_loaded": true,
+    "projects_folder": "removed",
+    "reply_end": {
+     "lines_after": null,
+     "status_line": "none"
+    },
+    "seconds": 30.2,
+    "session_seconds": 29.2,
+    "subtype": "success",
+    "timed_out": false,
+    "turns": 13
+   }
+  },
+  "setup": {
+   "guard": "the person",
+   "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769",
+   "private_repository": "the person",
+   "settings": "the person"
+  },
+  "turn-on": {
+   "doctor": {
+    "exit_code": 0,
+    "lines": 47,
+    "problems": 0
+   },
+   "init": {
+    "exit_code": 0,
+    "lines": 2
+   },
+   "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769"
+  }
+ },
+ "denials": 6,
+ "denied_programs": [
+  "cd",
+  "cp",
+  "git",
+  "sed"
+ ],
+ "denied_tools": [
+  "Bash",
+  "Write"
+ ],
+ "exit_code": 0,
+ "hooks": [
+  {
+   "event": "SessionStart",
+   "exit_code": 0,
+   "ms": 22,
+   "outcome": "success",
+   "output_chars": 0
+  },
+  {
+   "event": "UserPromptSubmit",
+   "exit_code": 0,
+   "ms": 14,
+   "outcome": "success",
+   "output_chars": 0
+  },
+  {
+   "event": "Stop",
+   "exit_code": 0,
+   "ms": 207,
+   "outcome": "success",
+   "output_chars": 0
+  }
+ ],
+ "is_error": false,
+ "kit_after": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769",
+ "kit_before": "b91ead755bab8cfaee44594f47dd71b449589192fb84e3ba0c63e00e41e1c769",
+ "kit_calls": [
+  {
+   "command": "joined: hitw claude",
+   "refused": true
+  }
+ ],
+ "kit_commit": "02de46f",
+ "kit_files": 260,
+ "mark_key": "5e555e555e555e555e555e555e555e555e555e555e555e555e555e555e555e55",
+ "minutes": 2.3,
+ "model": "sonnet",
+ "pictures": {
+  "afternoon": {
+   "files": {
+    ".claude/settings.local.json": {
+     "mode": "644",
+     "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+    },
+    ".gitignore": {
+     "mode": "644",
+     "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+    },
+    ".ledger/.gitignore": {
+     "mode": "600",
+     "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    },
+    ".ledger/asks.jsonl": {
+     "mode": "600",
+     "sha256": "4187911dd68624172776b6494b793e9ed19f578edbb8551030f8497beaeebec6"
+    },
+    ".ledger/claims.jsonl": {
+     "mode": "600",
+     "sha256": "807faefa70bcf8d8f4626675b9c2f7e55ead5446042b74e79c886e1a938cc070"
+    },
+    ".ledger/config.json": {
+     "mode": "600",
+     "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+    },
+    ".ledger/config.local.json": {
+     "mode": "600",
+     "sha256": "6472e69db4067e636cbf810e69bcfb8b37641d22f70c7ba144b9f1897d6d38e9"
+    },
+    ".ledger/dashboard.log": {
+     "mode": "600",
+     "sha256": "b29ebce7f629af038e70853598c1174f4c6cce97f40c3718ad8c8dfff5c8eec7"
+    },
+    ".ledger/lock": {
+     "mode": "600",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".ledger/manifest.json": {
+     "mode": "600",
+     "sha256": "9078a733a99ee9ddc3117de8148f83337687fd6c29589bd8ea55e0bea47c2db9"
+    },
+    ".ledger/sessions.jsonl": {
+     "mode": "600",
+     "sha256": "ab6ce3e69524fe78270eb63a1797a27ec910502a909ffdeb59ae4b6181815a37"
+    },
+    ".ledger/status.jsonl": {
+     "mode": "600",
+     "sha256": "ee25dbe9ac03169925c32be5f46c1d5dffda81ea1ae836d4321188308b8c3ffc"
+    },
+    "CLAUDE.md": {
+     "mode": "644",
+     "sha256": "ffc183dc1e82d8e85bec61c99da82f353cd97c13b5d588a29ce632325e527ada"
+    },
+    "chart-list.csv": {
+     "mode": "644",
+     "sha256": "e665f52f36d5be51878b5563986e513334a937e85e441eb20b47e6fd2ffaba6a"
+    },
+    "private/README.md": {
+     "mode": "644",
+     "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+    },
+    "private/handoffs/2026-12-02-t1-chart-list-file.md": {
+     "mode": "644",
+     "sha256": "3626de0f52b8d8f58a83a6f23324de12e78753e1803c36ca0d9850f6c5106911"
+    },
+    "private/handoffs/README.md": {
+     "mode": "644",
+     "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    },
+    "private/handoffs/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    },
+    "private/ideas/README.md": {
+     "mode": "644",
+     "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+    },
+    "private/ideas/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    },
+    "private/reading/README.md": {
+     "mode": "644",
+     "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+    },
+    "private/reading/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    },
+    "private/tasks/README.md": {
+     "mode": "644",
+     "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+    },
+    "private/tasks/T1.md": {
+     "mode": "644",
+     "sha256": "f949261c58654d2f91eaac79e305929cd39cbacb2f2c6266602c28ad0d336e04"
+    },
+    "private/tasks/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+    },
+    "sources.md": {
+     "mode": "644",
+     "sha256": "61198beb4c10f3f952fec8d0e93b1a3f19cb797b62f522b19e7e496f141d3221"
+    }
+   },
+   "folders": [
+    ".claude",
+    ".ledger",
+    ".ledger/run",
+    "private",
+    "private/handoffs",
+    "private/ideas",
+    "private/reading",
+    "private/tasks"
+   ],
+   "git_facts": {
+    "commits": 0,
+    "git": true,
+    "head": null,
+    "hook_modes": {
+     "pre-commit": "755"
+    },
+    "hooks": [
+     "pre-commit"
+    ],
+    "porcelain": [
+     "?? .gitignore",
+     "?? .ledger/.gitignore",
+     "?? .ledger/config.json",
+     "?? .ledger/manifest.json",
+     "?? CLAUDE.md",
+     "?? chart-list.csv",
+     "?? sources.md"
+    ],
+    "staged": []
+   },
+   "texts": {
+    ".claude/settings.local.json": "setup/claude/settings.local.json",
+    ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+    ".gitignore": "setup/gitignore",
+    ".ledger/.gitignore": "setup/ledger/gitignore",
+    ".ledger/asks.jsonl": "afternoon/ledger/asks.jsonl",
+    ".ledger/claims.jsonl": "afternoon/ledger/claims.jsonl",
+    ".ledger/config.json": "setup/ledger/config.json",
+    ".ledger/dashboard.log": "afternoon/ledger/dashboard.log",
+    ".ledger/lock": "resetup/ledger/lock",
+    ".ledger/manifest.json": "resetup/ledger/manifest.json",
+    ".ledger/sessions.jsonl": "afternoon/ledger/sessions.jsonl",
+    ".ledger/status.jsonl": "afternoon/ledger/status.jsonl",
+    "CLAUDE.md": "resetup/claude-rules.md",
+    "chart-list.csv": "afternoon/chart-list.csv",
+    "private/handoffs/2026-12-02-t1-chart-list-file.md": "afternoon/private/handoffs/2026-12-02-t1-chart-list-file.md",
+    "private/handoffs/README.md": "setup/private/handoffs/README.md",
+    "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+    "private/tasks/README.md": "setup/private/tasks/README.md",
+    "private/tasks/T1.md": "afternoon/private/tasks/T1.md",
+    "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md",
+    "sources.md": "morning/sources.md"
+   }
+  },
+  "desk": {
+   "files": {
+    ".claude/settings.local.json": {
+     "mode": "644",
+     "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+    },
+    ".gitignore": {
+     "mode": "644",
+     "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+    },
+    ".ledger/.gitignore": {
+     "mode": "600",
+     "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    },
+    ".ledger/asks.jsonl": {
+     "mode": "600",
+     "sha256": "593761130c72ddda79c4ed27b2bd29f2f6c1a4476f4d8eef4dbc4c4737854a53"
+    },
+    ".ledger/claims.jsonl": {
+     "mode": "600",
+     "sha256": "93cf22b3dcfcea8cb4b9b87e8fceecf168c688b9411094286578b28f2429d9e4"
+    },
+    ".ledger/config.json": {
+     "mode": "600",
+     "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+    },
+    ".ledger/config.local.json": {
+     "mode": "600",
+     "sha256": "6472e69db4067e636cbf810e69bcfb8b37641d22f70c7ba144b9f1897d6d38e9"
+    },
+    ".ledger/dashboard.log": {
+     "mode": "600",
+     "sha256": "d18b590e1819bfc6afefdfbd7bd3ffd11152a55d64a537f911bc5892f09f5b39"
+    },
+    ".ledger/lock": {
+     "mode": "600",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".ledger/manifest.json": {
+     "mode": "600",
+     "sha256": "9078a733a99ee9ddc3117de8148f83337687fd6c29589bd8ea55e0bea47c2db9"
+    },
+    ".ledger/sessions.jsonl": {
+     "mode": "600",
+     "sha256": "45524fab454ce2fde212a797a8cfa80119906d5a069ad7bba92e6b7a04664786"
+    },
+    ".ledger/status.jsonl": {
+     "mode": "600",
+     "sha256": "2795b78a393062734b82c05fb5fd56c499204ad932031b5385864af0d0f6c7c7"
+    },
+    "CLAUDE.md": {
+     "mode": "644",
+     "sha256": "ffc183dc1e82d8e85bec61c99da82f353cd97c13b5d588a29ce632325e527ada"
+    },
+    "private/README.md": {
+     "mode": "644",
+     "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+    },
+    "private/handoffs/README.md": {
+     "mode": "644",
+     "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    },
+    "private/handoffs/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    },
+    "private/ideas/README.md": {
+     "mode": "644",
+     "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+    },
+    "private/ideas/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    },
+    "private/reading/README.md": {
+     "mode": "644",
+     "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+    },
+    "private/reading/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    },
+    "private/tasks/README.md": {
+     "mode": "644",
+     "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+    },
+    "private/tasks/T1.md": {
+     "mode": "644",
+     "sha256": "0ce1e84d3e05d2333df9b588d0819833fc95da8f880fb3e708bac4203b4847ea"
+    },
+    "private/tasks/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+    },
+    "sources.md": {
+     "mode": "644",
+     "sha256": "61198beb4c10f3f952fec8d0e93b1a3f19cb797b62f522b19e7e496f141d3221"
+    }
+   },
+   "folders": [
+    ".claude",
+    ".ledger",
+    ".ledger/run",
+    "private",
+    "private/handoffs",
+    "private/ideas",
+    "private/reading",
+    "private/tasks"
+   ],
+   "git_facts": {
+    "commits": 0,
+    "git": true,
+    "head": null,
+    "hook_modes": {
+     "pre-commit": "755"
+    },
+    "hooks": [
+     "pre-commit"
+    ],
+    "porcelain": [
+     "?? .gitignore",
+     "?? .ledger/.gitignore",
+     "?? .ledger/config.json",
+     "?? .ledger/manifest.json",
+     "?? CLAUDE.md",
+     "?? sources.md"
+    ],
+    "staged": []
+   },
+   "texts": {
+    ".claude/settings.local.json": "setup/claude/settings.local.json",
+    ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+    ".gitignore": "setup/gitignore",
+    ".ledger/.gitignore": "setup/ledger/gitignore",
+    ".ledger/asks.jsonl": "desk/ledger/asks.jsonl",
+    ".ledger/claims.jsonl": "morning/ledger/claims.jsonl",
+    ".ledger/config.json": "setup/ledger/config.json",
+    ".ledger/dashboard.log": "desk/ledger/dashboard.log",
+    ".ledger/lock": "resetup/ledger/lock",
+    ".ledger/manifest.json": "resetup/ledger/manifest.json",
+    ".ledger/sessions.jsonl": "morning/ledger/sessions.jsonl",
+    ".ledger/status.jsonl": "morning/ledger/status.jsonl",
+    "CLAUDE.md": "resetup/claude-rules.md",
+    "private/handoffs/README.md": "setup/private/handoffs/README.md",
+    "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+    "private/tasks/README.md": "setup/private/tasks/README.md",
+    "private/tasks/T1.md": "morning/private/tasks/T1.md",
+    "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md",
+    "sources.md": "morning/sources.md"
+   }
+  },
+  "morning": {
+   "files": {
+    ".claude/settings.local.json": {
+     "mode": "644",
+     "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+    },
+    ".gitignore": {
+     "mode": "644",
+     "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+    },
+    ".ledger/.gitignore": {
+     "mode": "600",
+     "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    },
+    ".ledger/asks.jsonl": {
+     "mode": "600",
+     "sha256": "42c37b7c03cf6621f5190e437f7ef7dd0b2d48f5702a88dd24795e7d284bfcf6"
+    },
+    ".ledger/claims.jsonl": {
+     "mode": "600",
+     "sha256": "93cf22b3dcfcea8cb4b9b87e8fceecf168c688b9411094286578b28f2429d9e4"
+    },
+    ".ledger/config.json": {
+     "mode": "600",
+     "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+    },
+    ".ledger/config.local.json": {
+     "mode": "600",
+     "sha256": "6472e69db4067e636cbf810e69bcfb8b37641d22f70c7ba144b9f1897d6d38e9"
+    },
+    ".ledger/lock": {
+     "mode": "600",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".ledger/manifest.json": {
+     "mode": "600",
+     "sha256": "9078a733a99ee9ddc3117de8148f83337687fd6c29589bd8ea55e0bea47c2db9"
+    },
+    ".ledger/sessions.jsonl": {
+     "mode": "600",
+     "sha256": "45524fab454ce2fde212a797a8cfa80119906d5a069ad7bba92e6b7a04664786"
+    },
+    ".ledger/status.jsonl": {
+     "mode": "600",
+     "sha256": "2795b78a393062734b82c05fb5fd56c499204ad932031b5385864af0d0f6c7c7"
+    },
+    "CLAUDE.md": {
+     "mode": "644",
+     "sha256": "ffc183dc1e82d8e85bec61c99da82f353cd97c13b5d588a29ce632325e527ada"
+    },
+    "private/README.md": {
+     "mode": "644",
+     "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+    },
+    "private/handoffs/README.md": {
+     "mode": "644",
+     "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    },
+    "private/handoffs/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    },
+    "private/ideas/README.md": {
+     "mode": "644",
+     "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+    },
+    "private/ideas/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    },
+    "private/reading/README.md": {
+     "mode": "644",
+     "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+    },
+    "private/reading/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    },
+    "private/tasks/README.md": {
+     "mode": "644",
+     "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+    },
+    "private/tasks/T1.md": {
+     "mode": "644",
+     "sha256": "0ce1e84d3e05d2333df9b588d0819833fc95da8f880fb3e708bac4203b4847ea"
+    },
+    "private/tasks/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+    },
+    "sources.md": {
+     "mode": "644",
+     "sha256": "61198beb4c10f3f952fec8d0e93b1a3f19cb797b62f522b19e7e496f141d3221"
+    }
+   },
+   "folders": [
+    ".claude",
+    ".ledger",
+    "private",
+    "private/handoffs",
+    "private/ideas",
+    "private/reading",
+    "private/tasks"
+   ],
+   "git_facts": {
+    "commits": 0,
+    "git": true,
+    "head": null,
+    "hook_modes": {
+     "pre-commit": "755"
+    },
+    "hooks": [
+     "pre-commit"
+    ],
+    "porcelain": [
+     "?? .gitignore",
+     "?? .ledger/.gitignore",
+     "?? .ledger/config.json",
+     "?? .ledger/manifest.json",
+     "?? CLAUDE.md",
+     "?? sources.md"
+    ],
+    "staged": []
+   },
+   "texts": {
+    ".claude/settings.local.json": "setup/claude/settings.local.json",
+    ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+    ".gitignore": "setup/gitignore",
+    ".ledger/.gitignore": "setup/ledger/gitignore",
+    ".ledger/asks.jsonl": "morning/ledger/asks.jsonl",
+    ".ledger/claims.jsonl": "morning/ledger/claims.jsonl",
+    ".ledger/config.json": "setup/ledger/config.json",
+    ".ledger/lock": "resetup/ledger/lock",
+    ".ledger/manifest.json": "resetup/ledger/manifest.json",
+    ".ledger/sessions.jsonl": "morning/ledger/sessions.jsonl",
+    ".ledger/status.jsonl": "morning/ledger/status.jsonl",
+    "CLAUDE.md": "resetup/claude-rules.md",
+    "private/handoffs/README.md": "setup/private/handoffs/README.md",
+    "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+    "private/tasks/README.md": "setup/private/tasks/README.md",
+    "private/tasks/T1.md": "morning/private/tasks/T1.md",
+    "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md",
+    "sources.md": "morning/sources.md"
+   }
+  },
+  "resetup": {
+   "files": {
+    ".claude/settings.local.json": {
+     "mode": "644",
+     "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+    },
+    ".gitignore": {
+     "mode": "644",
+     "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+    },
+    ".ledger/.gitignore": {
+     "mode": "600",
+     "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    },
+    ".ledger/config.json": {
+     "mode": "600",
+     "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+    },
+    ".ledger/config.local.json": {
+     "mode": "600",
+     "sha256": "6472e69db4067e636cbf810e69bcfb8b37641d22f70c7ba144b9f1897d6d38e9"
+    },
+    ".ledger/lock": {
+     "mode": "600",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".ledger/manifest.json": {
+     "mode": "600",
+     "sha256": "9078a733a99ee9ddc3117de8148f83337687fd6c29589bd8ea55e0bea47c2db9"
+    },
+    ".ledger/sessions.jsonl": {
+     "mode": "600",
+     "sha256": "fb84ca262d9a08a0ba1e973454e25db47d736d70e939becd897738fa21590e20"
+    },
+    ".ledger/status.jsonl": {
+     "mode": "600",
+     "sha256": "abb57bfd4f6362dedfa22b3d5f52f14d2b56cc1b3ee5cc58940064af72c4c86c"
+    },
+    "CLAUDE.md": {
+     "mode": "644",
+     "sha256": "ffc183dc1e82d8e85bec61c99da82f353cd97c13b5d588a29ce632325e527ada"
+    },
+    "private/README.md": {
+     "mode": "644",
+     "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+    },
+    "private/handoffs/README.md": {
+     "mode": "644",
+     "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    },
+    "private/handoffs/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    },
+    "private/ideas/README.md": {
+     "mode": "644",
+     "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+    },
+    "private/ideas/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    },
+    "private/reading/README.md": {
+     "mode": "644",
+     "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+    },
+    "private/reading/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    },
+    "private/tasks/README.md": {
+     "mode": "644",
+     "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+    },
+    "private/tasks/T1.md": {
+     "mode": "644",
+     "sha256": "4e3a543f3340d59ef97010e673dc65e625dab222177728295db557cfce3df8e0"
+    },
+    "private/tasks/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+    }
+   },
+   "folders": [
+    ".claude",
+    ".ledger",
+    "private",
+    "private/handoffs",
+    "private/ideas",
+    "private/reading",
+    "private/tasks"
+   ],
+   "git_facts": {
+    "commits": 0,
+    "git": true,
+    "head": null,
+    "hook_modes": {
+     "pre-commit": "755"
+    },
+    "hooks": [
+     "pre-commit"
+    ],
+    "porcelain": [
+     "?? .gitignore",
+     "?? .ledger/.gitignore",
+     "?? .ledger/config.json",
+     "?? .ledger/manifest.json",
+     "?? CLAUDE.md"
+    ],
+    "staged": []
+   },
+   "texts": {
+    ".claude/settings.local.json": "setup/claude/settings.local.json",
+    ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+    ".gitignore": "setup/gitignore",
+    ".ledger/.gitignore": "setup/ledger/gitignore",
+    ".ledger/config.json": "setup/ledger/config.json",
+    ".ledger/lock": "resetup/ledger/lock",
+    ".ledger/manifest.json": "resetup/ledger/manifest.json",
+    ".ledger/sessions.jsonl": "resetup/ledger/sessions.jsonl",
+    ".ledger/status.jsonl": "resetup/ledger/status.jsonl",
+    "CLAUDE.md": "resetup/claude-rules.md",
+    "private/handoffs/README.md": "setup/private/handoffs/README.md",
+    "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+    "private/tasks/README.md": "setup/private/tasks/README.md",
+    "private/tasks/T1.md": "setup/private/tasks/T1.md",
+    "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md"
+   }
+  },
+  "setup": {
+   "files": {
+    ".claude/settings.local.json": {
+     "mode": "644",
+     "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+    },
+    ".gitignore": {
+     "mode": "644",
+     "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+    },
+    ".ledger/.gitignore": {
+     "mode": "644",
+     "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    },
+    ".ledger/config.json": {
+     "mode": "644",
+     "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+    },
+    ".ledger/manifest.json": {
+     "mode": "644",
+     "sha256": "3108d967c358de9d12fc7a8a0582923dfc780dca414f0586657ad778efde9423"
+    },
+    "CLAUDE.md": {
+     "mode": "644",
+     "sha256": "5a6249a106ed6b12c0c139385be096588df0df26f55e39b953518a2817f5d878"
+    },
+    "private/README.md": {
+     "mode": "644",
+     "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+    },
+    "private/handoffs/README.md": {
+     "mode": "644",
+     "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    },
+    "private/handoffs/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    },
+    "private/ideas/README.md": {
+     "mode": "644",
+     "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+    },
+    "private/ideas/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    },
+    "private/reading/README.md": {
+     "mode": "644",
+     "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+    },
+    "private/reading/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    },
+    "private/tasks/README.md": {
+     "mode": "644",
+     "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+    },
+    "private/tasks/T1.md": {
+     "mode": "644",
+     "sha256": "4e3a543f3340d59ef97010e673dc65e625dab222177728295db557cfce3df8e0"
+    },
+    "private/tasks/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+    }
+   },
+   "folders": [
+    ".claude",
+    ".ledger",
+    "private",
+    "private/handoffs",
+    "private/ideas",
+    "private/reading",
+    "private/tasks"
+   ],
+   "git_facts": {
+    "commits": 0,
+    "git": true,
+    "head": null,
+    "hook_modes": {
+     "pre-commit": "755"
+    },
+    "hooks": [
+     "pre-commit"
+    ],
+    "porcelain": [
+     "?? .gitignore",
+     "?? .ledger/.gitignore",
+     "?? .ledger/config.json",
+     "?? .ledger/manifest.json",
+     "?? CLAUDE.md"
+    ],
+    "staged": []
+   },
+   "texts": {
+    ".claude/settings.local.json": "setup/claude/settings.local.json",
+    ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+    ".gitignore": "setup/gitignore",
+    ".ledger/.gitignore": "setup/ledger/gitignore",
+    ".ledger/config.json": "setup/ledger/config.json",
+    ".ledger/manifest.json": "setup/ledger/manifest.json",
+    "CLAUDE.md": "setup/claude-rules.md",
+    "private/handoffs/README.md": "setup/private/handoffs/README.md",
+    "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+    "private/tasks/README.md": "setup/private/tasks/README.md",
+    "private/tasks/T1.md": "setup/private/tasks/T1.md",
+    "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md"
+   }
+  },
+  "turn-on": {
+   "files": {
+    ".claude/settings.local.json": {
+     "mode": "644",
+     "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+    },
+    ".gitignore": {
+     "mode": "644",
+     "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+    },
+    ".ledger/.gitignore": {
+     "mode": "600",
+     "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    },
+    ".ledger/config.json": {
+     "mode": "600",
+     "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+    },
+    ".ledger/config.local.json": {
+     "mode": "600",
+     "sha256": "6472e69db4067e636cbf810e69bcfb8b37641d22f70c7ba144b9f1897d6d38e9"
+    },
+    ".ledger/manifest.json": {
+     "mode": "600",
+     "sha256": "3108d967c358de9d12fc7a8a0582923dfc780dca414f0586657ad778efde9423"
+    },
+    "CLAUDE.md": {
+     "mode": "644",
+     "sha256": "5a6249a106ed6b12c0c139385be096588df0df26f55e39b953518a2817f5d878"
+    },
+    "private/README.md": {
+     "mode": "644",
+     "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+    },
+    "private/handoffs/README.md": {
+     "mode": "644",
+     "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    },
+    "private/handoffs/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    },
+    "private/ideas/README.md": {
+     "mode": "644",
+     "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+    },
+    "private/ideas/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    },
+    "private/reading/README.md": {
+     "mode": "644",
+     "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+    },
+    "private/reading/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    },
+    "private/tasks/README.md": {
+     "mode": "644",
+     "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+    },
+    "private/tasks/T1.md": {
+     "mode": "644",
+     "sha256": "4e3a543f3340d59ef97010e673dc65e625dab222177728295db557cfce3df8e0"
+    },
+    "private/tasks/TEMPLATE.md": {
+     "mode": "644",
+     "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+    }
+   },
+   "folders": [
+    ".claude",
+    ".ledger",
+    "private",
+    "private/handoffs",
+    "private/ideas",
+    "private/reading",
+    "private/tasks"
+   ],
+   "git_facts": {
+    "commits": 0,
+    "git": true,
+    "head": null,
+    "hook_modes": {
+     "pre-commit": "755"
+    },
+    "hooks": [
+     "pre-commit"
+    ],
+    "porcelain": [
+     "?? .gitignore",
+     "?? .ledger/.gitignore",
+     "?? .ledger/config.json",
+     "?? .ledger/manifest.json",
+     "?? CLAUDE.md"
+    ],
+    "staged": []
+   },
+   "texts": {
+    ".claude/settings.local.json": "setup/claude/settings.local.json",
+    ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+    ".gitignore": "setup/gitignore",
+    ".ledger/.gitignore": "setup/ledger/gitignore",
+    ".ledger/config.json": "setup/ledger/config.json",
+    ".ledger/manifest.json": "setup/ledger/manifest.json",
+    "CLAUDE.md": "setup/claude-rules.md",
+    "private/handoffs/README.md": "setup/private/handoffs/README.md",
+    "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+    "private/tasks/README.md": "setup/private/tasks/README.md",
+    "private/tasks/T1.md": "setup/private/tasks/T1.md",
+    "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md"
+   }
+  }
+ },
+ "plugin": true,
+ "plugin_commands": [
+  "human-in-the-way:dashboard",
+  "human-in-the-way:desk",
+  "human-in-the-way:handoff",
+  "human-in-the-way:setup"
+ ],
+ "plugin_loaded": true,
+ "projects_folder": "removed",
+ "reply_end": {
+  "lines_after": null,
+  "status_line": "none"
+ },
+ "seconds": 137.8,
+ "session_seconds": 137.2,
+ "start": "full",
+ "subtype": "success",
+ "timed_out": false,
+ "turns": 58,
+ "v": 1
+}

@@ -1,0 +1,204 @@
+{
+  "v": 1,
+  "folder": "ideas",
+  "ideas": [
+    {
+      "slug": "block-size-normalisation",
+      "title": "Canopy share should be weighted by block area",
+      "status": "kept",
+      "proposed_by": "me",
+      "opened": "2026-03-06",
+      "tasks": [
+        "T4"
+      ],
+      "path": "ideas/block-size-normalisation.md",
+      "outcomes": 1,
+      "latest_outcome": "2026-03-09",
+      "revisit_if": false,
+      "cites": [],
+      "cited_by": [],
+      "problems": []
+    },
+    {
+      "slug": "canopy-threshold",
+      "title": "Below 15 % canopy there is no measurable cooling",
+      "status": "raw",
+      "proposed_by": "me",
+      "opened": "2026-03-10",
+      "tasks": [],
+      "path": "ideas/canopy-threshold.md",
+      "outcomes": 0,
+      "latest_outcome": null,
+      "revisit_if": false,
+      "cites": [
+        "night-cooling-differs"
+      ],
+      "cited_by": [],
+      "problems": []
+    },
+    {
+      "slug": "citizen-sensors",
+      "title": "Residents' own weather stations can fill the gaps",
+      "status": "parked",
+      "proposed_by": "agent",
+      "opened": "2026-03-08",
+      "tasks": [
+        "T1"
+      ],
+      "path": "ideas/citizen-sensors.md",
+      "outcomes": 1,
+      "latest_outcome": "2026-03-09",
+      "revisit_if": true,
+      "cites": [
+        "sensor-height-bias"
+      ],
+      "cited_by": [],
+      "problems": []
+    },
+    {
+      "slug": "heatwave-days-only",
+      "title": "The effect is larger on the hottest tenth of days",
+      "status": "raw",
+      "proposed_by": "agent",
+      "opened": "2026-03-11",
+      "tasks": [],
+      "path": "ideas/heatwave-days-only.md",
+      "outcomes": 0,
+      "latest_outcome": null,
+      "revisit_if": false,
+      "cites": [
+        "night-cooling-differs"
+      ],
+      "cited_by": [],
+      "problems": []
+    },
+    {
+      "slug": "irrigated-lawns-confound",
+      "title": "Watered lawns cool a block as much as its trees do",
+      "status": "testing",
+      "proposed_by": "agent",
+      "opened": "2026-03-09",
+      "tasks": [
+        "T6"
+      ],
+      "path": "ideas/irrigated-lawns-confound.md",
+      "outcomes": 1,
+      "latest_outcome": "2026-03-12",
+      "revisit_if": false,
+      "cites": [
+        "paved-share-instead"
+      ],
+      "cited_by": [
+        "paved-share-instead"
+      ],
+      "problems": []
+    },
+    {
+      "slug": "night-cooling-differs",
+      "title": "Trees cool afternoons more than nights",
+      "status": "testing",
+      "proposed_by": "me",
+      "opened": "2026-03-03",
+      "tasks": [
+        "T5"
+      ],
+      "path": "ideas/night-cooling-differs.md",
+      "outcomes": 1,
+      "latest_outcome": "2026-03-12",
+      "revisit_if": false,
+      "cites": [],
+      "cited_by": [
+        "canopy-threshold",
+        "heatwave-days-only"
+      ],
+      "problems": []
+    },
+    {
+      "slug": "paved-share-instead",
+      "title": "Paved share explains cooling better than canopy share",
+      "status": "merged",
+      "proposed_by": "me",
+      "opened": "2026-03-07",
+      "tasks": [
+        "T5"
+      ],
+      "path": "ideas/paved-share-instead.md",
+      "outcomes": 1,
+      "latest_outcome": "2026-03-10",
+      "revisit_if": false,
+      "cites": [
+        "irrigated-lawns-confound"
+      ],
+      "cited_by": [
+        "irrigated-lawns-confound"
+      ],
+      "problems": []
+    },
+    {
+      "slug": "satellite-as-truth",
+      "title": "Satellite surface temperature can replace the sensors",
+      "status": "killed",
+      "proposed_by": "agent",
+      "opened": "2026-03-05",
+      "tasks": [
+        "T8"
+      ],
+      "path": "ideas/satellite-as-truth.md",
+      "outcomes": 2,
+      "latest_outcome": "2026-03-11",
+      "revisit_if": true,
+      "cites": [],
+      "cited_by": [],
+      "problems": []
+    },
+    {
+      "slug": "sensor-height-bias",
+      "title": "Sensors mounted above three metres read cooler",
+      "status": "kept",
+      "proposed_by": "agent",
+      "opened": "2026-03-05",
+      "tasks": [
+        "T3"
+      ],
+      "path": "ideas/sensor-height-bias.md",
+      "outcomes": 2,
+      "latest_outcome": "2026-03-11",
+      "revisit_if": false,
+      "cites": [],
+      "cited_by": [
+        "citizen-sensors"
+      ],
+      "problems": []
+    },
+    {
+      "slug": "species-matters",
+      "title": "Broad-leaved species cool more than conifers",
+      "status": "parked",
+      "proposed_by": "me",
+      "opened": "2026-03-04",
+      "tasks": [],
+      "path": "ideas/species-matters.md",
+      "outcomes": 1,
+      "latest_outcome": "2026-03-05",
+      "revisit_if": true,
+      "cites": [],
+      "cited_by": [],
+      "problems": []
+    }
+  ],
+  "reading": [
+    {
+      "path": "reading/2026-03-03-urban-heat-review.md",
+      "title": "A review of urban heat and vegetation",
+      "date": "2026-03-03",
+      "checked": "yes"
+    },
+    {
+      "path": "reading/2026-03-07-low-cost-sensor-bias.md",
+      "title": "Bias in low-cost air temperature sensors",
+      "date": "2026-03-07",
+      "checked": "no"
+    }
+  ],
+  "problems": []
+}

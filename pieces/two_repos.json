@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "id": "two_repos",
+  "order": 4,
+  "name": "Two repositories",
+  "purpose": "The why (plans, tasks, ideas and the reasons behind decisions) goes in a private repository, a folder inside the public one that the public one ignores, and a guard refuses a public commit that holds anything from it. Take it only if you publish this project, or plan to.",
+  "question": "One repository or two, with the why kept in a private one inside this folder?",
+  "usual": false,
+  "needs_plugin": false,
+  "needs_git": true,
+  "needs": [],
+  "choices": [
+    {
+      "key": "private",
+      "question": "Which folder should hold the private repository?",
+      "default": "private"
+    }
+  ],
+  "adds": [
+    {
+      "kind": "block",
+      "to": ".gitignore",
+      "from": "templates/two_repos/gitignore-block.txt",
+      "marker": "two-repos"
+    },
+    {
+      "kind": "file",
+      "to": ".git/hooks/pre-commit",
+      "from": "templates/two_repos/pre-commit",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{private}/README.md",
+      "from": "templates/two_repos/private-README.md",
+      "marker": null
+    }
+  ],
+  "cannot_undo": [
+    "The private repository, its files and its history stay where they are.",
+    "Without the block in .gitignore the private folder shows as untracked again, so one careless git add could commit it.",
+    "The guard leaves this clone only while it is byte for byte the kit's template with the private folder filled in, and the private folder's README only while it is as setup wrote it; other clones never had the guard.",
+    "The tool's remove leaves rule 15 in the rules block; a removal by an agent ends by writing the block again without it."
+  ]
+}

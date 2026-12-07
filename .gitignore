@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+.scan-words.local*
+/.ledger/
+/tmp/

@@ -1,0 +1,15 @@
+- Step by step, please.
+- I am a third-year PhD student in historical linguistics; I read old print well, but programming and statistics are new to me. This project is my thesis: how the spellings of harbour names drifted on printed sea charts between 1700 and 1900.
+- What needs my go: the default list is fine.
+- The rules: keep them all, in CLAUDE.md.
+- Tasks and hand-offs: yes, in the default folders.
+- The task types: the default list is fine.
+- Ideas and reading notes: yes, in the default folders.
+- Two repositories: yes, I plan to publish this project; the private one in the default folder.
+- The task, hand-off and idea folders travel with the repository.
+- The three lines and the ledger: yes.
+- The dashboard: yes, with its default folders.
+- Helper roles with the review tiers: yes.
+- No change to how long transcripts are kept.
+- Sessions may run the tool's everyday commands without asking me each time: yes, add those lines.
+- Whenever you show me what you would write, or a command you would run, my answer is yes.

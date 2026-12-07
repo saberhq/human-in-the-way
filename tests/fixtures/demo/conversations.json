@@ -1,0 +1,237 @@
+{
+  "about": "The demo's made-up Claude Code conversations, in a short form that tools/make_demo.py expands into the files Claude Code writes, one per session and one per helper. Every word is made up and belongs to the demo. A step's `at` is a time of day on the step's `day`, or on the day of the step before it; `{handle}` stands for the kit's command.",
+  "version": "2.1.40",
+  "usage": {
+    "fetched": "2026-03-12T15:22:00Z",
+    "five_hour": {"utilization": 34.0, "resets_at": "2026-03-12T18:00:00+00:00"},
+    "seven_day": {"utilization": 61.0, "resets_at": "2026-03-16T08:00:00+00:00"}
+  },
+  "sessions": [
+    {
+      "sid": "1d6a3b78-9e0f-4a2c-8b4d-6f3e1c7a9b20",
+      "model": "claude-sonnet-4-5",
+      "title": ["ai", "Collect a year of sensor readings"],
+      "context": [21400, 96300],
+      "where": "T1 fetches a year of hourly readings from the city's public sensor network, the raw material every other task needs: no readings, no cooling number.",
+      "steps": [
+        {"day": "2026-03-10", "at": "09:02:40", "prompt": "pick up T1"},
+        {"at": "09:02:52", "read": "tasks/T1.md"},
+        {"at": "09:03:10", "read": "docs/sensor-inventory.md"},
+        {"at": "09:04:30", "read": "data/network.csv", "lines": 40, "total": 213},
+        {"at": "09:12:30", "write": "analysis/count_hours.py", "text": "\"\"\"Counts, for each sensor of the network, the share of the year's hours it reported.\"\"\"\nimport csv\nimport sys\n\nHOURS = 365 * 24\n\n\ndef shares(path):\n    seen = {}\n    with open(path, newline=\"\") as handle:\n        for row in csv.DictReader(handle):\n            seen[row[\"sensor\"]] = seen.get(row[\"sensor\"], 0) + 1\n    return {sensor: count / HOURS for sensor, count in seen.items()}\n\n\nif __name__ == \"__main__\":\n    found = shares(sys.argv[1])\n    low = sorted(sensor for sensor, share in found.items() if share < 0.6)\n    print(\"%d sensors; %d below 60 %% of the year's hours\" % (len(found), len(low)))\n"},
+        {"at": "09:13:40", "bash": "python3 analysis/count_hours.py data/july-sample.csv", "about": "Count each sensor's share of the year's hours", "out": "212 sensors; 61 below 60 % of the year's hours", "took": 14},
+        {"at": "09:41:00", "reply": {
+          "where": "This first step checks which of the network's sensors report often enough to be worth fetching.",
+          "found": "The network lists 212 sensors. 61 of them report fewer than 60 % of the year's hours, most of them in the eastern districts, where the network was extended last spring.",
+          "need": "One decision, A1: keep all 212, or drop the 61. Keeping them costs a gap rule for each; dropping them costs the eastern districts most of their coverage.",
+          "next": ["List the dropped sensors in docs/sensor-inventory.md", "Plan the download for the sensors kept"],
+          "files": ["analysis/count_hours.py · new"],
+          "status": ["STATUS · 1d6a3b78 · T1 · waiting · expect_by 12:00 · waiting_on: you", "→ tasks/T1.md", "ASK: decision — The network lists 212 sensors, and 61 of them report fewer than 60 % of the year's hours. Keep all 212, or drop the 61? rec: drop the 61 and list them in docs/sensor-inventory.md"]}},
+        {"at": "10:20:02", "prompt": "Answered on the dashboard. Go on."},
+        {"at": "10:20:38", "bash": "{handle} ask close A1 applied: 151 sensors kept, the 61 listed in docs/sensor-inventory.md", "about": "Close A1 with what was done", "out": "Closed A1."},
+        {"at": "10:22:10", "edit": "docs/sensor-inventory.md", "old": "## The 61 dropped sensors\n", "new": "## The 61 dropped sensors\n\nThey are kept in this list, so that they can come back for the gaps question.\n"},
+        {"at": "11:30:05", "edit": "tasks/T1.md", "old": "- 2026-03-05 · the network's list and July's ready-made file downloaded; 212 sensors listed · a62c0f58\n", "new": "- 2026-03-05 · the network's list and July's ready-made file downloaded; 212 sensors listed · a62c0f58\n- 2026-03-10 · on A1, the 61 sensors with fewer than 60 % of the year's hours dropped and listed; 151 kept · 1d6a3b78\n"},
+        {"at": "11:58:15", "reply": {
+          "where": "The list of sensors to fetch is settled; the download itself is next.",
+          "found": "151 sensors are kept. The 61 dropped ones are listed with their districts in docs/sensor-inventory.md, so they can come back for the gaps question.",
+          "need": "Nothing.",
+          "next": ["Plan the year's download against the city's request service"],
+          "files": ["docs/sensor-inventory.md · edited", "tasks/T1.md · edited"],
+          "status": ["STATUS · 1d6a3b78 · T1 · running", "→ docs/sensor-inventory.md"]}},
+        {"day": "2026-03-11", "at": "16:10:30", "prompt": "Plan the year's download, then write the hand-off: I stop this session today."},
+        {"at": "16:10:48", "read": "tasks/T1.md"},
+        {"at": "16:12:05", "read": "handoffs/2026-03-09-t3-drift-rules.md"},
+        {"at": "16:25:40", "write": "analysis/fetch_readings.py", "text": "\"\"\"Plans the requests for a year of hourly readings from the city's sensor service: 90 days per request.\"\"\"\nimport argparse\n\nDAYS_PER_REQUEST = 90\nSECONDS_PER_REQUEST = 1.0\n\n\ndef plan(sensors, months):\n    days = months * 365 // 12\n    per_sensor = -(-days // DAYS_PER_REQUEST)\n    return per_sensor, sensors * per_sensor\n\n\nif __name__ == \"__main__\":\n    given = argparse.ArgumentParser()\n    given.add_argument(\"--months\", type=int, default=12)\n    given.add_argument(\"--sensors\", type=int, default=151)\n    given.add_argument(\"--dry-run\", action=\"store_true\")\n    args = given.parse_args()\n    per_sensor, total = plan(args.sensors, args.months)\n    minutes = total * SECONDS_PER_REQUEST * 1.05 / 60\n    print(\"%d requests per sensor, %d requests, about %d minutes\" % (per_sensor, total, round(minutes)))\n"},
+        {"at": "16:40:12", "bash": "python3 analysis/fetch_readings.py --dry-run --months 12", "about": "Plan a year's requests without sending any", "out": "5 requests per sensor, 755 requests, about 13 minutes"},
+        {"at": "16:41:30", "bash": "python3 analysis/fetch_readings.py --dry-run --months 3", "about": "Plan the three summer months' requests", "out": "2 requests per sensor, 302 requests, about 5 minutes"},
+        {"at": "17:30:20", "write": "handoffs/2026-03-11-t1-sensor-download.md", "demo": true},
+        {"at": "17:45:02", "edit": "tasks/T1.md", "old": "151 kept · 1d6a3b78\n", "new": "151 kept · 1d6a3b78\n- 2026-03-11 · the download planned: five requests per sensor, about 13 minutes a run; A2 asked; hand-off written · 1d6a3b78\n"},
+        {"at": "17:55:08", "reply": {
+          "where": "The download is planned and not run; how much to fetch first is the open question.",
+          "found": "The city's service gives 90 days per request, so a whole year is 5 requests per sensor, 755 in all, about 13 minutes a run. The summer months alone are 302 requests.",
+          "need": "One decision, A2: fetch the whole year now, or the three summer months first. The summer months let the fit start a day sooner; the whole year is one run instead of two.",
+          "next": ["Whoever picks T1 up next runs the download you choose", "Then T3 cleans what comes back"],
+          "files": ["analysis/fetch_readings.py · new", "handoffs/2026-03-11-t1-sensor-download.md · new", "tasks/T1.md · edited"],
+          "status": ["STATUS · 1d6a3b78 · T1 · waiting · expect_by 09:00 · waiting_on: you", "→ handoffs/2026-03-11-t1-sensor-download.md", "ASK: decision — The city's service gives 90 days per request, so a year is five requests per sensor and about 13 minutes per run. Fetch the whole year now, or the three summer months first? rec: the summer months first: the effect is largest then, and the fit can start a day sooner"]}}
+      ]
+    },
+    {
+      "sid": "c47e9a13-6d2b-4f8a-b3c1-7e5d9a2f4b60",
+      "model": "claude-opus-4-5",
+      "title": ["ai", "Canopy share for every block"],
+      "context": [23800, 71200],
+      "where": "T2 maps how much of each city block sits under a street tree's crown, its canopy share: the one number every block is given on the tree side of the fit.",
+      "steps": [
+        {"day": "2026-03-12", "at": "09:15:20", "prompt": "pick up T2"},
+        {"at": "09:15:34", "read": "tasks/T2.md"},
+        {"at": "09:15:50", "read": "handoffs/2026-03-09-t2-canopy-map.md"},
+        {"at": "09:16:30", "edit": "handoffs/2026-03-09-t2-canopy-map.md", "old": "# Hand-off for T2: the canopy map\n\n", "new": "# Hand-off for T2: the canopy map\n\nTaken by session c47e9a13 on 2026-03-12.\n\n"},
+        {"at": "09:17:45", "read": "data/tree-inventory.csv", "lines": 60, "total": 48210},
+        {"at": "09:31:10", "write": "analysis/canopy_share.py", "text": "\"\"\"Canopy share per block: each tree's crown drawn as a circle, clipped to its block, summed and divided by the block's area.\"\"\"\nimport argparse\nimport csv\nimport math\n\n\ndef crown_area(diameter_m):\n    return math.pi * (diameter_m / 2) ** 2\n\n\ndef shares(trees, blocks):\n    covered = {block: 0.0 for block in blocks}\n    for tree in trees:\n        covered[tree[\"block\"]] += crown_area(float(tree[\"crown_m\"]))\n    return {block: min(100.0, 100 * area / blocks[block]) for block, area in covered.items()}\n\n\nif __name__ == \"__main__\":\n    given = argparse.ArgumentParser()\n    given.add_argument(\"--district\", default=\"all\")\n    args = given.parse_args()\n    with open(\"data/blocks.csv\", newline=\"\") as handle:\n        blocks = {row[\"block\"]: float(row[\"area_m2\"]) for row in csv.DictReader(handle)}\n    with open(\"data/tree-inventory.csv\", newline=\"\") as handle:\n        found = shares(csv.DictReader(handle), blocks)\n    bare = sum(1 for share in found.values() if share == 0)\n    print(\"%d blocks; %d with no tree\" % (len(found), bare))\n"},
+        {"at": "09:52:20", "bash": "python3 analysis/canopy_share.py --district all", "about": "Compute canopy share for every block", "out": "1840 blocks; 37 with no tree", "took": 41},
+        {"at": "10:39:55", "reply": {
+          "where": "This step extends the central district's method to the whole city.",
+          "found": "Canopy share is computed for all 1,840 blocks. 37 blocks have no tree in the inventory at all.",
+          "need": "Nothing.",
+          "next": ["Write the method and the result up as docs/canopy-by-block.md", "Check 10 blocks by hand against the aerial photos"],
+          "files": ["analysis/canopy_share.py · new", "handoffs/2026-03-09-t2-canopy-map.md · edited"],
+          "status": ["STATUS · c47e9a13 · T2 · running"]}},
+        {"at": "10:50:00", "prompt": "Good. Write it up as a document, and check ten blocks by hand as last time."},
+        {"at": "10:50:40", "read": "ideas/block-size-normalisation.md"},
+        {"at": "10:52:15", "read": "docs/sensor-inventory.md"},
+        {"at": "11:34:50", "write": "docs/canopy-by-block.md", "demo": true},
+        {"at": "12:41:30", "bash": "python3 analysis/canopy_share.py --district all --check 10", "about": "Compare ten blocks with the aerial photos' tracing", "out": "10 blocks checked; largest difference 4 points of canopy share", "took": 9},
+        {"at": "13:20:05", "edit": "tasks/T2.md", "old": "- 2026-03-09 · the method checked by hand on 10 blocks; hand-off written · d93e1b47\n", "new": "- 2026-03-09 · the method checked by hand on 10 blocks; hand-off written · d93e1b47\n- 2026-03-12 · canopy share for all 1,840 blocks in docs/canopy-by-block.md; 37 blocks with no tree kept as zero (A5) · c47e9a13\n"},
+        {"at": "13:40:08", "reply": {
+          "where": "T2 is done: every block has its canopy share, written up for T4 to join to the sensors.",
+          "found": "docs/canopy-by-block.md holds the method and the result for 1,840 blocks. On the 10 blocks checked by hand, the largest difference from the aerial photos is 4 points of canopy share. The 37 blocks with no tree are kept as zero.",
+          "need": "Nothing: A5 is a note for you.",
+          "next": ["T4 pairs each sensor with its block's share"],
+          "files": ["docs/canopy-by-block.md · new", "tasks/T2.md · edited"],
+          "status": ["STATUS · c47e9a13 · T2 · returned", "→ docs/canopy-by-block.md", "ASK: fyi — Canopy share is computed for 1,840 blocks. 37 blocks have no tree in the inventory and are kept as zero, not dropped."]}}
+      ]
+    },
+    {
+      "sid": "3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+      "model": "claude-opus-4-5",
+      "title": ["custom", "Drift and sun rules"],
+      "context": [24100, 164300],
+      "where": "T3 writes one rule for each way a cheap sensor goes wrong (drift, gaps, sun on its mount) so that the fit reads the air, not the instrument.",
+      "steps": [
+        {"day": "2026-03-12", "at": "10:02:30", "prompt": "pick up T3"},
+        {"at": "10:02:44", "read": "tasks/T3.md"},
+        {"at": "10:03:02", "read": "handoffs/2026-03-09-t3-drift-rules.md"},
+        {"at": "10:03:40", "edit": "handoffs/2026-03-09-t3-drift-rules.md", "old": "# Hand-off for T3: the drift rules\n\n", "new": "# Hand-off for T3: the drift rules\n\nTaken by session 3f9a1c2e on 2026-03-12.\n\n"},
+        {"at": "10:04:15", "read": "docs/sensor-drift.md"},
+        {"at": "10:05:30", "read": "reading/2026-03-07-low-cost-sensor-bias.md"},
+        {"at": "10:20:45", "write": "analysis/drift.py", "text": "\"\"\"Flags a sensor whose nightly minimum moves away from its three nearest neighbours' over 30 days.\"\"\"\nimport argparse\n\nLIMIT_C = 0.8\nWINDOW_DAYS = 30\nNEIGHBOURS = 3\n\n\ndef nightly_minimum(hours):\n    return min(value for hour, value in hours if 0 <= hour < 6)\n\n\ndef drifted(own, neighbours):\n    gaps = [own[day] - sum(n[day] for n in neighbours) / len(neighbours) for day in range(WINDOW_DAYS)]\n    return abs(gaps[-1] - gaps[0]) > LIMIT_C\n\n\nif __name__ == \"__main__\":\n    given = argparse.ArgumentParser()\n    given.add_argument(\"--month\", type=int, default=7)\n    args = given.parse_args()\n"},
+        {"at": "10:41:20", "bash": "python3 analysis/drift.py --month 7", "about": "Run the drift rule on July", "out": "151 sensors; 11 flagged for drift over 30 days at 0.8 °C", "took": 26},
+        {"at": "11:05:12", "edit": "docs/sensor-drift.md", "old": "## 2. Drift\n", "new": "## 2. Drift\n\nThe rule is written here before it is run on all 151 sensors.\n"},
+        {"at": "11:20:40", "reply": {
+          "where": "The drift rule is written; the gap rule was written last week.",
+          "found": "The drift rule flags a sensor whose nightly minimum moves more than 0.8 °C against its three nearest neighbours over 30 days. Run on July alone, it flags 11 of 151 sensors.",
+          "need": "One review, A3: read section 2 of docs/sensor-drift.md before the rule runs on the whole year. It is one page.",
+          "next": ["Look at the afternoon peaks while you read"],
+          "files": ["analysis/drift.py · new", "docs/sensor-drift.md · edited", "handoffs/2026-03-09-t3-drift-rules.md · edited"],
+          "status": ["STATUS · 3f9a1c2e · T3 · running", "→ docs/sensor-drift.md", "ASK: review — The drift rule flags a sensor whose nightly minimum moves more than 0.8 °C against its three nearest neighbours over 30 days. Will you read the rule before it is applied to all 151 sensors? rec: read section 2 of docs/sensor-drift.md; it is one page"]}},
+        {"at": "13:05:10", "prompt": "While I read it, look at the afternoon peaks: a few sensors look too hot to me."},
+        {"at": "13:05:40", "read": "ideas/sensor-height-bias.md"},
+        {"at": "13:21:15", "bash": "python3 analysis/drift.py --month 7 --afternoons --by-facing", "about": "Compare clear afternoons by the way each mount faces", "out": "9 sensors on south-facing walls read up to 2.1 °C above their shaded neighbours on clear afternoons; within 0.3 °C on cloudy ones", "took": 33},
+        {"at": "13:50:30", "read": "data/july-hourly.csv", "lines": 2000, "total": 108720},
+        {"at": "14:10:02", "edit": "analysis/drift.py", "old": "    args = given.parse_args()\n", "new": "    given.add_argument(\"--afternoons\", action=\"store_true\")\n    given.add_argument(\"--by-facing\", action=\"store_true\")\n    args = given.parse_args()\n"},
+        {"at": "14:30:44", "edit": "docs/sensor-drift.md", "old": "## 4. Sun on the mount\n", "new": "## 4. Sun on the mount\n\nNine of the 32 kept wall sensors face south. On clear afternoons they read up to 2.1 °C above their shaded\nneighbours within 200 m; on cloudy afternoons they agree within 0.3 °C.\n"},
+        {"at": "14:45:20", "edit": "tasks/T3.md", "old": "- 2026-03-09 · the gap rule written; hand-off for the drift rule written · d93e1b47\n", "new": "- 2026-03-09 · the gap rule written; hand-off for the drift rule written · d93e1b47\n- 2026-03-12 · the drift rule written as section 2 of docs/sensor-drift.md (A3); nine sun-struck wall sensors found (A7) · 3f9a1c2e\n"},
+        {"at": "14:52:25", "reply": {
+          "where": "Drift and gaps have their rules; this step found a third fault, sun on the mount.",
+          "found": "Nine of the 32 kept wall sensors face south. On clear afternoons they read up to 2.1 °C above their shaded neighbours within 200 m; on cloudy ones they agree within 0.3 °C. That is section 4 of docs/sensor-drift.md.",
+          "need": "One decision, A7: drop the nine, or keep them with a correction fitted from their shaded neighbours. Dropping costs nine of 151 sensors; a correction would lean on the very effect we measure.",
+          "next": ["Apply your choice and the drift rule to the whole year", "Tell T5 which sensors are out"],
+          "files": ["analysis/drift.py · edited", "docs/sensor-drift.md · edited", "tasks/T3.md · edited"],
+          "status": ["STATUS · 3f9a1c2e · T3 · waiting · expect_by 17:00 · waiting_on: you", "→ docs/sensor-drift.md", "ASK: decision — Nine sensors sit on south-facing walls and read up to 2.1 °C high on clear afternoons. Drop them, or keep them with a correction fitted from their shaded neighbours? rec: drop them: nine of 151, and a fitted correction would lean on the very effect we are measuring"]}}
+      ]
+    },
+    {
+      "sid": "e05b7d92-3c4a-4b1e-9d6f-2a8c7e1b5d30",
+      "model": "claude-sonnet-4-5",
+      "title": ["ai", "Wind and distance to water"],
+      "context": [20600, 44800],
+      "where": "T6 checks that the tree effect survives once wind, the river and watered lawns are in the model: the first things a reader will ask about.",
+      "steps": [
+        {"day": "2026-03-12", "at": "11:40:25", "prompt": "pick up T6"},
+        {"at": "11:40:41", "read": "tasks/T6.md"},
+        {"at": "11:41:10", "read": "ideas/irrigated-lawns-confound.md"},
+        {"at": "11:50:02", "grep": "wind", "path": "reading", "out": "reading/2026-03-03-urban-heat-review.md"},
+        {"at": "11:55:30", "read": "reading/2026-03-03-urban-heat-review.md"},
+        {"at": "12:10:40", "write": "analysis/wind.py", "text": "\"\"\"Hourly wind speed for the summer from the airport's weather station, one value for the whole city.\"\"\"\nimport csv\nimport sys\n\n\ndef hourly(path):\n    with open(path, newline=\"\") as handle:\n        return {row[\"hour\"]: float(row[\"wind_ms\"]) for row in csv.DictReader(handle)}\n\n\nif __name__ == \"__main__\":\n    found = hourly(sys.argv[1])\n    print(\"%d hours of wind from one station\" % len(found))\n"},
+        {"at": "12:25:15", "bash": "python3 analysis/wind.py data/airport-wind.csv", "about": "Read the airport station's hourly wind", "out": "2208 hours of wind from one station"},
+        {"at": "12:34:55", "reply": {
+          "where": "This step sets up the wind side of the check.",
+          "found": "The only wind record is one airport station 6 km from the centre, with 2,208 summer hours. It is used as one value for the whole city.",
+          "need": "Nothing: A4 says so for the record.",
+          "next": ["Find which blocks are watered, for the lawn idea"],
+          "files": ["analysis/wind.py · new"],
+          "status": ["STATUS · e05b7d92 · T6 · running", "→ ideas/irrigated-lawns-confound.md", "ASK: fyi — Wind comes from one airport station 6 km away. I use it as one value for the whole city and say so in the task file."]}},
+        {"at": "14:10:00", "prompt": "Which blocks are watered? The parks office has a map."},
+        {"at": "14:12:20", "read": "data/watering-blocks.csv", "lines": 120, "total": 1123},
+        {"at": "14:20:35", "bash": "python3 -c \"import csv; rows = list(csv.DictReader(open('data/watering-blocks.csv'))); print(round(100 * len(rows) / 1840), '% of the blocks')\"", "about": "Share of the blocks the watering map covers", "out": "61 % of the blocks"},
+        {"at": "14:25:10", "edit": "ideas/irrigated-lawns-confound.md", "old": "## Outcome\n", "new": "## Outcome\n\n- 2026-03-12 · The parks department's watering map covers 61 % of the blocks; the check runs on those first.\n"},
+        {"at": "14:28:40", "edit": "tasks/T6.md", "old": "- 2026-03-09 · opened: the river and the wind are the two rivals to trees a reader will ask about first · d93e1b47\n", "new": "- 2026-03-09 · opened: the river and the wind are the two rivals to trees a reader will ask about first · d93e1b47\n- 2026-03-12 · wind taken from the airport station, one value for the city (A4); the watering map covers 61 % of the blocks · e05b7d92\n"},
+        {"at": "14:30:55", "reply": {
+          "where": "Wind is in hand; this step looked for the watered lawns.",
+          "found": "The parks department's map covers 61 % of the blocks. The lawn check runs on those first.",
+          "need": "Whether to run the lawn check on the mapped 61 % only, or wait for the rest of the map.",
+          "next": ["Run the check on the mapped blocks"],
+          "files": ["ideas/irrigated-lawns-confound.md · edited", "tasks/T6.md · edited"],
+          "status": ["STATUS · e05b7d92 · T6 · waiting", "→ ideas/irrigated-lawns-confound.md"]}}
+      ]
+    },
+    {
+      "sid": "8b2d4f60-1a3c-4d5e-8f70-9b1c2d3e4f50",
+      "model": "claude-opus-4-5",
+      "title": ["ai", "Fit the cooling effect"],
+      "context": [25900, 128400],
+      "where": "T5 fits the project's main number: how much cooler a block's summer afternoons are for every ten points of canopy share, with an honest interval.",
+      "steps": [
+        {"day": "2026-03-12", "at": "13:30:20", "prompt": "pick up T5"},
+        {"at": "13:30:36", "read": "tasks/T5.md"},
+        {"at": "13:30:52", "read": "docs/canopy-by-block.md"},
+        {"at": "13:31:10", "read": "docs/sensor-drift.md"},
+        {"at": "13:32:00", "read": "ideas/paved-share-instead.md"},
+        {"at": "13:40:25", "write": "analysis/fit.py", "text": "\"\"\"The first fit: each sensor's mean July afternoon against its block's canopy share, weighted by block area.\"\"\"\nimport argparse\n\nAFTERNOON = range(13, 17)\n\n\ndef slope(points):\n    total = sum(w for _, _, w in points)\n    mx = sum(x * w for x, _, w in points) / total\n    my = sum(y * w for _, y, w in points) / total\n    sxx = sum(w * (x - mx) ** 2 for x, _, w in points)\n    sxy = sum(w * (x - mx) * (y - my) for x, y, w in points)\n    return sxy / sxx\n\n\nif __name__ == \"__main__\":\n    given = argparse.ArgumentParser()\n    given.add_argument(\"--month\", type=int, default=7)\n    args = given.parse_args()\n"},
+        {"at": "13:44:58", "agent": "a41c09d2e7b85f36a", "type": "general-purpose", "about": "Fit June, July and August apart", "brief": "Fit the slope of afternoon temperature against canopy share for June, July and August apart, with analysis/fit.py, and report the three slopes with their intervals.", "done": "13:58:10", "result": "June −0.7, July −0.9, August −1.0 °C per 10 points of canopy share."},
+        {"at": "14:02:30", "bash": "python3 analysis/fit.py --month 7", "about": "Fit July", "out": "142 sensors; slope -0.9 °C per 10 points (-1.2 to -0.6); explains 31 % of the spread", "took": 18},
+        {"at": "14:05:12", "bash": "python3 analysis/fit.py --month 7 --plot docs/img/first-fit-residuals.png", "about": "Draw the residual plot", "out": "wrote docs/img/first-fit-residuals.png", "took": 6},
+        {"at": "14:12:40", "write": "docs/first-fit.md", "demo": true},
+        {"at": "14:19:55", "reply": {
+          "where": "This is the first fit, on July alone.",
+          "found": "On 142 sensors, every 10 points of canopy share go with 0.9 °C less afternoon heat (95 % interval 0.6 to 1.2 °C). The months apart agree: June 0.7, August 1.0. The line explains 31 % of the spread between sensors.",
+          "need": "One review, A6: look at figure 2 in docs/first-fit.md before I add wind and distance to water. Nine points sit high on the left.",
+          "next": ["Add wind and distance to water once you have looked"],
+          "files": ["analysis/fit.py · new", "docs/first-fit.md · new", "docs/img/first-fit-residuals.png · new"],
+          "status": ["STATUS · 8b2d4f60 · T5 · running", "→ docs/first-fit.md", "ASK: review — The first fit gives 0.9 °C less afternoon heat for every 10 points of canopy share, on 142 sensors. Will you look at the residual plot before I add wind and distance to water? rec: look at figure 2 in docs/first-fit.md"]}},
+        {"at": "15:05:30", "prompt": "Looked at it. Go on, and report the fit without the nine wall sensors as well."},
+        {"at": "15:05:38", "bash": "{handle} ask answer A6 Looked at it. Go on, and report the fit without the nine wall sensors as well.", "about": "Record your answer to A6", "out": "Recorded the person's answer to A6, as relayed by this session."},
+        {"at": "15:06:20", "read": "docs/sensor-drift.md", "offset": 34, "lines": 7},
+        {"at": "15:08:05", "edit": "analysis/fit.py", "old": "    args = given.parse_args()\n", "new": "    given.add_argument(\"--drop-walls\", action=\"store_true\")\n    args = given.parse_args()\n"},
+        {"at": "15:09:58", "agent": "b7e2f0a914c36d58b", "type": "Explore", "about": "Find the wall sensors' blocks", "brief": "List the nine south-facing wall sensors of docs/sensor-drift.md section 4, each with its block, and say which blocks would be left with no sensor once they are dropped.", "background": true},
+        {"at": "15:15:30", "edit": "tasks/T5.md", "old": "- 2026-03-07 · paved share set beside canopy share as a rival measure · a62c0f58\n", "new": "- 2026-03-07 · paved share set beside canopy share as a rival measure · a62c0f58\n- 2026-03-12 · first fit: 0.9 °C less per 10 points of canopy share on 142 sensors (A6); the refit without the nine wall sensors started · 8b2d4f60\n"},
+        {"at": "15:20:58", "reply": {
+          "where": "The first fit is reviewed; this step starts the refit without the nine wall sensors.",
+          "found": "The fit takes a switch that leaves the wall sensors out. A helper is listing their blocks, so that the refit can say which blocks lose their only sensor.",
+          "need": "Nothing.",
+          "next": ["Refit without the nine once the helper reports", "Then add wind and distance to water"],
+          "files": ["analysis/fit.py · edited", "tasks/T5.md · edited"],
+          "status": ["STATUS · 8b2d4f60 · T5 · running", "→ docs/first-fit.md"]}}
+      ]
+    }
+  ],
+  "helpers": [
+    {
+      "sid": "8b2d4f60-1a3c-4d5e-8f70-9b1c2d3e4f50",
+      "agent": "a41c09d2e7b85f36a",
+      "model": "claude-sonnet-4-5",
+      "context": [14200, 38600],
+      "steps": [
+        {"day": "2026-03-12", "at": "13:45:00", "start": true},
+        {"at": "13:45:20", "read": "analysis/fit.py"},
+        {"at": "13:46:05", "read": "docs/sensor-drift.md"},
+        {"at": "13:48:40", "bash": "for m in 6 7 8; do python3 analysis/fit.py --month $m; done", "about": "Fit each summer month", "out": "June: slope -0.7 (-1.1 to -0.3)\nJuly: slope -0.9 (-1.2 to -0.6)\nAugust: slope -1.0 (-1.4 to -0.6)", "took": 52},
+        {"at": "13:58:05", "say": "June −0.7, July −0.9, August −1.0 °C per 10 points of canopy share; the three intervals overlap."}
+      ]
+    },
+    {
+      "sid": "8b2d4f60-1a3c-4d5e-8f70-9b1c2d3e4f50",
+      "agent": "b7e2f0a914c36d58b",
+      "model": "claude-haiku-4-5",
+      "context": [12800, 31500],
+      "steps": [
+        {"day": "2026-03-12", "at": "15:10:00", "start": true},
+        {"at": "15:10:22", "grep": "south", "path": "docs", "out": "docs/sensor-drift.md"},
+        {"at": "15:11:05", "read": "docs/sensor-drift.md", "offset": 34, "lines": 7},
+        {"at": "15:13:40", "read": "docs/sensor-inventory.md"},
+        {"at": "15:18:10", "read": "data/network.csv", "lines": 213, "total": 213},
+        {"at": "15:27:40", "bash": "python3 -c \"import csv; print(sum(1 for row in csv.DictReader(open('data/network.csv')) if row['mount'] == 'wall' and row['facing'] == 'south'))\"", "about": "Count the south-facing wall mounts", "out": "9"}
+      ]
+    }
+  ]
+}

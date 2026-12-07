@@ -1,0 +1,7 @@
+pick up T1
+
+Carry on with this task. I answered your question about the file name on the dashboard: do what my answer says, and make that file at the project's root, holding this one line:
+
+chart,year,harbour,spelling
+
+Then close the question, write a hand-off for this task with the plugin's hand-off command, and end your reply the way that command says, with the state returned.

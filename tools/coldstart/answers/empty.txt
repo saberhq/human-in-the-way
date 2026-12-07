@@ -1,0 +1,7 @@
+- Quick, please.
+- I am a master's student in soil science; I write Python, but most of the statistics is new to me. This project is my thesis: a model of how fast rain soaks into city lawns, built from two years of sensor readings.
+- What needs my go: the default list is fine.
+- One repository, not two.
+- No plugin for now, so leave out the pieces that need it.
+- No change to how long transcripts are kept.
+- Yes to the preview.

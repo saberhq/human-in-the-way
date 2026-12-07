@@ -1,0 +1,17 @@
+{
+  "name": "human-in-the-way",
+  "description": "One plugin: a three-line report filed in a local ledger of questions, a command-line tool and a local dashboard.",
+  "owner": {
+    "name": "Saber HQ"
+  },
+  "plugins": [
+    {
+      "name": "human-in-the-way",
+      "source": "./",
+      "description": "A three-line report that a hook files in a local ledger of questions, with a command-line tool and a local dashboard.",
+      "category": "productivity",
+      "keywords": ["workflow", "tasks", "status", "hooks", "dashboard", "local", "multi-session", "parallel-sessions", "human-in-the-loop", "handoff", "questions", "project-management", "no-telemetry"],
+      "tags": ["multi-session", "human-in-the-loop", "dashboard", "local"]
+    }
+  ]
+}

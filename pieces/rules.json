@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "id": "rules",
+  "order": 1,
+  "name": "The rules file",
+  "purpose": "One marked block in your rules file that every session reads at its start: who it writes for, what needs your go, the numbered rules with the problem each prevents, and the five parts of a reply; the rule on the three lines joins once the kit is turned on here. It stays under 80 lines, and your own text in the file is left as it is.",
+  "question": "Add these rules to your rules file, striking any you do not want by number?",
+  "usual": true,
+  "needs_plugin": false,
+  "needs_git": false,
+  "needs": [],
+  "choices": [
+    {
+      "key": "reader",
+      "question": "Who are you, and what is this project, in two sentences?",
+      "default": "I own this project. Explain each term the first time you use it."
+    },
+    {
+      "key": "gates",
+      "question": "What needs your go before a session does it?",
+      "default": [
+        "a push",
+        "spending money",
+        "deleting data",
+        "anything sent out under my name"
+      ]
+    },
+    {
+      "key": "struck",
+      "question": "Which rules, by number, should be left out?",
+      "default": []
+    },
+    {
+      "key": "rules_file",
+      "question": "Should the rules go in CLAUDE.md, or in AGENTS.md with one import line in CLAUDE.md (the default when only AGENTS.md exists, since a new CLAUDE.md alone would stop it being read)?",
+      "default": "CLAUDE.md"
+    }
+  ],
+  "adds": [
+    {
+      "kind": "block",
+      "to": "{rules_file}",
+      "from": "templates/rules/block.md",
+      "marker": "rules"
+    },
+    {
+      "kind": "block",
+      "to": "CLAUDE.md",
+      "from": "templates/rules/import.md",
+      "marker": "agents-import"
+    }
+  ],
+  "cannot_undo": [
+    "A word the person or a session changed inside the rules block goes with the block.",
+    "A rules file that setup made stays, holding whatever was written outside the blocks; a CLAUDE.md made only for the import goes once nothing but white space is left in it."
+  ]
+}

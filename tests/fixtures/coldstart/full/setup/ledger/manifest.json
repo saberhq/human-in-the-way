@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "entries": [
+    {"path": "CLAUDE.md", "piece": "rules", "kind": "block", "sha256": null, "marker": "rules", "added": "2026-12-02"},
+    {"path": "private", "piece": "two_repos", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/tasks", "piece": "tasks", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/handoffs", "piece": "tasks", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/ideas", "piece": "ideas", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/reading", "piece": "ideas", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/tasks/README.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/tasks/TEMPLATE.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/tasks/T1.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/handoffs/README.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/handoffs/TEMPLATE.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/ideas/README.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/ideas/TEMPLATE.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/reading/README.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/reading/TEMPLATE.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": "private/README.md", "piece": "two_repos", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-02"},
+    {"path": ".gitignore", "piece": "two_repos", "kind": "block", "sha256": null, "marker": "two-repos", "added": "2026-12-02"}
+  ]
+}

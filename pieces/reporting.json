@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "reporting",
+  "order": 5,
+  "name": "The three lines and the ledger",
+  "purpose": "A session that ends a piece of work closes its reply with three lines: which session, which task, its state, the file with the result, and one question for you. Once the plugin is installed and turned on, a hook files them in a local ledger, where each question gets an id and stays on record after its session ends.",
+  "question": "The three-line report with its ledger of questions?",
+  "usual": true,
+  "needs_plugin": true,
+  "needs_git": false,
+  "needs": [],
+  "choices": [],
+  "adds": [],
+  "cannot_undo": [
+    "The plugin's own entry in Claude Code's settings stays until the person uninstalls the plugin; removing a piece only turns it off.",
+    "The ledger's records in .ledger/ stay as plain files on this machine.",
+    "The tool's remove leaves rule 4 and the three lines in the rules block; a removal by an agent ends by writing the block again without them."
+  ]
+}

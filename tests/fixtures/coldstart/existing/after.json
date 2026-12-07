@@ -1,0 +1,143 @@
+{
+ "files": {
+  ".gitignore": {
+   "mode": "644",
+   "sha256": "824997cf71680f3f0f060fb7042b1da5e4b9cf27067cb65d22ce4d0d45a9e489"
+  },
+  ".ledger/.gitignore": {
+   "mode": "644",
+   "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+  },
+  ".ledger/config.json": {
+   "mode": "644",
+   "sha256": "315aeae0040a58b32a186fa262386c33cbdac3a296732c3d21b45eb9cc114afd"
+  },
+  ".ledger/manifest.json": {
+   "mode": "644",
+   "sha256": "f3edf694896f51a6871dee411a6d877030dc62b74acf9711f40e20a65ca90a61"
+  },
+  "CLAUDE.md": {
+   "mode": "644",
+   "sha256": "2335a1de34248647061f244d18986552ae65e14f087a5b42ba4dd3c6aee595f9"
+  },
+  "README.md": {
+   "mode": "644",
+   "sha256": "2a38ff3b8780d1145062fc965882d6d39c4d7dd785cddedbdf00b95dd5822dbd"
+  },
+  "TODO.md": {
+   "mode": "644",
+   "sha256": "bda2b71393eded348bdec3e117358e09af945eeaa1f0562ce865137aa8f047e0"
+  },
+  "data/README.md": {
+   "mode": "644",
+   "sha256": "6bc1b581b78e892387eefa89ded86f39882f44fd50c9124b363c5a4de691fd29"
+  },
+  "data/footbridge_sample.csv": {
+   "mode": "644",
+   "sha256": "059e59d1d08c59e632bc69e446f5439bc8c91b9a8f819da7729009a1fdecf066"
+  },
+  "docs/outline.md": {
+   "mode": "644",
+   "sha256": "5bda9f7dee427d9e210a9dc3bd18938258f6eb839167e2ef084907e3be4d885e"
+  },
+  "handoffs/README.md": {
+   "mode": "644",
+   "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+  },
+  "handoffs/TEMPLATE.md": {
+   "mode": "644",
+   "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+  },
+  "notes/damping-reading.md": {
+   "mode": "644",
+   "sha256": "96e7c33972f2158e7cbc7f5570904d1184aac3851015bcf20b27f4e606abe8f2"
+  },
+  "notes/data-cleaning.md": {
+   "mode": "644",
+   "sha256": "adf339d48e86e2437c5325d845bd8e2c46ac0a4c386b4dd0479cde7fb5025257"
+  },
+  "notes/sensor-placement.md": {
+   "mode": "644",
+   "sha256": "9d22cd7846e6cf5b1ae2378527d4eea3fb96dde1438c0263d8d04b13b113abd5"
+  },
+  "notes/supervisor-meetings.md": {
+   "mode": "644",
+   "sha256": "b121e922f219df285e8b9e1607622c0bfb5c2a07afe64e85c94c48ac6ee2b904"
+  },
+  "src/load_logs.py": {
+   "mode": "644",
+   "sha256": "be68c5df31d342d1ad1a2dbc4a1688fa4403720a507b12c7750f19abe7127b48"
+  },
+  "src/peaks.py": {
+   "mode": "644",
+   "sha256": "36d412a6bd84987cb451835ef1a9d5cc5c32acd5e9244eaa90588c54fcccea2d"
+  },
+  "src/spectrum.py": {
+   "mode": "644",
+   "sha256": "e984ecd2669847234c034bbaeda89b95058f4692648a9a4ce9518b43006dccc1"
+  },
+  "tasks/README.md": {
+   "mode": "644",
+   "sha256": "0e64a4df13fa5a47578d0263eb1d8896de951df1a5d477b85287df3bc7e04a7c"
+  },
+  "tasks/T1.md": {
+   "mode": "644",
+   "sha256": "7f3587cd65ad4d0296f0c733fd1934321e8a6c59dac52c5e936c31aa2e54a078"
+  },
+  "tasks/T2.md": {
+   "mode": "644",
+   "sha256": "d51928a4e467aac49cbae6b65ab12ba5787e4a22b7f1465b4bcfa65818f9c836"
+  },
+  "tasks/T3.md": {
+   "mode": "644",
+   "sha256": "864bf974c297773be7eb7db0bdf5b3ca6b1e501c29ee2cf57562ff4926b7079e"
+  },
+  "tasks/T4.md": {
+   "mode": "644",
+   "sha256": "12aedc0f24f9a00f22cccd236e7f4fc36d6d1776dea673c1e66ba98f341565b5"
+  },
+  "tasks/TEMPLATE.md": {
+   "mode": "644",
+   "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+  }
+ },
+ "folders": [
+  ".ledger",
+  "data",
+  "docs",
+  "handoffs",
+  "notes",
+  "src",
+  "tasks"
+ ],
+ "git_facts": {
+  "commits": 3,
+  "git": true,
+  "head": "b9ff919bd498d60a87b5483c5606f803cbeb7686",
+  "hooks": [],
+  "porcelain": [
+   " M CLAUDE.md",
+   "?? .ledger/.gitignore",
+   "?? .ledger/config.json",
+   "?? .ledger/manifest.json",
+   "?? handoffs/README.md",
+   "?? handoffs/TEMPLATE.md",
+   "?? tasks/README.md",
+   "?? tasks/T1.md",
+   "?? tasks/T2.md",
+   "?? tasks/T3.md",
+   "?? tasks/T4.md",
+   "?? tasks/TEMPLATE.md"
+  ],
+  "staged": []
+ },
+ "texts": {
+  ".ledger/config.json": "ledger/config.json",
+  ".ledger/manifest.json": "ledger/manifest.json",
+  "CLAUDE.md": "claude-rules.md",
+  "tasks/T1.md": "tasks/T1.md",
+  "tasks/T2.md": "tasks/T2.md",
+  "tasks/T3.md": "tasks/T3.md",
+  "tasks/T4.md": "tasks/T4.md"
+ }
+}

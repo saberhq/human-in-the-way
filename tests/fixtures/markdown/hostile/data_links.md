@@ -1,0 +1,11 @@
+[a](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)
+[b](DATA:text/html,<script>alert(1)</script>)
+[c](<data:text/html,<script>alert(1)</script>>)
+[d](data:image/svg+xml,%3Csvg%20onload=alert(1)%3E)
+[e](file:///etc/passwd)
+[f](ftp://evil.example/x)
+[g](blob:https://evil.example/x)
+[h](filesystem:https://evil.example/x)
+[i](x-custom:thing)
+[j](C:/Windows/system32)
+<data:text/html,x>

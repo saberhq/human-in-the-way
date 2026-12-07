@@ -1,0 +1,110 @@
+{
+ "files": {
+  ".claude/settings.local.json": {
+   "mode": "644",
+   "sha256": "66452b0729c8d14a238b40135804c505774a66932c1db36c20784863ce53e76e"
+  },
+  ".gitignore": {
+   "mode": "644",
+   "sha256": "d6dc016bddac8acc6b122ef12c6fe4233f1371501d9925d5e51b97223fcbbad7"
+  },
+  ".ledger/.gitignore": {
+   "mode": "644",
+   "sha256": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+  },
+  ".ledger/config.json": {
+   "mode": "644",
+   "sha256": "b76963aa5a8bc2d5d20633fa3eb7f35e6695025ffc6486b5af43e2013773c749"
+  },
+  ".ledger/manifest.json": {
+   "mode": "644",
+   "sha256": "3108d967c358de9d12fc7a8a0582923dfc780dca414f0586657ad778efde9423"
+  },
+  "CLAUDE.md": {
+   "mode": "644",
+   "sha256": "5a6249a106ed6b12c0c139385be096588df0df26f55e39b953518a2817f5d878"
+  },
+  "private/README.md": {
+   "mode": "644",
+   "sha256": "c2f314fd4922de289f13fcad591a8e3ad7227192593d0cc79ac7f76b8b5b15f2"
+  },
+  "private/handoffs/README.md": {
+   "mode": "644",
+   "sha256": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+  },
+  "private/handoffs/TEMPLATE.md": {
+   "mode": "644",
+   "sha256": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+  },
+  "private/ideas/README.md": {
+   "mode": "644",
+   "sha256": "cae44ff0a3817630211afc138a826c602108cad364f027772d4ffb853827979c"
+  },
+  "private/ideas/TEMPLATE.md": {
+   "mode": "644",
+   "sha256": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+  },
+  "private/reading/README.md": {
+   "mode": "644",
+   "sha256": "9e3e0ad07ec651ff7ff0ab4f0b6f47ec908352e7d7da14303d32061e1b9e81f1"
+  },
+  "private/reading/TEMPLATE.md": {
+   "mode": "644",
+   "sha256": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+  },
+  "private/tasks/README.md": {
+   "mode": "644",
+   "sha256": "cda1e80984879d4080c3e181ce4c2620aca9348a0709bafd803c72e5ca049330"
+  },
+  "private/tasks/T1.md": {
+   "mode": "644",
+   "sha256": "4e3a543f3340d59ef97010e673dc65e625dab222177728295db557cfce3df8e0"
+  },
+  "private/tasks/TEMPLATE.md": {
+   "mode": "644",
+   "sha256": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+  }
+ },
+ "folders": [
+  ".claude",
+  ".ledger",
+  "private",
+  "private/handoffs",
+  "private/ideas",
+  "private/reading",
+  "private/tasks"
+ ],
+ "git_facts": {
+  "commits": 0,
+  "git": true,
+  "head": null,
+  "hook_modes": {
+   "pre-commit": "755"
+  },
+  "hooks": [
+   "pre-commit"
+  ],
+  "porcelain": [
+   "?? .gitignore",
+   "?? .ledger/.gitignore",
+   "?? .ledger/config.json",
+   "?? .ledger/manifest.json",
+   "?? CLAUDE.md"
+  ],
+  "staged": []
+ },
+ "texts": {
+  ".claude/settings.local.json": "setup/claude/settings.local.json",
+  ".git/hooks/pre-commit": "setup/git/hooks/pre-commit",
+  ".gitignore": "setup/gitignore",
+  ".ledger/.gitignore": "setup/ledger/gitignore",
+  ".ledger/config.json": "setup/ledger/config.json",
+  ".ledger/manifest.json": "setup/ledger/manifest.json",
+  "CLAUDE.md": "setup/claude-rules.md",
+  "private/handoffs/README.md": "setup/private/handoffs/README.md",
+  "private/handoffs/TEMPLATE.md": "setup/private/handoffs/TEMPLATE.md",
+  "private/tasks/README.md": "setup/private/tasks/README.md",
+  "private/tasks/T1.md": "setup/private/tasks/T1.md",
+  "private/tasks/TEMPLATE.md": "setup/private/tasks/TEMPLATE.md"
+ }
+}

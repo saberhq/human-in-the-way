@@ -1,0 +1,354 @@
+/* The Docs view: three columns (files | the text | contents), the landing page, and the reader's type. Every rule is
+   under .dv or names a class the view or the reader writes, on the dashboard's colours and fonts. */
+
+.dv{display:grid;grid-template-columns:minmax(252px,1fr) minmax(0,820px) minmax(252px,1fr);gap:0 16px;align-items:start}
+.dv-files{grid-column:1}.dv-main{grid-column:2}.dv-side{grid-column:3}
+/* either rail folds away and the sheet stays where it was; the controls that bring one back live in the sheet's bar */
+.dv.no-files .dv-files,.dv.dv-no-files .dv-files,.dv.dv-no-side .dv-side{display:none}
+/* full screen: the reader is the whole window, so it brings its own ground and its own gutter */
+.dv-fs{background:var(--paper);overflow:auto;padding:0 20px 18px}
+.dv-fs>.dv{padding-top:18px}          /* the gutter inside, so the bar sticks flush with the top of the screen */
+.dv-fs .dv-rail{top:12px;max-height:calc(100vh - 24px)}
+.dv-fs .dv-bar{top:0}
+/* a side column spans the whole row, or its sticky rail has no room to stick and scrolls away */
+.dv-files,.dv-side{align-self:stretch;min-width:0}
+.dv-rail{position:sticky;top:calc(var(--top-h, 0px) + 12px);max-height:calc(100vh - var(--top-h, 0px) - var(--foot-h, 0px) - 24px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding:0 2px 24px 0}
+.dv-rail-h{display:flex;align-items:baseline;gap:8px;border-top:1.5px solid var(--rule-strong);padding-top:6px;margin:0 0 6px;
+  font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.dv-rail-h .c{margin-left:auto;letter-spacing:0;font-weight:400;color:var(--ink-4)}
+.dv-none{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);padding:6px 8px}
+
+/* ── a file's name: the look-up bar's form and colour for its kind ── */
+.dv-nm{font-family:var(--font-mono);font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;letter-spacing:0}
+.dv-nm .dd{font-weight:400;color:var(--ink-3)}
+.k-idea{color:var(--viz-1)}.k-reading{color:var(--viz-5)}
+.k-task{color:var(--ink)}.k-handoff,.k-doc{color:var(--ink-2)}
+
+/* ── left: the files, as shelves of groups ── */
+.dv-filter{width:100%;font:12px/1.4 var(--font-mono);color:var(--ink);background:var(--surface-sunken);
+  border:1px solid var(--rule);border-radius:6px;padding:6px 9px;margin:0}
+.dv-filter::placeholder{color:var(--ink-3)}
+.dv-filter:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.dv-railtools{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0 2px}
+.dv-foldall,.dv-lnd{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;
+  color:var(--ink-3);background:none;border:1px solid transparent;border-radius:5px;padding:2px 6px;cursor:pointer}
+.dv-lnd svg{width:13px;height:13px}
+.dv-foldall:hover,.dv-lnd:hover{color:var(--accent);border-color:var(--rule)}
+.dv-shelf{display:flex;align-items:baseline;gap:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-4);margin:16px 0 3px 8px}
+.dv-shelf .c{margin-left:auto;letter-spacing:0;padding-right:8px}
+.dv-groups>.dv-shelf:first-child{margin-top:10px}
+.dv-g>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:baseline;gap:7px;padding:4px 8px;
+  border-radius:6px;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.dv-g>summary::-webkit-details-marker{display:none}
+.dv-g>summary::before{content:'';flex:none;width:5px;height:5px;margin:0 2px 0 1px;border-right:1.25px solid var(--ink-4);
+  border-bottom:1.25px solid var(--ink-4);transform:translateY(-2px) rotate(-45deg);transition:transform var(--dur,160ms)}
+.dv-g[open]>summary::before{transform:translateY(-3px) rotate(45deg)}
+.dv-g>summary .c{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-4)}
+.dv-g>summary:hover{background:var(--surface-sunken);color:var(--ink)}
+.dv-g[open]>summary{color:var(--ink);font-weight:500}
+.dv-gb{padding:1px 0 8px 6px}
+.dv-start{padding:0 0 2px}
+/* a sub-heading inside a group */
+.dv-sub{display:flex;align-items:baseline;gap:6px;margin:7px 0 1px 8px;font-family:var(--font-mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase}
+.dv-sub .w{color:var(--ink-3);font-weight:500}
+.dv-sub .c{color:var(--ink-4);letter-spacing:0}
+.dv-start .dv-sub:first-child,.dv-gb>.dv-sub:first-child{margin-top:3px}
+.dv-frow{display:flex;align-items:center;gap:0}
+.dv-frow .dv-f{flex:1;min-width:0}
+.dv-f{display:flex;align-items:baseline;gap:8px;min-width:0;padding:2px 8px;border-radius:5px;line-height:1.45;color:var(--ink-2)}
+.dv-f .dv-nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.dv-f:has(.t) .dv-nm{flex:none}
+.dv-f .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--ink-3)}
+.dv-f:hover{background:var(--surface-sunken);text-decoration:none}
+.dv-f:hover .t{color:var(--ink-2)}
+.dv-f.on{background:var(--accent-wash)}
+.dv-f.on .t{color:var(--accent-strong)}
+.dv-frow .dv-pin{opacity:0;flex:none}
+.dv-frow:hover .dv-pin,.dv-frow .dv-pin.on{opacity:1}
+.dv-pin{display:inline-flex;align-items:center;color:var(--ink-4);background:none;border:0;padding:2px 4px;border-radius:4px;cursor:pointer;line-height:0}
+.dv-pin svg{width:13px;height:13px}
+.dv-pin:hover,.dv-pin.on{color:var(--accent-2)}
+
+/* ── left: what the words find (the file list cannot see inside a file) ── */
+.dv-hits{margin-top:6px}
+.dv-hit .n{margin-left:auto;flex:none;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.dv-busy{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);padding:4px 8px}
+/* and where those words sit in the file you opened */
+.dv-prose mark.dv-found{background:var(--accent-wash);color:var(--accent-strong);border-radius:2px;
+  box-shadow:0 0 0 1px var(--accent) inset}
+
+/* ── middle: the text, on a sheet that holds a reading measure and no more ── */
+.dv-main{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  box-shadow:0 1px 2px rgba(25,22,19,.04),0 6px 16px -10px rgba(25,22,19,.10)}
+.dv-sheet{--dv-pad:44px;padding:0 var(--dv-pad) 56px}
+.dv-empty{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);padding:48px 0}
+.dv-err{font-family:var(--font-mono);font-size:12px;color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.dv-end{display:flex;gap:18px;margin:56px 0 0;padding-top:12px;border-top:1px solid var(--rule);
+  font-family:var(--font-mono);font-size:11.5px}
+.dv-end a{color:var(--ink-3)}.dv-end a:hover{color:var(--accent)}
+
+/* the bar: the file's name and path on the left, every control on the right, held under the dashboard's header while
+   you read; once the title has scrolled away it carries the title and the section you are in instead of the path */
+.dv-bar{position:sticky;top:var(--top-h, 0px);z-index:6;display:flex;align-items:center;gap:12px;height:44px;
+  margin:0 calc(-1 * var(--dv-pad));padding:0 10px 0 calc(var(--dv-pad) - 8px);background:var(--surface);
+  border-bottom:1px solid var(--rule-faint);border-radius:10px 10px 0 0}
+.dv-stuck .dv-bar{border-bottom-color:var(--rule);border-radius:0;box-shadow:0 8px 16px -14px rgba(25,22,19,.4)}
+.dv-bl{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.dv-bl>.dv-nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.dv-crumb{display:flex;align-items:center;gap:2px;min-width:0;flex:0 1 auto}
+.dv-path{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dv-path b{font-weight:500;color:var(--ink-2)}
+.dv-cp{flex:none;display:inline-flex;align-items:center;background:none;border:0;padding:3px;border-radius:4px;color:var(--ink-4);cursor:pointer;line-height:0}
+.dv-cp svg{width:13px;height:13px}
+.dv-cp:hover{color:var(--ink);background:var(--surface-sunken)}
+.dv-cp.done{color:var(--ok)}
+.dv-cur{display:none;align-items:baseline;gap:10px;min-width:0;flex:1}
+.dv-cur-t{flex:0 1 auto;min-width:80px;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink)}
+.dv-cur-s{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--ink-3)}
+.dv-stuck .dv-bl>.dv-nm{max-width:34%}
+.dv-stuck .dv-crumb{display:none}
+.dv-stuck .dv-cur{display:flex}
+.dv-tools,.dv-view{display:flex;align-items:center;gap:1px;flex:none}
+.dv-sep{display:block;width:1px;height:16px;background:var(--rule);margin:0 5px}
+.dv-vb{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;padding:4px 5px;border-radius:5px;
+  color:var(--ink-3);cursor:pointer;line-height:0;text-decoration:none}
+.dv-vb svg{display:block}
+.dv-vb .pn{opacity:0}
+.dv-vb.on .pn{opacity:.3}
+.dv-vb:hover{color:var(--ink);background:var(--surface-sunken);text-decoration:none}
+.dv-vb[data-dvfull][aria-pressed="true"]{color:var(--ink)}
+.dv-pinb.on{color:var(--accent-2)}
+.dv-topb{opacity:.45}
+.dv-stuck .dv-topb{opacity:1}
+
+/* the header: chips, the title, the dates */
+.dv-head{padding:24px 0 22px;margin:0 0 30px;border-bottom:1px solid var(--rule)}
+.dv-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dv-chip{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:var(--font-mono);font-size:11.5px;line-height:1.55;padding:0 7px;border-radius:4px;border:1px solid var(--rule);
+  color:var(--ink-2);background:var(--surface)}
+.dv-chip i{font-style:normal;color:var(--ink-3)}
+.dv-chip.kind{--c:var(--ink-2);color:var(--c);font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  background:color-mix(in srgb,var(--c) 9%,transparent);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.dv-chip.kind.k-idea{--c:var(--viz-1)}.dv-chip.kind.k-reading{--c:var(--viz-5)}.dv-chip.kind.k-task{--c:var(--ink)}
+/* an idea's status as the Ideas tab draws it: plain, ink for the live ones, dashed for the shelved */
+.dv-chip.st{letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-color:var(--ink-4)}
+.dv-chip.st.s-kept,.dv-chip.st.s-testing{color:var(--ink);border-color:var(--ink-2)}
+.dv-chip.st.s-killed,.dv-chip.st.s-parked,.dv-chip.st.s-retired{color:var(--ink-3);border-style:dashed}
+/* a task's p1 by weight; a hold in the warning hue */
+.dv-chip.pri.p1{color:var(--ink);font-weight:600;border-color:var(--ink-3)}
+.dv-chip.hold{color:var(--warn);border-color:var(--warn)}
+.dv-title{font-size:29px;line-height:1.17;letter-spacing:-.025em;font-weight:600;margin:14px 0 0;color:var(--ink);text-wrap:balance}
+.dv-title.long{font-size:23px;line-height:1.25;letter-spacing:-.018em}
+.dv-dates{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2)}
+.dv-dates i{font-style:normal;color:var(--ink-3)}
+
+/* ── the landing page, a front page: the masthead and the day, where you left off, what you pinned, the week by
+      folder; the index of what is here and the keys sit in the right rail ── */
+.dv-at-home .dv-sheet{padding-top:22px}
+.dv-mast{margin:0 0 24px;border-bottom:3px double var(--rule-strong)}
+.dv-mast-row{display:flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid var(--rule);
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.dv-date{color:var(--ink-2)}
+.dv-mast-c{margin-left:auto}
+.dv-mast-t{font-size:40px;line-height:1.05;letter-spacing:-.032em;font-weight:600;margin:16px 0 14px;color:var(--ink)}
+.dv-home{display:flex;flex-direction:column;gap:28px}
+.dv-kick{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule);
+  font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.dv-kick .c{margin-left:auto;letter-spacing:0;font-weight:400;color:var(--ink-4)}
+.dv-lead{display:flex;flex-direction:column;gap:3px;padding:7px 6px 9px;margin:0 -6px;border-radius:8px;color:var(--ink)}
+.dv-lead:hover{background:var(--surface-sunken);text-decoration:none}
+.dv-lead-k{display:flex;align-items:baseline;gap:10px}
+.dv-lead-k .dv-nm{font-size:12px}
+.dv-lead-k .w{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.dv-lead-t{font-size:15px;line-height:1.35;font-weight:500}
+.dv-lead-s{display:flex;align-items:baseline;gap:14px;font-size:12px;color:var(--ink-3)}
+.dv-lead-s .go{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--accent-strong)}
+.dv-more{border-top:1px solid var(--rule-faint)}
+.dv-hrow{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--rule-faint)}
+.dv-hrow:last-child{border-bottom:0}
+.dv-hf{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:1px;
+  padding:6px;border-radius:6px;color:var(--ink)}
+.dv-hf:hover{background:var(--surface-sunken);text-decoration:none}
+.dv-hf .dv-nm{grid-column:1;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.dv-hf .w{grid-column:2;grid-row:1;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.dv-hf .t{grid-column:1/-1;font-size:13.5px;line-height:1.38;color:var(--ink)}
+.dv-hf .at{grid-column:1/-1;font-size:12px;line-height:1.4;color:var(--ink-3)}
+.dv-hrow .dv-pin{margin-top:5px}
+.dv-pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:22px}
+.dv-pins .dv-hrow:last-child{border-bottom:1px solid var(--rule-faint)}
+.dv-week{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 22px;margin-top:6px}
+.dv-wk-h{display:flex;align-items:baseline;gap:6px;padding-bottom:5px;margin-bottom:2px;border-bottom:1.5px solid var(--rule-strong);
+  font-size:13.5px;font-weight:600}
+.dv-wk-h a{color:var(--ink)}.dv-wk-h a:hover{color:var(--accent-strong);text-decoration:none}
+.dv-wk-h .c{margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--ink-4)}
+.dv-wk .dv-hf .t{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dv-wk-more{display:block;padding:5px 6px 0;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)}
+.dv-wk-more:hover{color:var(--accent)}
+/* the index and the keys: the right rail on the landing page, or the foot of the sheet once that rail is away */
+.dv-sidefile{display:block}.dv-sidehome{display:none}
+.dv-at-home .dv-sidefile{display:none}.dv-at-home .dv-sidehome{display:block}
+.dv-narrow{display:none}
+.dv-no-side .dv-narrow{display:block}
+.dv-index{display:flex;flex-direction:column;margin:0 0 18px}
+.dv-ix-s{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);margin:10px 0 2px 6px}
+.dv-ix-s:first-child{margin-top:4px}
+.dv-ix{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 6px;border-radius:5px;font-size:13px;color:var(--ink-2)}
+.dv-ix b{font-family:var(--font-mono);font-size:11.5px;font-weight:400;color:var(--ink-3)}
+.dv-ix:hover{background:var(--surface-sunken);color:var(--ink);text-decoration:none}
+.dv-substats{display:flex;flex-wrap:wrap;gap:3px 12px;margin:2px 0 18px 6px;font-family:var(--font-mono);font-size:11px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.dv-substats b{color:var(--ink);font-weight:500;letter-spacing:0}
+.dv-keys{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:2px 0 0 6px}
+.dv-keys dt{font-family:var(--font-mono);font-size:11.5px;color:var(--accent-2);white-space:nowrap;margin-top:6px}
+.dv-keys dd{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.dv-narrow .dv-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));column-gap:22px}
+.dv-narrow .dv-rail-h{margin-top:4px}
+
+
+/* the prose, as the reader's container holds it */
+.dv-prose{font-size:15px;line-height:1.6;letter-spacing:-.002em;color:var(--ink);overflow-wrap:break-word}
+/* light type on a dark ground reads heavier, so the dark theme takes a lighter weight where the font allows it */
+[data-theme="dark"] .dv-prose{font-weight:370;font-variation-settings:"wght" 370}
+[data-theme="dark"] .dv-prose strong,[data-theme="dark"] .dv-prose th{font-weight:560;font-variation-settings:"wght" 560}
+[data-theme="dark"] .dv-prose h1,[data-theme="dark"] .dv-prose h2,[data-theme="dark"] .dv-prose h3,
+[data-theme="dark"] .dv-prose h4,[data-theme="dark"] .dv-title{font-weight:560;font-variation-settings:"wght" 560}
+.dv-prose>.s-doc>:first-child{margin-top:0}
+.dv-prose p{margin:0 0 16px;text-wrap:pretty}
+/* the file's own title is the sheet's heading already */
+.dv-prose>.s-doc>h1:first-child,.dv-prose>.s-doc>.d-table:first-child:has(>.d-front)+h1{display:none}
+.dv-prose h1,.dv-prose h2,.dv-prose h3,.dv-prose h4{font-weight:600;color:var(--ink);scroll-margin-top:14px;text-wrap:balance}
+.dv-prose h1{font-size:26px;line-height:1.2;letter-spacing:-.022em;margin:44px 0 14px}
+.dv-prose h2{font-size:21px;line-height:1.25;letter-spacing:-.018em;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--rule)}
+.dv-prose>.s-doc>h2:first-child,.dv-prose>.s-doc>h1:first-child+h2,.dv-prose>.s-doc>.d-table:first-child:has(>.d-front)+h1+h2{border-top:0;padding-top:0;margin-top:0}
+.dv-prose>.s-doc>hr+h2{border-top:0;padding-top:0;margin-top:0}   /* a rule before a section is its rule already */
+.dv-prose h3{font-size:16.5px;line-height:1.35;letter-spacing:-.012em;margin:32px 0 10px}
+.dv-prose h4{font-size:15px;line-height:1.4;margin:24px 0 8px}
+.dv-prose h1 code,.dv-prose h2 code,.dv-prose h3 code,.dv-prose h4 code{font-size:.85em}
+.dv-prose :is(h1,h2,h3,h4,h5,h6) a.d-self{margin-left:10px;font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:0;white-space:nowrap;opacity:0;transition:opacity var(--dur,160ms)}
+.dv-prose :is(h1,h2,h3,h4,h5,h6):hover a.d-self,.dv-prose :is(h1,h2,h3,h4,h5,h6) a.d-self:focus-visible{opacity:1}
+.dv-prose :is(h1,h2,h3,h4,h5,h6) a.d-self{color:var(--ink-4);margin-right:10px}
+.dv-prose :is(h1,h2,h3,h4,h5,h6) a.d-self:hover{color:var(--accent);text-decoration:none}
+.dv-prose ul,.dv-prose ol{margin:0 0 16px;padding-left:22px}
+.dv-prose li{margin:4px 0}
+.dv-prose li>p{margin:0 0 8px}
+.dv-prose li>ul,.dv-prose li>ol{margin:4px 0 8px}
+.dv-prose a:not(.tok){color:var(--accent-strong)}
+.dv-prose a:not(.tok):hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.dv-prose strong{font-weight:600}
+/* inline code: the accent on a washed chip with a hairline */
+.dv-prose code{font-family:var(--font-mono);font-size:.88em;color:var(--accent-2);background:var(--accent-wash);
+  border:1px solid var(--rule);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+.dv-prose pre{background:var(--surface-sunken);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:0 0 18px;overflow:auto}
+.dv-prose pre code{color:inherit;background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;overflow-wrap:normal;white-space:pre}
+.dv-prose blockquote code,.dv-prose th code,.dv-prose td code{background:transparent}
+.dv-prose blockquote{margin:0 0 16px;padding:2px 0 2px 16px;border-left:2px solid var(--rule-strong);color:var(--ink-2)}
+.dv-prose blockquote>:last-child{margin-bottom:0}
+.dv-prose hr{border:0;border-top:1px solid var(--rule);margin:32px 0}
+.dv-prose .d-table{overflow-x:auto;margin:0 0 18px;scrollbar-width:thin}
+.dv-prose .d-table:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dv-prose table{border-collapse:collapse;font-size:13px;line-height:1.45}
+.dv-prose th{font-family:var(--font-mono);font-size:12px;font-weight:500;text-align:left;vertical-align:bottom;color:var(--ink-2);
+  border-bottom:1.5px solid var(--rule-strong);padding:6px 14px 6px 0}
+.dv-prose td{border-bottom:1px solid var(--rule);padding:6px 14px 6px 0;vertical-align:top}
+.dv-prose th:last-child,.dv-prose td:last-child{padding-right:0}
+.dv-prose td code,.dv-prose th code{overflow-wrap:normal}
+.dv-prose p[id],.dv-prose li[id]{scroll-margin-top:14px}
+.dv-prose pre.d-failed{white-space:pre-wrap}
+/* references are the dashboard's own tokens (kind colour, Geist Mono 500), sized to the prose; a file the reader
+   lists is a link */
+.dv-prose .tok,.dv-cites .tok,.dv-prose a.d-ref{font-size:.86em;white-space:normal;overflow-wrap:anywhere}
+.dv-prose a.tok,.dv-cites a.tok,.dv-prose a.d-ref{cursor:pointer;user-select:auto;text-decoration:none}
+.dv-prose a.tok:hover,.dv-cites a.tok:hover,.dv-prose a.d-ref:hover{background:var(--surface-sunken);text-decoration:underline;text-underline-offset:3px}
+.dv-prose .tok.tid,.dv-prose .tok.ask{cursor:pointer;user-select:auto}
+.dv-prose h1 .tok,.dv-prose h2 .tok,.dv-prose h3 .tok,.dv-prose h4 .tok,.dv-prose :is(h1,h2,h3,h4) a.d-ref{font-size:.8em}
+.dv-flash{animation:dv-flash 1.4s var(--ease,ease)}
+@keyframes dv-flash{0%,30%{background:var(--accent-wash)}100%{background:transparent}}
+
+/* ── right: the contents ── */
+.dv-toc{display:flex;flex-direction:column}
+.dv-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.38;
+  color:var(--ink-3);padding:3px 0 3px 10px;border-left:1.5px solid var(--rule)}
+.dv-t.d1{padding-left:20px;font-size:12px}
+.dv-t.d2,.dv-t.d3{padding-left:30px;font-size:12px}
+.dv-t.date .dd{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-right:5px}
+.dv-t:hover{color:var(--ink);text-decoration:none}
+.dv-t.on{color:var(--accent-strong);border-left-color:var(--accent)}
+.dv-t.on .dd{color:var(--accent)}
+.dv-cites{margin-top:18px}
+.dv-cites .row{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:12px;line-height:1.4}
+.dv-cite:hover .dv-nm{text-decoration:underline;text-underline-offset:3px}
+.dv-fold{display:none;margin:0 0 20px}
+
+/* a jump lands its heading below the dashboard's sticky header and the reader's own bar; `--dv-top` is written by
+   the reader from the rail's own offset */
+.dv .dv-prose [id],.dv .dv-head{scroll-margin-top:calc(var(--dv-top, 0px) + 50px)}
+
+@media (max-width:1100px){
+  .dv{grid-template-columns:minmax(220px,280px) minmax(0,1fr)}
+  .dv.no-files,.dv.dv-no-files{grid-template-columns:minmax(0,1fr)}
+  .dv.no-files .dv-main,.dv.dv-no-files .dv-main{grid-column:1}
+  .dv-side{display:none}
+  .dv-narrow{display:block}
+  .dv-fold{display:block;border:1px solid var(--rule);border-radius:6px;padding:6px 10px}
+  .dv-fold>summary{cursor:pointer;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .dv-fold .dv-toc{margin-top:8px;max-height:50vh;overflow:auto}
+  .dv-sheet{--dv-pad:32px}
+}
+@media (max-width:900px){
+  .dv,.dv.no-files{grid-template-columns:minmax(0,1fr)}
+  .dv-files,.dv-main,.dv-side{grid-column:auto}
+  .dv-files .dv-rail{position:static;max-height:40vh;margin-bottom:16px}
+  .dv-sheet{--dv-pad:18px}
+  .dv-title{font-size:25px}
+  .dv-mast-t{font-size:32px}
+  .dv-mast-c{display:none}
+  .dv-path{display:none}
+}
+
+/* ── the kit's reader: its own tags and classes, in the dashboard's tokens ── */
+/* a reference to a task, a question, an idea or a file, in its kind's link colour, the same in prose and in code */
+.dv-prose a.d-ref{font-family:var(--font-mono);font-weight:500;color:var(--accent);border-radius:3px;padding:0 1px}
+.dv-prose a.d-ref[href^="#/idea/"]{color:var(--viz-1)}
+.dv-prose a.d-ref[href^="#/doc/"]{color:var(--ink-2);text-decoration:underline dotted currentColor;text-underline-offset:3px}
+.dv-prose a.d-ref:hover{color:var(--accent)}
+.dv-prose a.d-ref[href^="#/idea/"]:hover{color:var(--viz-1)}
+.dv-prose a.d-ref[href^="#/doc/"]:hover{color:var(--ink);text-decoration-style:solid}
+/* a code span that names something the records hold keeps its chip, at the prose's size, in its kind's link colour:
+   a task, a question or a session in the accent, an idea in its colour, a file in the file colour; dotted, solid on hover */
+.dv-prose a.d-ref>code{font-size:1em;font-weight:400;color:var(--accent);text-decoration:underline dotted currentColor;text-underline-offset:3px}
+.dv-prose a.d-ref[href^="#/idea/"]>code{color:var(--viz-1)}
+.dv-prose a.d-ref[href^="#/doc/"]>code{color:var(--ink-2)}
+.dv-prose a.d-ref:hover>code{text-decoration-style:solid}
+.dv-prose a.d-ref[href]:has(>code),.dv-prose a.d-ref[href]:hover:has(>code){text-decoration:none}
+/* a question's id is a name and no more: a click on it goes nowhere */
+.dv-prose a.d-ref[href^="#/ask/"],.dv-prose a.d-ref[href^="#/ask/"]:hover,.dv-prose a.d-ref[href^="#/ask/"]>code{color:var(--ink);cursor:default}
+.dv-prose a.d-ref[href^="#/ask/"]>code,.dv-prose a.d-ref[href^="#/ask/"]:hover>code{text-decoration:none}
+/* a reference that names nothing the records know */
+.dv-prose .d-broken{font-family:var(--font-mono);font-size:.86em;font-weight:500;text-decoration:underline dotted var(--warn);text-underline-offset:3px}
+/* a column's alignment */
+.dv-prose .d-left{text-align:left}.dv-prose .d-center{text-align:center}.dv-prose .d-right{text-align:right}
+/* a task list: the box in place of the bullet */
+.dv-prose li.d-task{list-style:none;margin-left:-20px}
+.dv-prose li.d-task>input{margin:0 6px 0 0;vertical-align:-1px;accent-color:var(--accent)}
+.dv-prose img{max-width:100%;height:auto;border-radius:4px}
+/* the file's details at its head, as chips under the title */
+.dv-main .dv-prose>.s-doc>.d-table:first-child:has(>.d-front){margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid var(--rule);overflow:visible}
+.dv-prose table.d-front{display:block;max-width:100%}
+.dv-prose table.d-front tbody{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.dv-prose table.d-front tr{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;min-width:0;overflow:hidden;white-space:nowrap;
+  font-family:var(--font-mono);font-size:11.5px;line-height:1.55;padding:0 7px;border-radius:4px;border:1px solid var(--rule);
+  color:var(--ink-2);background:var(--surface)}
+.dv-prose table.d-front th,.dv-prose table.d-front td{border:0;padding:0;font-size:inherit;font-weight:400;min-width:0;text-overflow:ellipsis;overflow:hidden}
+.dv-prose table.d-front th{flex:none;min-width:auto;color:var(--ink-3);font-family:var(--font-mono)}
+.dv-prose table.d-front tr:has(>td:empty){display:none}
+.dv-prose table.d-front td code{font-size:inherit;padding:0 2px}
+.dv-main .dv-sheet:has(.dv-prose>.s-doc>.d-table:first-child>.d-front) .dv-head{margin-bottom:16px;border-bottom:0;padding-bottom:0}
+/* a name cannot reorder the text around it */
+.dv-nm,.dv-path,.dv-title,.dv-cur-t{unicode-bidi:isolate}
+/* a file whose name cannot be linked: plain text, its note beside it */
+.dv-frow.dv-unl{display:flex;gap:8px;align-items:baseline;padding:4px 8px;color:var(--ink-3);cursor:default}
+.dv-frow.dv-unl .t{font-size:11.5px;color:var(--ink-4);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

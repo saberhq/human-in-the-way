@@ -1,0 +1,24 @@
+{
+ "files": {
+  ".ledger/.gitignore": "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2",
+  ".ledger/config.json": "665ac471b316d01aa81d756b19b366b7802fefd99c2b30e74c34b7b3fbfce7bd",
+  ".ledger/manifest.json": "b32e04140de4a6ef2de8ab31cc97ae7fac5e32035f0b8a16fc2e4baad2de87b3",
+  "CLAUDE.md": "3c8df8bc52bbc93960aae285007eeba2e8521d116f5d7daf0afc256c5a4a9042",
+  "handoffs/README.md": "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2",
+  "handoffs/TEMPLATE.md": "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670",
+  "ideas/README.md": "3d1fcc580f887e663b7db879e0dadd1b960f0fec8cf27fc22f92cd03ae8231d5",
+  "ideas/TEMPLATE.md": "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a",
+  "reading/README.md": "51d9d04f3ee47bd6bd7facde483e46aaf4c296fd2589e00704559c00d26b8a24",
+  "reading/TEMPLATE.md": "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f",
+  "tasks/README.md": "0e64a4df13fa5a47578d0263eb1d8896de951df1a5d477b85287df3bc7e04a7c",
+  "tasks/T1.md": "9eb115dbe0e1c734ae95e72ae7fd452dbff79a874087976ae266149b33619003",
+  "tasks/TEMPLATE.md": "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b"
+ },
+ "folders": [
+  ".ledger",
+  "handoffs",
+  "ideas",
+  "reading",
+  "tasks"
+ ]
+}

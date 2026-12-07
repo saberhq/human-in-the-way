@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "dashboard",
+  "order": 6,
+  "name": "The dashboard",
+  "purpose": "One local dashboard that shows what needs you: the open questions and the sessions, the tasks, the ideas, and the documents in the folders you choose. It serves this machine only and reaches no other host. Setup adds no file for it; this machine's choices may add a remembered sign-in in .ledger/ and, on macOS, a login service outside the project.",
+  "question": "A local dashboard that shows what needs you?",
+  "usual": true,
+  "needs_plugin": true,
+  "needs_git": false,
+  "needs": [
+    "reporting"
+  ],
+  "choices": [
+    {
+      "key": "dirs.docs",
+      "question": "Which folders may the dashboard's Docs view read?",
+      "default": [
+        "tasks",
+        "handoffs",
+        "ideas",
+        "reading",
+        "docs"
+      ]
+    }
+  ],
+  "adds": [],
+  "cannot_undo": [
+    "The plugin's own entry in Claude Code's settings stays until the person uninstalls the plugin; removing a piece only turns it off.",
+    "A list of folders the person changed stays in .ledger/config.json.",
+    "An answer the person gave on the dashboard stays in the ledger's records.",
+    "The dashboard's header word and its colour stay in .ledger/config.json; what it remembers on this machine, its remembered sign-ins, its login service and its three choices go with the piece, and shared_ok stays.",
+    "Each browser keeps the dashboard's cookie and stored token, and its own copy of what the dashboard remembers, until the person clears that browser's data for the dashboard's address.",
+    "Each file line in .ledger/sessions.jsonl keeps the absolute path of a Claude Code record, the home folder and the account name included; it stays after the reading is turned off and after removal, as every record line does."
+  ]
+}

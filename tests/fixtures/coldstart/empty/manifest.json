@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "entries": [
+    {"path": "CLAUDE.md", "piece": "rules", "kind": "block", "sha256": null, "marker": "rules", "added": "2026-12-01"},
+    {"path": "tasks", "piece": "tasks", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "tasks/README.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "tasks/TEMPLATE.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "tasks/T1.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "handoffs", "piece": "tasks", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "handoffs/README.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "handoffs/TEMPLATE.md", "piece": "tasks", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "ideas", "piece": "ideas", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "ideas/README.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "ideas/TEMPLATE.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "reading", "piece": "ideas", "kind": "folder", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "reading/README.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"},
+    {"path": "reading/TEMPLATE.md", "piece": "ideas", "kind": "file", "sha256": null, "marker": null, "added": "2026-12-01"}
+  ]
+}

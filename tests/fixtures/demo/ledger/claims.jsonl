@@ -1,0 +1,6 @@
+{"v": 1, "at": "2026-03-10T09:02:40+00:00", "session": "1d6a3b78", "sid": "1d6a3b78-9e0f-4a2c-8b4d-6f3e1c7a9b20", "event": "claim", "task": "T1", "via": "pick-up"}
+{"v": 1, "at": "2026-03-12T09:15:20+00:00", "session": "c47e9a13", "sid": "c47e9a13-6d2b-4f8a-b3c1-7e5d9a2f4b60", "event": "claim", "task": "T2", "via": "pick-up"}
+{"v": 1, "at": "2026-03-12T10:02:30+00:00", "session": "3f9a1c2e", "sid": "3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b", "event": "claim", "task": "T3", "via": "pick-up"}
+{"v": 1, "at": "2026-03-12T11:40:25+00:00", "session": "e05b7d92", "sid": "e05b7d92-3c4a-4b1e-9d6f-2a8c7e1b5d30", "event": "claim", "task": "T6", "via": "pick-up"}
+{"v": 1, "at": "2026-03-12T13:30:20+00:00", "session": "8b2d4f60", "sid": "8b2d4f60-1a3c-4d5e-8f70-9b1c2d3e4f50", "event": "claim", "task": "T5", "via": "pick-up"}
+{"v": 1, "at": "2026-03-12T13:40:12+00:00", "session": "c47e9a13", "sid": "c47e9a13-6d2b-4f8a-b3c1-7e5d9a2f4b60", "event": "release", "task": "T2", "via": "returned"}

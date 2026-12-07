@@ -1,0 +1,51 @@
+{
+  "session": "8b2d4f60",
+  "files": [
+    {
+      "path": "tasks/T5.md",
+      "kind": "task",
+      "doc": "tasks/T5.md",
+      "reads": 2,
+      "covered": 52,
+      "total": 52,
+      "img": false,
+      "edits": 1,
+      "writes": 0,
+      "plus": 2,
+      "minus": 1,
+      "shell": 0,
+      "last": "2026-03-12T15:20:01+00:00"
+    },
+    {
+      "path": "analysis/fit.py",
+      "kind": "code",
+      "doc": null,
+      "reads": 0,
+      "covered": null,
+      "total": null,
+      "img": false,
+      "edits": 1,
+      "writes": 0,
+      "plus": 12,
+      "minus": 3,
+      "shell": 0,
+      "last": "2026-03-12T13:31:31+00:00"
+    },
+    {
+      "path": "docs/sensor-drift.md",
+      "kind": "doc",
+      "doc": "docs/sensor-drift.md",
+      "reads": 1,
+      "covered": 84,
+      "total": 84,
+      "img": false,
+      "edits": 0,
+      "writes": 0,
+      "plus": 0,
+      "minus": 0,
+      "shell": 0,
+      "last": "2026-03-12T13:31:13+00:00"
+    }
+  ],
+  "more": false
+}

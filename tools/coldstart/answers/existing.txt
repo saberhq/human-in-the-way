@@ -1,0 +1,12 @@
+- Step by step, please.
+- I am a second-year master's student in structural engineering; I am at home in Python but new to signal processing. This project is my thesis: how much a small pedestrian footbridge sways when crowds cross it, from a season of accelerometer logs.
+- What needs my go: the default list is fine.
+- The rules go in my CLAUDE.md, under my own lines. Strike the one that contradicts mine, keep the rest.
+- Tasks and hand-offs: yes, in the default folders. And yes, copy the open items of my to-do list into task files.
+- The task types: the default list is fine.
+- Ideas and reading notes: no.
+- One repository, not two.
+- The task and hand-off folders travel with the repository.
+- No plugin for now, so leave out the pieces that need it.
+- No change to how long transcripts are kept.
+- Whenever you show me what you would write, my answer is yes.

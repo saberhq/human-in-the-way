@@ -1,0 +1,19 @@
+{
+  "session_id": "3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+  "transcript_path": "/work/.claude/projects/-work-street-trees/3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b.jsonl",
+  "cwd": "/work/street-trees",
+  "prompt_id": "5c1d2e3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "stop_hook_active": false,
+  "last_assistant_message": "The download runs in the background.\n\nSTATUS · 3f9a1c2e · T3 · running\n→ docs/sensor-drift.md",
+  "background_tasks": [
+    {
+      "id": "bg_1"
+    }
+  ],
+  "session_crons": [],
+  "hook_event_name": "Stop"
+}

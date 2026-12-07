@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "roles",
+  "order": 7,
+  "name": "Helper roles and review tiers",
+  "purpose": "Four helper roles, a critic, a verifier, a researcher and an analyst, each a file that gives a helper one job and only the tools that job needs; with them, review matched to the stakes. The kit's page docs/helpers-and-review.md says what each does and how to write a helper's prompt.",
+  "question": "Helper roles (a critic, a verifier, a researcher, an analyst) with the review tiers?",
+  "usual": false,
+  "needs_plugin": true,
+  "needs_git": false,
+  "needs": [],
+  "choices": [],
+  "adds": [],
+  "cannot_undo": [
+    "The plugin's own entry in Claude Code's settings stays until the person uninstalls the plugin; removing a piece only turns it off.",
+    "Helpers' starts and stops stay in .ledger/helpers.jsonl.",
+    "The tool's remove leaves the lines under rules 6 and 11 in the rules block; a removal by an agent ends by writing the block again without them."
+  ]
+}

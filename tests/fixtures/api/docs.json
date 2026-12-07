@@ -1,0 +1,229 @@
+{
+  "v": 1,
+  "folders": [
+    {
+      "dir": "tasks",
+      "files": [
+        {
+          "path": "tasks/T1.md",
+          "label": "T1 · Collect a year of hourly readings from the city's public sensor network",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T2.md",
+          "label": "T2 · Map tree canopy for every block from the city's tree inventory",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T3.md",
+          "label": "T3 · Clean the sensor readings: drift, gaps and sun-struck mounts",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T4.md",
+          "label": "T4 · Pair each sensor with the canopy share of its own block",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T5.md",
+          "label": "T5 · Fit the cooling effect: afternoon temperature against canopy share",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T6.md",
+          "label": "T6 · Check the effect against wind and distance to water",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T7.md",
+          "label": "T7 · Write the methods note",
+          "kind": "task",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "tasks/T8.md",
+          "label": "T8 · Try satellite surface temperature as a second source",
+          "kind": "task",
+          "dim": true,
+          "changed": "<any>"
+        }
+      ],
+      "left_out": 0,
+      "problem": null
+    },
+    {
+      "dir": "handoffs",
+      "files": [
+        {
+          "path": "handoffs/2026-03-11-t1-sensor-download.md",
+          "label": "2026-03-11 · T1 · sensor-download",
+          "kind": "handoff",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "handoffs/2026-03-09-t3-drift-rules.md",
+          "label": "2026-03-09 · T3 · drift-rules",
+          "kind": "handoff",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "handoffs/2026-03-09-t2-canopy-map.md",
+          "label": "2026-03-09 · T2 · canopy-map",
+          "kind": "handoff",
+          "dim": false,
+          "changed": "<any>"
+        }
+      ],
+      "left_out": 0,
+      "problem": null
+    },
+    {
+      "dir": "ideas",
+      "files": [
+        {
+          "path": "ideas/block-size-normalisation.md",
+          "label": "Canopy share should be weighted by block area",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/canopy-threshold.md",
+          "label": "Below 15 % canopy there is no measurable cooling",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/citizen-sensors.md",
+          "label": "Residents' own weather stations can fill the gaps",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/heatwave-days-only.md",
+          "label": "The effect is larger on the hottest tenth of days",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/irrigated-lawns-confound.md",
+          "label": "Watered lawns cool a block as much as its trees do",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/night-cooling-differs.md",
+          "label": "Trees cool afternoons more than nights",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/paved-share-instead.md",
+          "label": "Paved share explains cooling better than canopy share",
+          "kind": "idea",
+          "dim": true,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/satellite-as-truth.md",
+          "label": "Satellite surface temperature can replace the sensors",
+          "kind": "idea",
+          "dim": true,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/sensor-height-bias.md",
+          "label": "Sensors mounted above three metres read cooler",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "ideas/species-matters.md",
+          "label": "Broad-leaved species cool more than conifers",
+          "kind": "idea",
+          "dim": false,
+          "changed": "<any>"
+        }
+      ],
+      "left_out": 0,
+      "problem": null
+    },
+    {
+      "dir": "reading",
+      "files": [
+        {
+          "path": "reading/2026-03-07-low-cost-sensor-bias.md",
+          "label": "Bias in low-cost air temperature sensors",
+          "kind": "reading",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "reading/2026-03-03-urban-heat-review.md",
+          "label": "A review of urban heat and vegetation",
+          "kind": "reading",
+          "dim": false,
+          "changed": "<any>"
+        }
+      ],
+      "left_out": 0,
+      "problem": null
+    },
+    {
+      "dir": "docs",
+      "files": [
+        {
+          "path": "docs/canopy-by-block.md",
+          "label": "Canopy share by block",
+          "kind": "doc",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "docs/first-fit.md",
+          "label": "A first fit of temperature against canopy",
+          "kind": "doc",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "docs/sensor-drift.md",
+          "label": "Drift, gaps and sun: the cleaning rules",
+          "kind": "doc",
+          "dim": false,
+          "changed": "<any>"
+        },
+        {
+          "path": "docs/sensor-inventory.md",
+          "label": "The sensors: what each one is and where it sits",
+          "kind": "doc",
+          "dim": false,
+          "changed": "<any>"
+        }
+      ],
+      "left_out": 0,
+      "problem": null
+    }
+  ]
+}

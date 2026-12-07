@@ -1,0 +1,420 @@
+{
+  "v": 1,
+  "about": "The demo project: made up, and the source of the demo's files, of the record files beside this one and of the answers under tests/fixtures/api. Every text here appears in the demo word for word.",
+  "now": "2026-03-12T15:30:00+00:00",
+  "project": {
+    "folder": "street-trees",
+    "title": "Do street trees cool a city block?",
+    "reader": "I am a master's student in urban planning. I know regression at the level of one course and nothing about sensor hardware, so name an instrument or a method and say what it does before you use it.",
+    "gates": [
+      "a push",
+      "spending money",
+      "deleting data",
+      "anything sent out under my name"
+    ],
+    "rules_file": "CLAUDE.md",
+    "pieces": {
+      "rules": true,
+      "tasks": true,
+      "ideas": true,
+      "two_repos": false,
+      "reporting": true,
+      "dashboard": true,
+      "roles": true
+    },
+    "dirs": {
+      "tasks": "tasks",
+      "handoffs": "handoffs",
+      "ideas": "ideas",
+      "reading": "reading",
+      "docs": [
+        "tasks",
+        "handoffs",
+        "ideas",
+        "reading",
+        "docs"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Collect a year of hourly readings from the city's public sensor network",
+      "type": "ops",
+      "status": "open",
+      "priority": "p1",
+      "parent": "",
+      "hold": "",
+      "opened": "2026-03-02",
+      "retired": "",
+      "lede": "Download one year of hourly air temperature from every sensor in the city's open network, and keep a list of what each sensor is and where it sits.",
+      "plain": "The city publishes hourly air temperature from about 200 small sensors on lamp posts and buildings. Everything else in the project needs one clean year of those readings, so this task downloads them and records where each sensor is mounted."
+    },
+    {
+      "id": "T2",
+      "title": "Map tree canopy for every block from the city's tree inventory",
+      "type": "build",
+      "status": "open",
+      "priority": "p1",
+      "parent": "",
+      "hold": "",
+      "opened": "2026-03-02",
+      "retired": "",
+      "lede": "Turn the city's open tree inventory into one number per block: the share of the block that sits under a tree's crown.",
+      "plain": "The city's open tree inventory lists every street tree with its position and crown width. This task turns that list into one number per block: the share of the block's area that sits under a crown."
+    },
+    {
+      "id": "T3",
+      "title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+      "type": "review",
+      "status": "open",
+      "priority": "p1",
+      "parent": "",
+      "hold": "",
+      "opened": "2026-03-04",
+      "retired": "",
+      "lede": "Find the readings that cannot be trusted and decide, with a written rule for each kind, which ones stay.",
+      "plain": "Cheap sensors go wrong in three ways: they drift slowly, they drop out for days, and the ones in direct sun read too warm. This task finds each kind and decides, with a written rule, which readings stay."
+    },
+    {
+      "id": "T4",
+      "title": "Pair each sensor with the canopy share of its own block",
+      "type": "build",
+      "status": "open",
+      "priority": "p2",
+      "parent": "",
+      "hold": "blocked",
+      "opened": "2026-03-05",
+      "retired": "",
+      "lede": "Join the cleaned sensors to the canopy map, and flag every sensor that stands on the edge of two blocks.",
+      "plain": "A sensor's reading can only be set against tree cover if we know which block it stands in. This task joins the two tables and flags the sensors that sit on a block's edge, where the answer is not clear."
+    },
+    {
+      "id": "T5",
+      "title": "Fit the cooling effect: afternoon temperature against canopy share",
+      "type": "measure",
+      "status": "open",
+      "priority": "p2",
+      "parent": "",
+      "hold": "",
+      "opened": "2026-03-06",
+      "retired": "",
+      "lede": "Estimate how much cooler a block's summer afternoons are for every ten points of canopy share, with an honest interval.",
+      "plain": "This is the project's main number: how much cooler a block's summer afternoons are for every ten points of canopy share. This task fits it and says how sure we can be."
+    },
+    {
+      "id": "T6",
+      "title": "Check the effect against wind and distance to water",
+      "type": "measure",
+      "status": "open",
+      "priority": "p2",
+      "parent": "T5",
+      "hold": "",
+      "opened": "2026-03-09",
+      "retired": "",
+      "lede": "Test whether the tree effect is still there once wind and the distance to the river are in the model.",
+      "plain": "Blocks near the river are cooler whether or not they have trees, and windy days mix the air. This task checks that the tree effect survives once both are in the model."
+    },
+    {
+      "id": "T7",
+      "title": "Write the methods note",
+      "type": "write",
+      "status": "open",
+      "priority": "p3",
+      "parent": "",
+      "hold": "later",
+      "opened": "2026-03-09",
+      "retired": "",
+      "lede": "Four pages on what was measured, how, and what could be wrong with it, for a reader who plans streets and does not fit models.",
+      "plain": "A four-page note that says what was measured, how, and what could be wrong with it, written so that a city planner can read it in one sitting."
+    },
+    {
+      "id": "T8",
+      "title": "Try satellite surface temperature as a second source",
+      "type": "research",
+      "status": "retired",
+      "priority": "p3",
+      "parent": "",
+      "hold": "",
+      "opened": "2026-03-05",
+      "retired": "2026-03-11",
+      "lede": "Test whether the temperature a satellite sees can stand in for the sensors where there are none.",
+      "plain": "A satellite measures the temperature of roofs and roads, not of the air people walk in. This task tested whether that measure could stand in for the sensors. It could not, and the reasons are in the idea file."
+    }
+  ],
+  "ideas": [
+    {
+      "slug": "night-cooling-differs",
+      "status": "testing",
+      "proposed_by": "me",
+      "opened": "2026-03-03",
+      "tasks": [
+        "T5"
+      ],
+      "title": "Trees cool afternoons more than nights",
+      "outcomes": [
+        {
+          "date": "2026-03-12",
+          "text": "The first fit on afternoons is in; the same fit on the hours after midnight is next."
+        }
+      ],
+      "revisit_if": "",
+      "cites": []
+    },
+    {
+      "slug": "sensor-height-bias",
+      "status": "kept",
+      "proposed_by": "agent",
+      "opened": "2026-03-05",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Sensors mounted above three metres read cooler",
+      "outcomes": [
+        {
+          "date": "2026-03-06",
+          "text": "Among 38 pairs of sensors on one street, the higher one read 0.4 °C cooler on summer afternoons."
+        },
+        {
+          "date": "2026-03-11",
+          "text": "Kept: mounting height goes into the cleaning rules as a correction."
+        }
+      ],
+      "revisit_if": "",
+      "cites": []
+    },
+    {
+      "slug": "irrigated-lawns-confound",
+      "status": "testing",
+      "proposed_by": "agent",
+      "opened": "2026-03-09",
+      "tasks": [
+        "T6"
+      ],
+      "title": "Watered lawns cool a block as much as its trees do",
+      "outcomes": [
+        {
+          "date": "2026-03-12",
+          "text": "The parks department's watering map covers 61 % of the blocks; the check runs on those first."
+        }
+      ],
+      "revisit_if": "",
+      "cites": [
+        "paved-share-instead"
+      ]
+    },
+    {
+      "slug": "canopy-threshold",
+      "status": "raw",
+      "proposed_by": "me",
+      "opened": "2026-03-10",
+      "tasks": [],
+      "title": "Below 15 % canopy there is no measurable cooling",
+      "outcomes": [],
+      "revisit_if": "",
+      "cites": [
+        "night-cooling-differs"
+      ]
+    },
+    {
+      "slug": "species-matters",
+      "status": "parked",
+      "proposed_by": "me",
+      "opened": "2026-03-04",
+      "tasks": [],
+      "title": "Broad-leaved species cool more than conifers",
+      "outcomes": [
+        {
+          "date": "2026-03-05",
+          "text": "Parked: the inventory names the species of 54 % of the trees and has no leaf area."
+        }
+      ],
+      "revisit_if": "The inventory gains leaf area, or species for more than 90 % of the trees.",
+      "cites": []
+    },
+    {
+      "slug": "satellite-as-truth",
+      "status": "killed",
+      "proposed_by": "agent",
+      "opened": "2026-03-05",
+      "tasks": [
+        "T8"
+      ],
+      "title": "Satellite surface temperature can replace the sensors",
+      "outcomes": [
+        {
+          "date": "2026-03-08",
+          "text": "Surface and air temperature agree in rank on only 58 % of block pairs."
+        },
+        {
+          "date": "2026-03-11",
+          "text": "Killed: a roof in the sun is 20 °C hotter than the air above the street beside it."
+        }
+      ],
+      "revisit_if": "A satellite product of air temperature at street level appears.",
+      "cites": []
+    },
+    {
+      "slug": "block-size-normalisation",
+      "status": "kept",
+      "proposed_by": "me",
+      "opened": "2026-03-06",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Canopy share should be weighted by block area",
+      "outcomes": [
+        {
+          "date": "2026-03-09",
+          "text": "Kept: without the weight, 12 very small blocks carry a tenth of the fit."
+        }
+      ],
+      "revisit_if": "",
+      "cites": []
+    },
+    {
+      "slug": "heatwave-days-only",
+      "status": "raw",
+      "proposed_by": "agent",
+      "opened": "2026-03-11",
+      "tasks": [],
+      "title": "The effect is larger on the hottest tenth of days",
+      "outcomes": [],
+      "revisit_if": "",
+      "cites": [
+        "night-cooling-differs"
+      ]
+    },
+    {
+      "slug": "paved-share-instead",
+      "status": "merged",
+      "proposed_by": "me",
+      "opened": "2026-03-07",
+      "tasks": [
+        "T5"
+      ],
+      "title": "Paved share explains cooling better than canopy share",
+      "merged_into": "irrigated-lawns-confound",
+      "outcomes": [
+        {
+          "date": "2026-03-10",
+          "text": "Merged into [[irrigated-lawns-confound]]: paved share and watered lawn are two sides of one measure."
+        }
+      ],
+      "revisit_if": "",
+      "cites": [
+        "irrigated-lawns-confound"
+      ]
+    },
+    {
+      "slug": "citizen-sensors",
+      "status": "parked",
+      "proposed_by": "agent",
+      "opened": "2026-03-08",
+      "tasks": [
+        "T1"
+      ],
+      "title": "Residents' own weather stations can fill the gaps",
+      "outcomes": [
+        {
+          "date": "2026-03-09",
+          "text": "Parked: 23 stations publish openly, and none says how it is mounted."
+        }
+      ],
+      "revisit_if": "The residents' network publishes how each station is mounted.",
+      "cites": [
+        "sensor-height-bias"
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "path": "handoffs/2026-03-09-t2-canopy-map.md",
+      "task": "T2",
+      "taken_by": "c47e9a13",
+      "date": "2026-03-09",
+      "slug": "canopy-map"
+    },
+    {
+      "path": "handoffs/2026-03-09-t3-drift-rules.md",
+      "task": "T3",
+      "taken_by": "3f9a1c2e",
+      "date": "2026-03-09",
+      "slug": "drift-rules"
+    },
+    {
+      "path": "handoffs/2026-03-11-t1-sensor-download.md",
+      "task": "T1",
+      "taken_by": "",
+      "date": "2026-03-11",
+      "slug": "sensor-download"
+    }
+  ],
+  "docs": [
+    {
+      "path": "docs/sensor-inventory.md",
+      "title": "The sensors: what each one is and where it sits"
+    },
+    {
+      "path": "docs/sensor-drift.md",
+      "title": "Drift, gaps and sun: the cleaning rules"
+    },
+    {
+      "path": "docs/canopy-by-block.md",
+      "title": "Canopy share by block"
+    },
+    {
+      "path": "docs/first-fit.md",
+      "title": "A first fit of temperature against canopy"
+    }
+  ],
+  "reading": [
+    {
+      "path": "reading/2026-03-03-urban-heat-review.md",
+      "title": "A review of urban heat and vegetation",
+      "checked": "yes"
+    },
+    {
+      "path": "reading/2026-03-07-low-cost-sensor-bias.md",
+      "title": "Bias in low-cost air temperature sensors",
+      "checked": "no"
+    }
+  ],
+  "sessions": [
+    {
+      "sid": "3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+      "short": "3f9a1c2e",
+      "name": "",
+      "state": "waiting",
+      "task": "T3"
+    },
+    {
+      "sid": "8b2d4f60-1a3c-4d5e-8f70-9b1c2d3e4f50",
+      "short": "8b2d4f60",
+      "name": "the fit",
+      "state": "running",
+      "task": "T5"
+    },
+    {
+      "sid": "c47e9a13-6d2b-4f8a-b3c1-7e5d9a2f4b60",
+      "short": "c47e9a13",
+      "name": "",
+      "state": "returned",
+      "task": "T2"
+    },
+    {
+      "sid": "e05b7d92-3c4a-4b1e-9d6f-2a8c7e1b5d30",
+      "short": "e05b7d92",
+      "name": "",
+      "state": "idle",
+      "task": "T6"
+    },
+    {
+      "sid": "1d6a3b78-9e0f-4a2c-8b4d-6f3e1c7a9b20",
+      "short": "1d6a3b78",
+      "name": "",
+      "state": "gone",
+      "task": "T1"
+    }
+  ]
+}

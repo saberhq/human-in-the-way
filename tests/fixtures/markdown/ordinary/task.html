@@ -1,0 +1,36 @@
+<div class="d-table" tabindex="0" role="region" aria-label="File details"><table class="d-front">
+<tbody>
+<tr><th scope="row">id</th><td><a class="d-ref" href="#/task/T12">T12</a></td></tr>
+<tr><th scope="row">title</th><td>Cool the north wing: a first plan</td></tr>
+<tr><th scope="row">status</th><td>open</td></tr>
+<tr><th scope="row">priority</th><td>p1</td></tr>
+<tr><th scope="row">hold</th><td></td></tr>
+<tr><th scope="row">opened</th><td>2026-03-01</td></tr>
+<tr><th scope="row">retired</th><td></td></tr>
+</tbody>
+</table></div>
+<h1 id="md-cool-the-north-wing-a-first-plan">Cool the north wing: a first plan <a class="d-self" href="#/doc/current.md#md-cool-the-north-wing-a-first-plan" aria-label="Link to this heading">#</a></h1>
+<p>The north wing runs 3 °C warmer than the south at night. This task finds out why and whether shading the roof
+is enough; it builds on <a class="d-ref" href="#/task/T3">T3</a> and waits on <a class="d-ref" href="#/ask/A7">A7</a>.</p>
+<h2 id="md-in-plain-words">In plain words <a class="d-self" href="#/doc/current.md#md-in-plain-words" aria-label="Link to this heading">#</a></h2>
+<p>The sensors say the north wing stays hot after dark. We think the roof stores the day&#x27;s heat; <a class="d-ref" href="#/idea/canopy-threshold">[[canopy-threshold]]</a>
+says the trees cut it by half. See <a class="d-ref" href="#/doc/notes/plan.md"><code>notes/plan.md</code></a> for the plan.</p>
+<h2 id="md-goal">Goal <a class="d-self" href="#/doc/current.md#md-goal" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li>Find the cause.</li>
+<li>Cost <em>two</em> fixes, <strong>with</strong> numbers.</li>
+</ul>
+<h2 id="md-next-step">Next step <a class="d-self" href="#/doc/current.md#md-next-step" aria-label="Link to this heading">#</a></h2>
+<ol>
+<li>Pull last week&#x27;s readings (<code>hitw pick &lt;id&gt;</code>).</li>
+<li>Plot them against the south wing.
+<ul>
+<li>by hour</li>
+<li>by floor</li>
+</ul></li>
+</ol>
+<h2 id="md-log">Log <a class="d-self" href="#/doc/current.md#md-log" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li id="md-2026-03-11"><strong>2026-03-11 — sensor download fixed</strong> (<code>a1b2c3d4</code>)</li>
+<li id="md-2026-03-12"><strong>2026-03-12</strong> the plot is in figures/heat.png, <img src="/api/file?path=figures%2Fheat.png" alt="heat" loading="lazy"></li>
+</ul>

@@ -1,0 +1,5 @@
+[docs](https://ok.example/ "https://evil.example/login")
+[docs](https://ok.example/ "see www.evil.example now")
+[docs](https://ok.example/ "https://ok.example/help")
+[docs](https://ok.example/ "the help pages")
+<https://ok.example/> and [mail](mailto:someone@example.org "https://evil.example/")

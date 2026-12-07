@@ -1,0 +1,25 @@
+{
+  "about": ".ledger/manifest.json: every file or block the kit added to a project. A block sits between two marker lines in a file the reader owns: `<!-- ledger:<marker>:start -->` and `<!-- ledger:<marker>:end -->` in Markdown, `# ledger:<marker>:start` and `# ledger:<marker>:end` in an ignore file. `sha256` is null when the reader's agent wrote the entry without the tool. A `folder` entry records a folder the setup made (its `sha256` and `marker` are null); removal deletes it only when it is empty, and never deletes a folder that has no entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "entries"],
+  "properties": {
+    "v": { "const": 1 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "piece", "kind", "sha256", "marker", "added"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "maxLength": 512 },
+          "piece": { "enum": ["rules", "tasks", "ideas", "two_repos", "reporting", "dashboard", "roles"] },
+          "kind": { "enum": ["file", "block", "folder"] },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "marker": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9-]{0,39}$" },
+          "added": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\d" }
+        }
+      }
+    }
+  }
+}

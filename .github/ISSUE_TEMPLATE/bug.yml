@@ -1,0 +1,37 @@
+name: Something does not work
+description: The kit did something you did not expect, or it failed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A vulnerability is reported privately, never in an issue: see SECURITY.md.
+        Remove anything private from what you paste before you send it: a path, a folder's name, a task's title, a question's words.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you did, and what the kit did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What hitw doctor prints
+      description: Run `hitw doctor` in the project's folder and paste what it prints, with anything private removed first.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: What `hitw --version` and `claude --version` print, and your system (macOS or Linux, and its version).
+    validations:
+      required: false

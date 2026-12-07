@@ -1,0 +1,4 @@
+# ledger:two-repos:start
+# The private repository, a folder of its own; see {{private}}/README.md.
+/{{private}}/
+# ledger:two-repos:end

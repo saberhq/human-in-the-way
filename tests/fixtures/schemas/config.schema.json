@@ -1,0 +1,84 @@
+{
+  "about": ".ledger/config.json: the settings that travel with the repository. Every path is relative, holds no `..`, and resolves inside the project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "kit_version", "pieces", "dirs", "rules_file", "gates"],
+  "properties": {
+    "v": { "const": 1 },
+    "kit_version": { "type": "string", "maxLength": 40 },
+    "pieces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "tasks", "ideas", "two_repos", "reporting", "dashboard", "roles"],
+      "properties": {
+        "rules": { "type": "boolean" },
+        "tasks": { "type": "boolean" },
+        "ideas": { "type": "boolean" },
+        "two_repos": { "type": "boolean" },
+        "reporting": { "type": "boolean" },
+        "dashboard": { "type": "boolean" },
+        "roles": { "type": "boolean" }
+      }
+    },
+    "dirs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tasks", "handoffs", "ideas", "reading", "docs"],
+      "properties": {
+        "tasks": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "handoffs": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "ideas": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "reading": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "docs": {
+          "type": "array",
+          "maxItems": 24,
+          "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+        }
+      }
+    },
+    "rules_file": { "enum": ["CLAUDE.md", "AGENTS.md"] },
+    "gates": {
+      "type": "array",
+      "maxItems": 24,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "asked": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "enum": ["rules", "tasks", "ideas", "two_repos", "reporting", "dashboard", "roles",
+                          "transcripts", "permissions", "updates", "autocompact", "types"] }
+    },
+    "task_types": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "the words a task's type may take, none twice; absent means build, measure, write, review, research, ops",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,19}$" }
+    },
+    "ranges": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "blocks of task ids kept for a task or for a purpose; absent means none",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ids", "for"],
+        "properties": {
+          "ids": { "type": "string", "pattern": "^T[1-9][0-9]{0,5}-T[1-9][0-9]{0,5}$",
+                   "description": "the first and the last id of the block, the first no higher, at most 100 ids" },
+          "for": { "type": "string", "pattern": "^(T[1-9][0-9]{0,5}|(?!t[0-9]+$)[a-z][a-z0-9-]{0,19})$",
+                   "description": "the task the block is kept for, or a word that names its purpose and is not a task id in lower case" }
+        }
+      }
+    },
+    "dashboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mark": { "type": "string", "maxLength": 40,
+                  "description": "the word in the dashboard's header; one line when read, the project folder's name when absent or empty" },
+        "accent": { "enum": ["carmine", "vermillion", "ochre", "green", "teal", "indigo"],
+                    "description": "the dashboard's accent colour, by name; carmine when absent" }
+      }
+    }
+  }
+}

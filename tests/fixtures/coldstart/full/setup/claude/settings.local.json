@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(hitw desk)",
+      "Bash(hitw doctor)",
+      "Bash(hitw asks)",
+      "Bash(hitw status)",
+      "Bash(hitw ask *)",
+      "Bash(hitw task *)",
+      "Bash(hitw idea *)",
+      "Bash(hitw handoff *)"
+    ]
+  }
+}

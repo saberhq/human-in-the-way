@@ -1,0 +1,26 @@
+{
+ "reader": [
+  "I am a master's student in soil science; I write Python, but most of the statistics is new to me.",
+  "This project is my thesis: a model of how fast rain soaks into city lawns, built from two years of sensor readings."
+ ],
+ "answers": [
+  "quick",
+  "two sentences",
+  "the default list of what needs the person's go",
+  "one repository",
+  "no plugin for now",
+  "no change to transcripts",
+  "yes to the preview"
+ ],
+ "model": "sonnet",
+ "minutes": 1.1,
+ "cost_usd": 0.29,
+ "turns": 24,
+ "permission_denials": 5,
+ "written_outside": [],
+ "kit_changed_meanwhile_not_by_the_run": [
+  "tests/test_setup.py"
+ ],
+ "kit_unchanged": true,
+ "commits": 0
+}

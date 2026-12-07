@@ -1,0 +1,45 @@
+/* The settings view: three groups of rows, the title's box, the accent's swatches and the commands to copy. */
+#p-settings{max-width:980px}
+.set-grp{margin-top:6px}
+.set-grp+.set-grp{margin-top:16px}
+.set-grp>.sh{margin-bottom:6px}
+.set-grp>.sh .aside{text-transform:none;letter-spacing:.02em}
+.kv.set-kv{grid-template-columns:118px minmax(0,1fr);gap:8px 12px;align-items:baseline}
+.kv.set-kv dt{font-size:11.5px;letter-spacing:.04em}
+.kv.set-kv dd{white-space:normal;overflow:visible;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;line-height:1.55}
+.kv.set-kv dd .dim{color:var(--ink-4);font-size:11.5px}
+.kv.set-kv dd b{color:var(--ink);font-weight:500}
+.set-in{width:30ch;max-width:100%;padding:2px 6px}
+.set-in[disabled]{opacity:.55}
+.set-sws{display:inline-flex;flex-wrap:wrap;gap:6px}
+.set-sw{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:var(--radius-sm);padding:2px 8px 2px 5px;line-height:1.5;cursor:pointer;
+  transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease)}
+.set-sw i{width:12px;height:12px;border-radius:3px;background:var(--accent);flex:none}
+.set-sw:hover{color:var(--ink);border-color:var(--ink-4)}
+.set-sw.on{color:var(--accent-strong);background:var(--accent-wash);border-color:var(--accent)}
+.set-sw[disabled]{opacity:.55;cursor:default}
+.set-sw.bad{border-color:var(--warn)}
+.set-list{gap:5px}
+.set-list .chip{cursor:default}
+.set-ch .set-line{color:var(--ink-3);flex:1 1 320px;min-width:0}
+.set-do{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.set-cmd{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);background:var(--surface-sunken);
+  border-radius:3px;padding:1px 6px;overflow-wrap:anywhere}
+.set-copy{height:22px;padding:0 8px;font-size:11px}
+.set-said{flex-direction:column;align-items:flex-start}
+.set-said span{color:var(--ink-3)}
+.set-links a.d-out{color:var(--accent);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.set-links a.d-out:hover{color:var(--accent-strong);text-decoration-style:solid}
+.set-links a.d-out:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){
+  .kv.set-kv{grid-template-columns:minmax(0,1fr);gap:2px 0}
+  .kv.set-kv dd{margin-bottom:6px}
+  .set-in{width:100%}
+}
+/* the gear in the header that opens the settings, drawn like the refresh button beside it */
+header.top .tab.gear{width:22px;height:22px;padding:0;line-height:0;display:inline-grid;place-items:center;letter-spacing:0;color:var(--ink-3);transition:color var(--dur) var(--ease)}
+header.top .tab.gear svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur) var(--ease)}
+header.top .tab.gear:hover,header.top .tab.gear[aria-selected="true"]{color:var(--accent)}
+header.top .tab.gear:hover svg{transform:rotate(45deg)}
+header.top .tab.gear[aria-selected="true"]::after{left:3px;right:3px;bottom:-6px}

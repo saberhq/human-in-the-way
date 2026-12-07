@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "id": "ideas",
+  "order": 3,
+  "name": "Ideas and reading notes",
+  "purpose": "Each idea gets one file for its whole life: a claim concrete enough to disagree with, how to test it, its dated outcomes, and when a set-aside idea deserves another try. Reading notes keep what a source says, with its quotes, beside what it means for the project.",
+  "question": "Ideas and reading notes?",
+  "usual": true,
+  "needs_plugin": false,
+  "needs_git": false,
+  "needs": [],
+  "choices": [
+    {
+      "key": "dirs.ideas",
+      "question": "Which folder should hold the ideas?",
+      "default": "ideas"
+    },
+    {
+      "key": "dirs.reading",
+      "question": "Which folder should hold the reading notes?",
+      "default": "reading"
+    },
+    {
+      "key": "copy_ideas",
+      "question": "Copy each item of the list of ideas found here into an idea file of its own, leaving the list as it is?",
+      "default": false
+    }
+  ],
+  "adds": [
+    {
+      "kind": "file",
+      "to": "{ideas}/README.md",
+      "from": "templates/ideas/README.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{ideas}/TEMPLATE.md",
+      "from": "templates/ideas/TEMPLATE.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{reading}/README.md",
+      "from": "templates/reading/README.md",
+      "marker": null
+    },
+    {
+      "kind": "file",
+      "to": "{reading}/TEMPLATE.md",
+      "from": "templates/reading/TEMPLATE.md",
+      "marker": null
+    }
+  ],
+  "cannot_undo": [
+    "No idea or reading note is ever deleted. A README or TEMPLATE.md goes only while it is byte for byte the kit's template as setup wrote it, and a folder only when it is recorded and empty.",
+    "The tool's remove leaves rule 12 in the rules block; a removal by an agent ends by writing the block again without it."
+  ]
+}

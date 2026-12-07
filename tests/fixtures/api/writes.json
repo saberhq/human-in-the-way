@@ -1,0 +1,80 @@
+{
+  "about": "The seven writes: each request's JSON body, and the answer when it worked. A refusal answers {\"ok\": false, \"error\": <code>} with the status errors.json gives.",
+  "/api/ask/answer": {
+    "request": {
+      "id": "A7",
+      "text": "Drop them."
+    },
+    "answer": {
+      "ok": true
+    }
+  },
+  "/api/ask/close": {
+    "request": {
+      "id": "A5",
+      "text": ""
+    },
+    "answer": {
+      "ok": true
+    }
+  },
+  "/api/session/name": {
+    "request": {
+      "session": "3f9a1c2e",
+      "name": "cleaning"
+    },
+    "answer": {
+      "ok": true
+    }
+  },
+  "/api/session/archive": {
+    "request": {
+      "session": "c47e9a13",
+      "archived": true
+    },
+    "answer": {
+      "ok": true
+    }
+  },
+  "/api/ask/defer": {
+    "request": {
+      "id": "A7",
+      "hours": 24
+    },
+    "answer": {
+      "ok": true
+    }
+  },
+  "/api/prefs": {
+    "request": {
+      "name": "theme",
+      "value": "dark"
+    },
+    "answer": {
+      "ok": true
+    }
+  },
+  "/api/settings": {
+    "request": {
+      "name": "accent",
+      "value": "teal"
+    },
+    "answer": {
+      "ok": true,
+      "project": {
+        "title": "street-trees",
+        "mark": "street-trees",
+        "accent": "teal",
+        "pieces": {
+          "rules": true,
+          "tasks": true,
+          "ideas": true,
+          "two_repos": false,
+          "reporting": true,
+          "dashboard": true,
+          "roles": true
+        }
+      }
+    }
+  }
+}

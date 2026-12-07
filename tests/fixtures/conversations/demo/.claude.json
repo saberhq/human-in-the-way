@@ -1,0 +1,40 @@
+{
+  "numStartups": 12,
+  "userID": "ACCOUNTSECRET-0000",
+  "oauthAccount": {
+    "emailAddress": "ACCOUNTSECRET@example.invalid",
+    "organizationName": "ACCOUNTSECRET Org"
+  },
+  "projects": {
+    "/work/street-trees": {
+      "allowedTools": []
+    }
+  },
+  "cachedUsageUtilization": {
+    "fetchedAtMs": 1773327720000,
+    "utilization": {
+      "five_hour": {
+        "utilization": 34.0,
+        "resets_at": "2026-03-12T17:00:00+00:00"
+      },
+      "seven_day": {
+        "utilization": 61.5,
+        "resets_at": "2026-03-16T08:00:00+00:00"
+      },
+      "limits": [
+        {
+          "scope": {
+            "model": {
+              "display_name": "Opus"
+            }
+          },
+          "utilization": 22.0,
+          "resets_at": "2026-03-16T08:00:00+00:00"
+        }
+      ],
+      "extra_usage": {
+        "is_enabled": false
+      }
+    }
+  }
+}

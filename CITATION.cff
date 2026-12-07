@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this kit in your work, please cite it as below."
+type: software
+title: "human-in-the-way"
+abstract: "A kit for one person who runs several Claude Code sessions on one project: tasks and hand-offs as files, a three-line report that a hook files in a local ledger of questions, and a local dashboard."
+authors:
+  - name: "Saber HQ"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/saberhq/human-in-the-way"
+url: "https://github.com/saberhq/human-in-the-way"
+keywords:
+  - claude-code
+  - claude-code-plugin
+  - coding-agents
+  - multi-session
+  - human-in-the-loop
+  - task-tracking
+  - local-first

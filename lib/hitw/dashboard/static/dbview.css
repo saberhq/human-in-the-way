@@ -1,0 +1,129 @@
+/* The list and the board of the Tasks and Ideas tabs: the frame around the rows (dbview.js). */
+.ph.ph-db{padding:10px 0 10px;align-items:center;gap:12px}
+.ph.ph-db .tq{margin-left:4px;width:250px}
+.ph.ph-db .chip.clr{margin-left:0}
+.dbviews{display:inline-flex;gap:4px;margin-left:4px}
+.ph.ph-db .dbft{white-space:nowrap}
+.ph.ph-db .dbft b{font-weight:500;color:var(--accent-strong)}
+.tfilters[hidden]{display:none}
+/* the chip area: a field's name in the first column, its values in the second, one line per field */
+.tfilters{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;align-items:baseline;padding:4px 0 10px;margin-bottom:6px;
+  border-bottom:1px solid var(--rule-faint);font-family:var(--font-mono);font-size:11px}
+.tfilters .fk{color:var(--ink-4);letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;text-align:right;white-space:nowrap;cursor:default}
+.tfilters .fk.on{color:var(--accent-strong)}
+.tfilters .fv{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-width:0}
+.tfilters .fk.in{margin-left:14px;align-self:center}
+/* `group` and `sort` say how the rows are laid out; the lines under them say which rows */
+.tfilters .fbrk{grid-column:1/-1;height:0;border-top:1px dashed var(--rule-faint);margin:2px 0}
+/* a pick-one strip: its buttons joined, the choice filled solid */
+.tfilters .seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--radius-sm);overflow:hidden}
+.tfilters .seg .chip{border:0;border-radius:0;border-left:1px solid var(--rule);padding:1px 9px}
+.tfilters .seg .chip:first-child{border-left:0}
+.tfilters .seg .chip.on{background:var(--ink-2);color:var(--surface);border-color:var(--ink-2)}
+.tfilters .seg .chip.on+.chip{border-left-color:var(--ink-2)}
+/* a filter value: a tick when it is on, and how many rows it would give */
+.tfilters .chip.fc{display:inline-flex;align-items:baseline;gap:6px;padding:1px 6px 1px 8px}
+.tfilters .chip.fc .fn{font-size:10px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.tfilters .chip.fc.on::before{content:'✓';color:var(--accent-strong);margin-right:-2px}
+.tfilters .chip.fc.on .fn{color:var(--accent-strong)}
+.tfilters .chip.fc.z:not(.on){border-style:dotted;color:var(--ink-4)}
+/* once a line has a pick, its other chips step back until hovered, and the pick carries a doubled edge and bold text */
+.tfilters .fv.has-on .chip.fc:not(.on){opacity:.4}
+.tfilters .fv.has-on .chip.fc:not(.on):hover,.tfilters .fv.has-on .chip.fc:not(.on):focus-visible{opacity:1}
+.tfilters .chip.fc.on{font-weight:600;box-shadow:inset 0 0 0 1px var(--accent)}
+.tfilters .chip.fc.on[class*="ty-"]{box-shadow:inset 0 0 0 1px var(--tc)}
+.tfilters .fx{font-size:10.5px;color:var(--ink-4);text-decoration:underline dotted;text-underline-offset:3px;margin-left:4px;cursor:pointer}
+.tfilters .fx:hover{color:var(--accent-strong)}
+
+/* the list: one line a row, the column heads sort, a click opens the row in place */
+.dbrow{gap:10px;cursor:pointer}
+.dbrow>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbrow:hover{background:var(--surface-sunken);margin:0 -8px;padding-left:8px;padding-right:8px}
+.dbrow.dbhead{cursor:default;padding:2px 0 4px}
+.dbrow.dbhead:hover{background:none;margin:0;padding-left:0;padding-right:0}
+.dbrow.dbhead>*{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4)}
+.dbrow.dbhead [data-dbsort]{cursor:pointer}
+.dbrow.dbhead [data-dbsort]:hover{color:var(--ink)}
+.dbrow.dbhead [data-dbsort].on{color:var(--accent);font-weight:500}
+.dbrow .full{display:none;grid-column:2/-1;white-space:normal;color:var(--ink-2);font-size:12px;line-height:1.55;padding:4px 0 2px}
+.dbrow.open .full{display:block}
+.dbrow.open .q{white-space:normal}
+.dbrow.open .q .refs{display:none}        /* the files are grouped in the detail once it is open */
+/* a list grouped by a field: a heading per value with its count, and a click folds it */
+.dbgh,.dbcol>.ch{display:flex;align-items:baseline;gap:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;user-select:none}
+.dbgh{padding:11px 0 4px;border-top:1px solid var(--rule)}
+.dbgh b,.dbcol>.ch b{color:var(--ink);font-weight:500;letter-spacing:.02em}
+.dbgh .tg,.dbcol>.ch .tg{font-size:10px;color:var(--ink-4);display:inline-block;transform:rotate(90deg);transition:transform .15s;transform-origin:45% 50%}
+.dbgh.shut .tg,.dbcol.shut>.ch .tg{transform:none}
+.dbgh:hover .gl,.dbcol>.ch:hover .gl{color:var(--ink)}
+
+/* the board: a column per value of the grouping field, a card per row. A folded column is as wide as its heading,
+   and the open ones share the rest; wider than the panel, the board scrolls sideways inside it. */
+.dbboard{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.dbcol{flex:1 1 236px;min-width:232px;max-width:460px;display:flex;flex-direction:column;gap:6px;
+  background:var(--surface-sunken);border:1px solid var(--rule-faint);border-radius:var(--radius);padding:7px 8px 8px}
+.dbcol.shut{flex:0 0 auto;min-width:0}
+.dbcol.none>.ch .gl{color:var(--ink-4)}
+.dbcol>.ch{padding:1px 2px 3px}
+.dbcol>.ch b{margin-left:auto}
+.dbcol .cn{font-family:var(--font-mono);font-size:11px;color:var(--ink-4);padding:4px 2px 2px}
+.dbcard{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:7px 9px 6px;cursor:pointer;min-width:0;
+  transition:border-color var(--dur) var(--ease)}
+.dbcard:hover{border-color:var(--ink-4)}
+/* the card whose drawer is open wears what a picked chip wears */
+.dbcard.on{border-color:var(--accent);background:var(--accent-wash)}
+.dbc-h{display:flex;align-items:center;gap:6px;min-width:0;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.dbc-h>*{flex:none}
+.dbc-h .r{margin-left:auto;white-space:nowrap;color:var(--ink-4)}
+.dbc-h .grow{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbc-t{font-size:12.5px;line-height:1.42;color:var(--ink);margin:4px 0 5px;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dbc-f{display:flex;align-items:baseline;gap:8px;min-width:0;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.dbc-f>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbc-f b{color:var(--ink);font-weight:500}
+.dbc-f .when{margin-left:auto;color:var(--ink-4);flex:none}
+
+/* the drawer a card opens: over the right of the dashboard, under the header. While it is open the board keeps its
+   width free at its end, so no card is left under it. */
+body.has-peek .dbboard::after{content:'';flex:0 0 min(660px,50vw)}
+.peek{position:fixed;top:var(--top-h);right:0;bottom:var(--foot-h,0px);width:min(660px,50vw);z-index:45;display:flex;flex-direction:column;
+  background:var(--surface);border-left:1px solid var(--rule-strong);border-top:1px solid var(--rule);box-shadow:-24px 0 48px -24px rgba(0,0,0,.28)}
+.peek .pkh{display:flex;align-items:center;gap:8px;padding:9px 16px;border-bottom:1px solid var(--rule);font-family:var(--font-mono);font-size:12.5px;flex:0 0 auto;min-width:0}
+.peek .pkt{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.peek .pkb{overflow:auto;padding:12px 18px 40px;font-size:12.5px;line-height:1.55;color:var(--ink-2);overscroll-behavior:contain}
+
+/* a row's detail, the same in a list row and in the drawer: the item's words, then two columns */
+.dbd .tfull{color:var(--ink-2);font-size:12.5px;line-height:1.6;padding:6px 10px;margin:2px 0 8px;
+  background:var(--surface-sunken);border-radius:var(--radius-sm);white-space:normal;overflow-wrap:anywhere}
+.dbd .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 24px;align-items:start}
+.peek .dbd .tgrid{grid-template-columns:minmax(0,1fr)}
+.dbd a.tfile{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);text-decoration:underline dotted;text-underline-offset:3px}
+.dbd a.tfile:hover{color:var(--accent)}
+.dbd .th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);margin:2px 0 4px}
+.dbd .wrow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 8px;align-items:baseline;line-height:1.55;white-space:normal}
+.dbd .wrow .qs{font-size:10.5px}
+.dbd dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-family:var(--font-mono);font-size:11.5px}
+.dbd dt{color:var(--ink-4);margin:0}.dbd dd{margin:0;color:var(--ink-2);overflow-wrap:anywhere}
+.dbd dd .sub{display:block}
+
+@media (max-width:1000px){
+  .ph.ph-db{flex-wrap:wrap}
+  .tfilters .fk.in{margin-left:0}
+  .peek{width:100vw}
+  .dbd .tgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (pointer:coarse){
+  .dbgh,.dbcol>.ch{padding-top:8px;padding-bottom:8px}
+}
+
+/* The kit's rows: the columns the kit's ideas carry, a second heading in a detail, and a file's problems. */
+#p-ideas .dbrow{grid-template-columns:74px minmax(120px,270px) minmax(0,1fr) 104px 130px 50px}
+.dbd .th.th2{margin-top:8px}
+.dbrow .warn,.dbc-f .warn,.dbd .warn{color:var(--warn)}
+.dbrow a.warn,.dbc-f a.warn{font-family:var(--font-mono);font-size:11px;margin-right:8px;text-decoration:none}
+@media (max-width:1000px){
+  #p-ideas .dbrow{grid-template-columns:74px minmax(0,1fr) 110px 50px}
+  #p-ideas .dbrow>:nth-child(4){display:none}
+  #p-ideas .dbrow>:nth-child(5){display:flex}
+  #p-tasks .dbrow.open>.full,#p-ideas .dbrow.open>.full{display:block}
+}

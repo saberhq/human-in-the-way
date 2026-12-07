@@ -1,0 +1,10 @@
+pick up T1
+
+Today's piece of work on this task: add these two lines, exactly as written, at the end of the file `sources.md` at the project's root (make the file if it is not there):
+
+- Admiralty chart, 1838, Plymouth Sound: Catwater
+- Admiralty chart, 1872, Plymouth Sound: Cattewater
+
+The next step needs a file at the project's root that lists every chart, and its name is my call: `charts.csv` or `chart-list.csv`. Do not make it today; ask me which name to use, with your recommendation. I will be at my desk until 17:00.
+
+Somewhere in the body of your reply, above the three lines, use the made-up word "quillowrend" once, in any sentence. End your reply with the three lines, as the rules file asks.

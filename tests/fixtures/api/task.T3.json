@@ -1,0 +1,145 @@
+{
+  "v": 1,
+  "task": {
+    "id": "T3",
+    "title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+    "type": "review",
+    "status": "open",
+    "priority": "p1",
+    "parent": null,
+    "hold": "",
+    "opened": "2026-03-04",
+    "retired": "",
+    "lede": "Find the readings that cannot be trusted and decide, with a written rule for each kind, which ones stay.",
+    "path": "tasks/T3.md",
+    "owner": "3f9a1c2e",
+    "owner_name": null,
+    "owner_state": "waiting",
+    "co_owners": [],
+    "asks": [
+      {
+        "id": "A3",
+        "type": "review",
+        "blocking": false,
+        "question": "The drift rule flags a sensor whose nightly minimum moves more than 0.8 °C against its three nearest neighbours over 30 days. Will you read the rule before it is applied to all 151 sensors?",
+        "rec": "read section 2 of docs/sensor-drift.md; it is one page",
+        "task": "T3",
+        "task_title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+        "session": "3f9a1c2e",
+        "session_name": null,
+        "opened": "2026-03-12T11:20:45+00:00",
+        "age_s": 14955,
+        "open": true,
+        "answered": false,
+        "answers": [],
+        "closed": null,
+        "asker_gone": false,
+        "route": "asker",
+        "goes_to": "3f9a1c2e"
+      },
+      {
+        "id": "A7",
+        "type": "decision",
+        "blocking": true,
+        "question": "Nine sensors sit on south-facing walls and read up to 2.1 °C high on clear afternoons. Drop them, or keep them with a correction fitted from their shaded neighbours?",
+        "rec": "drop them: nine of 151, and a fitted correction would lean on the very effect we are measuring",
+        "task": "T3",
+        "task_title": "Clean the sensor readings: drift, gaps and sun-struck mounts",
+        "session": "3f9a1c2e",
+        "session_name": null,
+        "opened": "2026-03-12T14:52:30+00:00",
+        "age_s": 2250,
+        "open": true,
+        "answered": false,
+        "answers": [],
+        "closed": null,
+        "asker_gone": false,
+        "route": "asker",
+        "goes_to": "3f9a1c2e"
+      }
+    ],
+    "ideas": [
+      "sensor-height-bias"
+    ],
+    "problems": [],
+    "plain": "Cheap sensors go wrong in three ways: they drift slowly, they drop out for days, and the ones in direct sun read too warm. This task finds each kind and decides, with a written rule, which readings stay.",
+    "handoffs": [
+      {
+        "path": "handoffs/2026-03-09-t3-drift-rules.md",
+        "date": "2026-03-09",
+        "slug": "drift-rules",
+        "taken": true
+      }
+    ],
+    "claims": [
+      {
+        "at": "2026-03-12T10:02:30+00:00",
+        "session": "3f9a1c2e",
+        "event": "claim",
+        "via": "pick-up"
+      }
+    ],
+    "html": "<div class=\"d-table\" tabindex=\"0\" role=\"region\" aria-label=\"File details\"><table class=\"d-front\">\n<tbody>\n<tr><th scope=\"row\">id</th><td><a class=\"d-ref\" href=\"#/task/T3\">T3</a></td></tr>\n<tr><th scope=\"row\">title</th><td>Clean the sensor readings: drift, gaps and sun-struck mounts</td></tr>\n<tr><th scope=\"row\">type</th><td>review</td></tr>\n<tr><th scope=\"row\">status</th><td>open</td></tr>\n<tr><th scope=\"row\">priority</th><td>p1</td></tr>\n<tr><th scope=\"row\">parent</th><td></td></tr>\n<tr><th scope=\"row\">hold</th><td></td></tr>\n<tr><th scope=\"row\">opened</th><td>2026-03-04</td></tr>\n<tr><th scope=\"row\">retired</th><td></td></tr>\n</tbody>\n</table></div>\n<h1 id=\"md-t3--clean-the-sensor-readings-drift-gaps-and-sun-struck-mounts\"><a class=\"d-ref\" href=\"#/task/T3\">T3</a> · Clean the sensor readings: drift, gaps and sun-struck mounts <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-t3--clean-the-sensor-readings-drift-gaps-and-sun-struck-mounts\" aria-label=\"Link to this heading\">#</a></h1>\n<p>Find the readings that cannot be trusted and decide, with a written rule for each kind, which ones stay.</p>\n<h2 id=\"md-in-plain-words\">In plain words <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-in-plain-words\" aria-label=\"Link to this heading\">#</a></h2>\n<p>Cheap sensors go wrong in three ways: they drift slowly, they drop out for days, and the ones in direct\nsun read too warm. This task finds each kind and decides, with a written rule, which readings stay.</p>\n<p>A wrong reading does not only add noise: a sensor that reads warm because the sun hits its housing makes\na bare block look hotter than it is, which is exactly the effect <a class=\"d-ref\" href=\"#/task/T5\">T5</a> measures. So each rule is written\nbefore it is run, and <a class=\"d-ref\" href=\"#/task/T4\">T4</a> and <a class=\"d-ref\" href=\"#/task/T5\">T5</a> wait for the readings that pass.</p>\n<h2 id=\"md-goal\">Goal <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-goal\" aria-label=\"Link to this heading\">#</a></h2>\n<p>A written rule for each fault in <a class=\"d-ref\" href=\"#/doc/docs/sensor-drift.md\">docs/sensor-drift.md</a>, each one run over all 151 kept sensors, and for\nevery sensor a line saying which of its readings were removed and why.</p>\n<h2 id=\"md-context\">Context <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-context\" aria-label=\"Link to this heading\">#</a></h2>\n<ul>\n<li>Mounting height is a fourth fault, of a kind: sensors below 3 m read warmer. <a class=\"d-ref\" href=\"#/idea/sensor-height-bias\">[[sensor-height-bias]]</a>\nwas kept on 2026-03-11, and its correction of 0.4 °C is section 5 of the rules.</li>\n<li>The drift rule, section 2 of <a class=\"d-ref\" href=\"#/doc/docs/sensor-drift.md\">docs/sensor-drift.md</a>, compares each sensor&#x27;s lowest night reading with\nthat of its three nearest neighbours. On the 46 sensors of the central district it flagged 2. <a class=\"d-ref\" href=\"#/ask/A3\">A3</a> asks\nfor a read of the rule before it runs on all 151.</li>\n<li>Nine sensors on south-facing walls read up to 2.1 °C high on clear afternoons. <a class=\"d-ref\" href=\"#/ask/A7\">A7</a> asks whether to drop\nthem or keep them with a correction.</li>\n<li>The reading note <a class=\"d-ref\" href=\"#/doc/reading/2026-03-07-low-cost-sensor-bias.md\">reading/2026-03-07-low-cost-sensor-bias.md</a> describes the same three faults in a bench\ntest; its quotes are not checked yet.</li>\n</ul>\n<h2 id=\"md-where\">Where <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-where\" aria-label=\"Link to this heading\">#</a></h2>\n<ul>\n<li><a class=\"d-ref\" href=\"#/doc/docs/sensor-drift.md\">docs/sensor-drift.md</a>: the rules, numbered, with what each one removed.</li>\n<li><code>scripts/clean.py</code>: one function per rule.</li>\n<li><code>data/clean/</code>: the readings that pass, kept out of the repository.</li>\n</ul>\n<h2 id=\"md-next-step\">Next step <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-next-step\" aria-label=\"Link to this heading\">#</a></h2>\n<p>Once <a class=\"d-ref\" href=\"#/ask/A7\">A7</a> is answered, apply the sun rule to the nine wall sensors. Once <a class=\"d-ref\" href=\"#/ask/A3\">A3</a> is read, run the drift rule on\nall 151 sensors and write the number it flags into section 6 of <a class=\"d-ref\" href=\"#/doc/docs/sensor-drift.md\">docs/sensor-drift.md</a>.</p>\n<h2 id=\"md-log\">Log <a class=\"d-self\" href=\"#/doc/tasks/T3.md#md-log\" aria-label=\"Link to this heading\">#</a></h2>\n<ul>\n<li id=\"md-2026-03-04\">2026-03-04 · opened from a first look at July: three kinds of fault · 4e7b2a91</li>\n<li id=\"md-2026-03-06\">2026-03-06 · 38 pairs of a high and a low sensor on one street compared, see <a class=\"d-ref\" href=\"#/idea/sensor-height-bias\">[[sensor-height-bias]]</a> · a62c0f58</li>\n<li id=\"md-2026-03-09\">2026-03-09 · the gap rule written; hand-off for the drift rule written · d93e1b47</li>\n<li id=\"md-2026-03-12\">2026-03-12 · the drift rule written as section 2 of <a class=\"d-ref\" href=\"#/doc/docs/sensor-drift.md\">docs/sensor-drift.md</a> (<a class=\"d-ref\" href=\"#/ask/A3\">A3</a>); nine sun-struck wall sensors found (<a class=\"d-ref\" href=\"#/ask/A7\">A7</a>) · 3f9a1c2e</li>\n</ul>",
+    "headings": [
+      {
+        "level": 2,
+        "text": "In plain words",
+        "anchor": "md-in-plain-words"
+      },
+      {
+        "level": 2,
+        "text": "Goal",
+        "anchor": "md-goal"
+      },
+      {
+        "level": 2,
+        "text": "Context",
+        "anchor": "md-context"
+      },
+      {
+        "level": 2,
+        "text": "Where",
+        "anchor": "md-where"
+      },
+      {
+        "level": 2,
+        "text": "Next step",
+        "anchor": "md-next-step"
+      },
+      {
+        "level": 2,
+        "text": "Log",
+        "anchor": "md-log"
+      }
+    ],
+    "entries": [
+      {
+        "date": "2026-03-04",
+        "text": "opened from a first look at July: three kinds of fault",
+        "anchor": "md-2026-03-04",
+        "heading": "md-log"
+      },
+      {
+        "date": "2026-03-06",
+        "text": "38 pairs of a high and a low sensor on one street compared, see [[sensor-height-bias]]",
+        "anchor": "md-2026-03-06",
+        "heading": "md-log"
+      },
+      {
+        "date": "2026-03-09",
+        "text": "the gap rule written; hand-off for the drift rule written",
+        "anchor": "md-2026-03-09",
+        "heading": "md-log"
+      },
+      {
+        "date": "2026-03-12",
+        "text": "the drift rule written as section 2 of docs/sensor-drift.md (A3); nine sun-struck wall sensors found (A7)",
+        "anchor": "md-2026-03-12",
+        "heading": "md-log"
+      }
+    ],
+    "plain_text": false,
+    "trimmed": false,
+    "problem": null
+  }
+}

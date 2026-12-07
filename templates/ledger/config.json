@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "kit_version": "{{kit_version}}",
+  "pieces": {
+    "rules": false,
+    "tasks": false,
+    "ideas": false,
+    "two_repos": false,
+    "reporting": false,
+    "dashboard": false,
+    "roles": false
+  },
+  "dirs": {
+    "tasks": "tasks",
+    "handoffs": "handoffs",
+    "ideas": "ideas",
+    "reading": "reading",
+    "docs": [
+      "tasks",
+      "handoffs",
+      "ideas",
+      "reading",
+      "docs"
+    ]
+  },
+  "rules_file": "CLAUDE.md",
+  "gates": [
+    "a push",
+    "spending money",
+    "deleting data",
+    "anything sent out under my name"
+  ],
+  "task_types": [
+    "build",
+    "measure",
+    "write",
+    "review",
+    "research",
+    "ops"
+  ],
+  "dashboard": {}
+}

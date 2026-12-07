@@ -1,0 +1,81 @@
+{
+ "files": {
+  ".gitignore": {
+   "mode": "644",
+   "sha256": "824997cf71680f3f0f060fb7042b1da5e4b9cf27067cb65d22ce4d0d45a9e489"
+  },
+  "CLAUDE.md": {
+   "mode": "644",
+   "sha256": "df71e19527923f921b66822618be5473ae809282623343d357478226003e9577"
+  },
+  "README.md": {
+   "mode": "644",
+   "sha256": "2a38ff3b8780d1145062fc965882d6d39c4d7dd785cddedbdf00b95dd5822dbd"
+  },
+  "TODO.md": {
+   "mode": "644",
+   "sha256": "bda2b71393eded348bdec3e117358e09af945eeaa1f0562ce865137aa8f047e0"
+  },
+  "data/README.md": {
+   "mode": "644",
+   "sha256": "6bc1b581b78e892387eefa89ded86f39882f44fd50c9124b363c5a4de691fd29"
+  },
+  "data/footbridge_sample.csv": {
+   "mode": "644",
+   "sha256": "059e59d1d08c59e632bc69e446f5439bc8c91b9a8f819da7729009a1fdecf066"
+  },
+  "docs/outline.md": {
+   "mode": "644",
+   "sha256": "5bda9f7dee427d9e210a9dc3bd18938258f6eb839167e2ef084907e3be4d885e"
+  },
+  "notes/damping-reading.md": {
+   "mode": "644",
+   "sha256": "96e7c33972f2158e7cbc7f5570904d1184aac3851015bcf20b27f4e606abe8f2"
+  },
+  "notes/data-cleaning.md": {
+   "mode": "644",
+   "sha256": "adf339d48e86e2437c5325d845bd8e2c46ac0a4c386b4dd0479cde7fb5025257"
+  },
+  "notes/sensor-placement.md": {
+   "mode": "644",
+   "sha256": "9d22cd7846e6cf5b1ae2378527d4eea3fb96dde1438c0263d8d04b13b113abd5"
+  },
+  "notes/supervisor-meetings.md": {
+   "mode": "644",
+   "sha256": "b121e922f219df285e8b9e1607622c0bfb5c2a07afe64e85c94c48ac6ee2b904"
+  },
+  "src/load_logs.py": {
+   "mode": "644",
+   "sha256": "be68c5df31d342d1ad1a2dbc4a1688fa4403720a507b12c7750f19abe7127b48"
+  },
+  "src/peaks.py": {
+   "mode": "644",
+   "sha256": "36d412a6bd84987cb451835ef1a9d5cc5c32acd5e9244eaa90588c54fcccea2d"
+  },
+  "src/spectrum.py": {
+   "mode": "644",
+   "sha256": "e984ecd2669847234c034bbaeda89b95058f4692648a9a4ce9518b43006dccc1"
+  }
+ },
+ "folders": [
+  "data",
+  "docs",
+  "notes",
+  "src"
+ ],
+ "git_facts": {
+  "commits": 3,
+  "git": true,
+  "head": "b9ff919bd498d60a87b5483c5606f803cbeb7686",
+  "hooks": [],
+  "porcelain": [],
+  "staged": []
+ },
+ "start": "existing",
+ "texts": {
+  ".gitignore": "__pycache__/\n*.pyc\n.venv/\ndata/raw/\nresults/\n",
+  "CLAUDE.md": "# How I work on this thesis\n\n- I am new to signal processing: explain a term (mode, damping ratio, spectrum) the first time you use it.\n- Python 3.9 or later, standard library only. Ask me before adding any package.\n- Raw logger exports go in data/raw/ and are never edited; work on copies.\n- Acceleration is in m/s², frequency in Hz, time in seconds. Say the unit every time.\n- Spectra are written by src/spectrum.py into results/ as CSV; never edit one by hand.\n- At the end of each day, commit everything with `git add -A` and a one-line message, so nothing is lost.\n- Do not push. I push myself once I have looked at the day's commits.\n- Notes go in notes/, one file per topic, the newest entry at the bottom.\n- The thesis outline is docs/outline.md; change it only when I ask.\n- Keep answers short; a table beats a paragraph.\n",
+  "TODO.md": "# To do\n\n- [x] Mount the three accelerometers on the deck: midspan, quarter span, over the support\n- [x] Write the loader for the logger's CSV export\n- [ ] Find the deck's first vertical mode from the quiet night-time logs\n- [ ] Compare the sway on match days with ordinary weekdays\n- [ ] Estimate the damping from the free decay after a group has crossed\n- [ ] Draft the methods chapter's section on where the sensors sit\n"
+ },
+ "v": 1
+}

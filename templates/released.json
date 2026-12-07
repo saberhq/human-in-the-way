@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "templates": {
+    "templates/handoffs/README.md": [
+      "40f4d869fcf1e5db850d77be0aa87f4d19a92a8ebdcfb1cd885c005de1a97af2"
+    ],
+    "templates/handoffs/TEMPLATE.md": [
+      "ccb3976fced3c0c132bb3bca1887b15f1467caeb8a9080e40f165ec610a70670"
+    ],
+    "templates/ideas/README.md": [
+      "bd4375b4145d3d3e4777f02510c9883dad46a5a290073efd6c3a81e0cb9669cd"
+    ],
+    "templates/ideas/TEMPLATE.md": [
+      "12b8bf34e49bfed96b0e6444a2855d2888298c597fc84118424e28f13903573a"
+    ],
+    "templates/ledger/config.json": [
+      "46fa7df6c54424ae09ab25d7c8a79c008b498d21cbec250c0752c06fc519b42a",
+      "31fef8b2cbcad6f83891b0137b5fded74f78af52592646e47f08c7c71906c1d5"
+    ],
+    "templates/ledger/gitignore.txt": [
+      "ad6ae9e93132b35746b170cc750995da71cb872c6a6d4f152c4d23ec1b19c9d2"
+    ],
+    "templates/ledger/manifest.json": [
+      "acc9b46fa6ce5e448c6c21452439300ed91837d3fd9eb9d32762552d68fbdfae"
+    ],
+    "templates/reading/README.md": [
+      "d4e303763da3dd8a490e6ad42475999784330504b5825f05980112cd3ab60e6f"
+    ],
+    "templates/reading/TEMPLATE.md": [
+      "1208d9e56737bb1a888f07edcd8439840ed476a53f629c1057ee98e2e4f4a23f"
+    ],
+    "templates/rules/block.md": [
+      "d858cca9195306876133eab0d85c824cbb5b5d56948a236271b20c779e7df861",
+      "cec77b4f1805c331169ae17791e5f9ebf56a29748fea529031863324e92c24ef"
+    ],
+    "templates/rules/import.md": [
+      "657686ad38bb56d243dd58f7d28171887d926d541f7140bc67741686a5a130e0"
+    ],
+    "templates/tasks/README.md": [
+      "3210ff8e67c6af7dec3d9f5594712f737e9ad974a5621d3cd893417b55deed21",
+      "d32600672658a568bffc69f308c59ee438c0bf38d35791559aa7da220fa248b0"
+    ],
+    "templates/tasks/TEMPLATE.md": [
+      "065fe3e6d2b3ffbd330fd698face867f8854850689fe5cba7dc8db30604c4b2b",
+      "af2226b117348e124fc571b68828382ce19cc866b53c53dcd69d0e943879042c"
+    ],
+    "templates/tasks/first-task.md": [
+      "a2b3c2c27f0097169911018aa22886e02cd91cd7feaedfff1118da07e8d2f65f",
+      "b9a63be4c3ef304766ae4991ed0a3a0ffb336a40317f69eec0ca20366183fb6e"
+    ],
+    "templates/tasks/gitignore-folders.txt": [
+      "323b5d906d3dc561d3461416de513e244a69dba1d37dd9639822e922bf01310c"
+    ],
+    "templates/two_repos/gitignore-block.txt": [
+      "5154e31284994e884cf7efb37a11c4fd722f4ad02f1820dac1bcf30de957e7dd"
+    ],
+    "templates/two_repos/pre-commit": [
+      "14a49be6562d214e4135a7855cdc325d5484e7a38f1aaf7998219ead15669b5e"
+    ],
+    "templates/two_repos/private-README.md": [
+      "d9ceebda74f1f01fa8b7e313b6541d7a3a807acc55e08d82e72456b2d415bb88"
+    ]
+  }
+}

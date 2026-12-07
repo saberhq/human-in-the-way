@@ -1,0 +1,52 @@
+{
+  "about": "pieces/<id>.json: one piece of the kit, as the setup interview and the tool read it. In `to`, the words in braces stand for the project's own settings: {tasks}, {handoffs}, {ideas}, {reading}, {rules_file}, {private}. `from` is a path under templates/. A `block` is written between marker lines (see manifest.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "id", "order", "name", "purpose", "question", "usual", "needs_plugin", "needs_git", "needs", "choices", "adds", "cannot_undo"],
+  "properties": {
+    "v": { "const": 1 },
+    "id": { "enum": ["rules", "tasks", "ideas", "two_repos", "reporting", "dashboard", "roles"] },
+    "order": { "type": "integer", "minimum": 1, "maximum": 7 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "question": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\?$" },
+    "usual": { "type": "boolean" },
+    "needs_plugin": { "type": "boolean" },
+    "needs_git": { "type": "boolean" },
+    "needs": {
+      "type": "array",
+      "items": { "enum": ["rules", "tasks", "ideas", "two_repos", "reporting", "dashboard", "roles"] }
+    },
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "question", "default"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z_]+(\\.[a-z_]+)*$" },
+          "question": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\?$" },
+          "default": { "type": ["string", "boolean", "integer", "array"] }
+        }
+      }
+    },
+    "adds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "to", "from", "marker"],
+        "properties": {
+          "kind": { "enum": ["file", "block"] },
+          "to": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "from": { "type": "string", "pattern": "^templates/[A-Za-z0-9._/-]+$" },
+          "marker": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9-]{0,39}$" }
+        }
+      }
+    },
+    "cannot_undo": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    }
+  }
+}

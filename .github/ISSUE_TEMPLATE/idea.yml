@@ -1,0 +1,29 @@
+name: An idea
+description: Something the kit could do, or do differently.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove anything private before you send it: a path, a folder's name, a task's title, a question's words.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What gets in your way today, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the kit would do instead, and which piece it touches.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: What you do now in its place, if anything.
+    validations:
+      required: false

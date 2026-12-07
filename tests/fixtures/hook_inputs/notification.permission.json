@@ -1,0 +1,9 @@
+{
+  "session_id": "3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+  "transcript_path": "/work/.claude/projects/-work-street-trees/3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b.jsonl",
+  "cwd": "/work/street-trees",
+  "message": "Claude needs your permission to use Bash",
+  "title": "Permission needed",
+  "notification_type": "permission_prompt",
+  "hook_event_name": "Notification"
+}

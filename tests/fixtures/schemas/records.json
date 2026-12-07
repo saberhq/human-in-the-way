@@ -1,0 +1,140 @@
+{
+  "v": 1,
+  "about": "The keys of every line the kit stores under .ledger/. A line carries the common keys, `event`, and every key of its event; an absent value is null. `mac` is the mark of a line written for the person (a `defer` line is only ever one, and `until` is the time it puts its question off until), of an answer the tool relays, of a `told` line about one of the person's answers, or of a `file` line (where Claude Code keeps a session's record, `agent_id` empty, or a helper's), and null on any other; a `told` line's `answer` is the mark of the answer it told. tests/support.py reads this file (check_record).",
+  "common": {
+    "v": { "const": 1 },
+    "at": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$" },
+    "session": { "type": ["string", "null"], "pattern": "^[0-9a-z]{8}([0-9a-z]{4})?$" },
+    "sid": { "type": ["string", "null"], "maxLength": 64 }
+  },
+  "files": {
+    "sessions.jsonl": {
+      "events": {
+        "seen": {
+          "source": { "enum": ["startup", "resume", "clear", "compact", "fork", "late"] },
+          "short": { "type": "string", "pattern": "^[0-9a-z]{8}([0-9a-z]{4})?$" }
+        },
+        "name": {
+          "name": { "type": "string", "maxLength": 40 },
+          "mac": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        },
+        "archive": {
+          "mac": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        },
+        "unarchive": {
+          "mac": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        },
+        "file": {
+          "agent_id": { "type": "string", "pattern": "^([A-Za-z0-9_-]{1,64})?$" },
+          "path": { "type": "string", "minLength": 2, "maxLength": 1024, "pattern": "^/" },
+          "mac": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "status.jsonl": {
+      "events": {
+        "prompt": {
+          "state": { "const": "running" },
+          "task": { "type": ["string", "null"], "pattern": "^T[1-9]\\d*$" }
+        },
+        "block": {
+          "state": { "enum": ["running", "waiting", "returned"] },
+          "task": { "type": ["string", "null"], "pattern": "^T[1-9]\\d*$" },
+          "expect_by": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$" },
+          "waiting_on": { "type": ["string", "null"], "maxLength": 80 },
+          "pointer": { "type": ["string", "null"], "maxLength": 300 },
+          "ask": { "type": ["string", "null"], "pattern": "^A[1-9]\\d*$" },
+          "background": { "type": "integer", "minimum": 0 }
+        },
+        "tick": {
+          "background": { "type": "integer", "minimum": 0 }
+        },
+        "invalid": {
+          "reason": {
+            "enum": [
+              "not-your-id",
+              "bad-status-line",
+              "unknown-state",
+              "bad-task",
+              "bad-expect-by",
+              "unknown-ask-type",
+              "waiting-needs-a-question",
+              "question-needs-a-mark",
+              "question-needs-a-rec",
+              "text-after-block",
+              "no-reply-text",
+              "block-not-flush"
+            ]
+          }
+        },
+        "told": {
+          "about": { "enum": ["invalid", "answer"] },
+          "ref": { "type": "string", "maxLength": 40 },
+          "answer": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "mac": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        },
+        "idle": {
+          "state": { "const": "idle" }
+        },
+        "end": {
+          "state": { "const": "gone" }
+        }
+      }
+    },
+    "asks.jsonl": {
+      "events": {
+        "open": {
+          "id": { "type": "string", "pattern": "^A[1-9]\\d*$" },
+          "type": { "enum": ["decision", "review", "fyi"] },
+          "question": { "type": "string", "minLength": 1, "maxLength": 600 },
+          "rec": { "type": "string", "maxLength": 300 },
+          "task": { "type": ["string", "null"], "pattern": "^T[1-9]\\d*$" },
+          "blocking": { "type": "boolean" }
+        },
+        "answer": {
+          "id": { "type": "string", "pattern": "^A[1-9]\\d*$" },
+          "by": { "enum": ["human", "session"] },
+          "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "relayed": { "type": "boolean" },
+          "mac": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        },
+        "close": {
+          "id": { "type": "string", "pattern": "^A[1-9]\\d*$" },
+          "by": { "enum": ["human", "session"] },
+          "text": { "type": "string", "maxLength": 2000 },
+          "mac": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        },
+        "defer": {
+          "id": { "type": "string", "pattern": "^A[1-9]\\d*$" },
+          "by": { "enum": ["human"] },
+          "until": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d[+-]\\d\\d:\\d\\d$" },
+          "mac": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "claims.jsonl": {
+      "events": {
+        "claim": {
+          "task": { "type": "string", "pattern": "^T[1-9]\\d*$" },
+          "via": { "enum": ["pick-up", "cli", "reopen"] }
+        },
+        "release": {
+          "task": { "type": "string", "pattern": "^T[1-9]\\d*$" },
+          "via": { "enum": ["returned"] }
+        }
+      }
+    },
+    "helpers.jsonl": {
+      "events": {
+        "start": {
+          "agent_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "agent_type": { "type": "string", "maxLength": 80 }
+        },
+        "stop": {
+          "agent_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "agent_type": { "type": "string", "maxLength": 80 }
+        }
+      }
+    }
+  }
+}

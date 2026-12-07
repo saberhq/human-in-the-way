@@ -1,0 +1,233 @@
+{
+  "v": 1,
+  "q": "Canopy",
+  "words": [
+    "Canopy"
+  ],
+  "hits": [
+    {
+      "path": "tasks/T2.md",
+      "kind": "task",
+      "title": "T2 · Map tree canopy for every block from the city's tree inventory",
+      "n": 10,
+      "snips": [
+        {
+          "line": 3,
+          "text": "title: \"Map tree canopy for every block from the city's tree inventory\"",
+          "h": null
+        },
+        {
+          "line": 13,
+          "text": "# T2 · Map tree canopy for every block from the city's tree inventory",
+          "h": "md-t2--map-tree-canopy-for-every-block-from-the-citys-tree-inventory"
+        },
+        {
+          "line": 29,
+          "text": "A canopy share, in percent, for each of the city's 1,840 blocks, with the block's area beside it, written",
+          "h": "md-goal"
+        }
+      ]
+    },
+    {
+      "path": "tasks/T4.md",
+      "kind": "task",
+      "title": "T4 · Pair each sensor with the canopy share of its own block",
+      "n": 6,
+      "snips": [
+        {
+          "line": 3,
+          "text": "title: \"Pair each sensor with the canopy share of its own block\"",
+          "h": null
+        },
+        {
+          "line": 13,
+          "text": "# T4 · Pair each sensor with the canopy share of its own block",
+          "h": "md-t4--pair-each-sensor-with-the-canopy-share-of-its-own-block"
+        },
+        {
+          "line": 15,
+          "text": "Join the cleaned sensors to the canopy map, and flag every sensor that stands on the edge of two blocks.",
+          "h": "md-t4--pair-each-sensor-with-the-canopy-share-of-its-own-block"
+        }
+      ]
+    },
+    {
+      "path": "tasks/T5.md",
+      "kind": "task",
+      "title": "T5 · Fit the cooling effect: afternoon temperature against canopy share",
+      "n": 10,
+      "snips": [
+        {
+          "line": 3,
+          "text": "…the cooling effect: afternoon temperature against canopy share\"",
+          "h": null
+        },
+        {
+          "line": 13,
+          "text": "…the cooling effect: afternoon temperature against canopy share",
+          "h": "md-t5--fit-the-cooling-effect-afternoon-temperature-against-canopy-share"
+        },
+        {
+          "line": 15,
+          "text": "…k's summer afternoons are for every ten points of canopy share, with an",
+          "h": "md-t5--fit-the-cooling-effect-afternoon-temperature-against-canopy-share"
+        }
+      ]
+    },
+    {
+      "path": "tasks/T7.md",
+      "kind": "task",
+      "title": "T7 · Write the methods note",
+      "n": 2,
+      "snips": [
+        {
+          "line": 29,
+          "text": "and one paragraph each on the sensors, the canopy map, the fit and its limits.",
+          "h": "md-goal"
+        },
+        {
+          "line": 36,
+          "text": "…he plain scatter of afternoon temperature against canopy share, is drawn for this note.",
+          "h": "md-context"
+        }
+      ]
+    },
+    {
+      "path": "handoffs/2026-03-09-t2-canopy-map.md",
+      "kind": "handoff",
+      "title": "2026-03-09 · T2 · canopy-map",
+      "n": 4,
+      "snips": [
+        {
+          "line": 1,
+          "text": "# Hand-off for T2: the canopy map",
+          "h": "md-hand-off-for-t2-the-canopy-map"
+        },
+        {
+          "line": 13,
+          "text": "…e decisions below. The shares so far are in `data/canopy/central.csv`.",
+          "h": "md-start-here"
+        },
+        {
+          "line": 34,
+          "text": "…ite the method and the spread of shares into docs/canopy-by-block.md.",
+          "h": "md-next-steps"
+        }
+      ]
+    },
+    {
+      "path": "ideas/block-size-normalisation.md",
+      "kind": "idea",
+      "title": "Canopy share should be weighted by block area",
+      "n": 2,
+      "snips": [
+        {
+          "line": 8,
+          "text": "# Canopy share should be weighted by block area",
+          "h": "md-canopy-share-should-be-weighted-by-block-area"
+        },
+        {
+          "line": 12,
+          "text": "…lock of 0.2 ha with one large tree can reach 60 % canopy, while a block of 4 ha needs hundreds of trees",
+          "h": "md-claim"
+        }
+      ]
+    },
+    {
+      "path": "ideas/canopy-threshold.md",
+      "kind": "idea",
+      "title": "Below 15 % canopy there is no measurable cooling",
+      "n": 2,
+      "snips": [
+        {
+          "line": 8,
+          "text": "# Below 15 % canopy there is no measurable cooling",
+          "h": "md-below-15--canopy-there-is-no-measurable-cooling"
+        },
+        {
+          "line": 12,
+          "text": "Below about 15 % canopy, the shade on a block is too scattered to cool its air at all. If so, planting",
+          "h": "md-claim"
+        }
+      ]
+    },
+    {
+      "path": "ideas/heatwave-days-only.md",
+      "kind": "idea",
+      "title": "The effect is larger on the hottest tenth of days",
+      "n": 1,
+      "snips": [
+        {
+          "line": 12,
+          "text": "…d sun is largest, so the cooling per 10 points of canopy may",
+          "h": "md-claim"
+        }
+      ]
+    },
+    {
+      "path": "ideas/irrigated-lawns-confound.md",
+      "kind": "idea",
+      "title": "Watered lawns cool a block as much as its trees do",
+      "n": 1,
+      "snips": [
+        {
+          "line": 20,
+          "text": "watering map covers. If the canopy slope falls by more than a third, the lawns carry much of it; if it",
+          "h": "md-how-we-would-test-it"
+        }
+      ]
+    },
+    {
+      "path": "ideas/paved-share-instead.md",
+      "kind": "idea",
+      "title": "Paved share explains cooling better than canopy share",
+      "n": 3,
+      "snips": [
+        {
+          "line": 9,
+          "text": "# Paved share explains cooling better than canopy share",
+          "h": "md-paved-share-explains-cooling-better-than-canopy-share"
+        },
+        {
+          "line": 15,
+          "text": "afternoon readings better than canopy share.",
+          "h": "md-claim"
+        },
+        {
+          "line": 19,
+          "text": "Fit paved share and canopy share side by side in T5's model, and see which one keeps its slope when the",
+          "h": "md-how-we-would-test-it"
+        }
+      ]
+    },
+    {
+      "path": "ideas/sensor-height-bias.md",
+      "kind": "idea",
+      "title": "Sensors mounted above three metres read cooler",
+      "n": 1,
+      "snips": [
+        {
+          "line": 14,
+          "text": "narrow, bare ones, so height and canopy go together, and without a correction part of the height gap",
+          "h": "md-claim"
+        }
+      ]
+    },
+    {
+      "path": "ideas/species-matters.md",
+      "kind": "idea",
+      "title": "Broad-leaved species cool more than conifers",
+      "n": 1,
+      "snips": [
+        {
+          "line": 17,
+          "text": "Split each block's canopy share by leaf type, and fit the two shares as separate terms in T5's model. It",
+          "h": "md-how-we-would-test-it"
+        }
+      ]
+    }
+  ],
+  "files": 15,
+  "lines": 61,
+  "more": true
+}

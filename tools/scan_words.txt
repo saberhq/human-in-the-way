@@ -1,0 +1,39 @@
+# The general word list of tools/scan_personal.py: shapes of personal details that must not ship.
+# One case-insensitive regular expression per line. A line starting with # is a comment.
+# A line starting with allow: gives an expression whose matches are removed from a line before the others are tried.
+# The private list, .scan-words.local at the repository's root, has the same format and is never committed.
+
+# Home folders. A placeholder such as <name>, $USER or {user} is allowed.
+allow:/(?:Users|home)/(?:<[^>/]*>|\$\{?\w+\}?|\{[^}/]*\})
+allow:/(?:Users|home)/(?:example|someone|you|user|username|me|name|runner)\b
+/Users/[^/\s"'`]+
+/home/[^/\s"'`]+
+[a-z]:\\Users\\[^\\\s"'`]+
+
+# E-mail addresses. The names reserved for examples and the commit trailer's no-reply address are allowed.
+allow:[a-z0-9._%+\-]*@(?:[a-z0-9\-]+\.)*example\.(?:com|org|net)\b
+allow:[a-z0-9._%+\-]*@(?:[a-z0-9\-]+\.)*(?:example|invalid|test|localhost)\b(?!\.)
+allow:\bnoreply@anthropic\.com\b
+[a-z0-9._%+\-]+@[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.[a-z]{2,}\b
+
+# Time zones by name and by abbreviation (the abbreviations in capitals only; AST is left out, as it
+# names a syntax tree in code).
+\b(?:America|Europe|Asia|Africa|Australia|Pacific|Atlantic|Antarctica)/[a-z_]+(?:/[a-z_]+)?\b
+\b(?:pacific|mountain|central|eastern|atlantic)\s+(?:standard\s+|daylight\s+)?time\b
+\b(?-i:PST|PDT|MST|MDT|CST|CDT|EST|EDT|AKST|AKDT|HST|NST|NDT|BST|CET|CEST|EET|EEST|WET|WEST|IST|JST|KST|AEST|AEDT|ACST|NZST|NZDT)\b
+
+# Machine names: a host on the local network, and a Mac's default name.
+allow:\.scan-words\.local\b
+(?-i:\b[A-Za-z][A-Za-z0-9\-]*\.local)\b(?![.(\w])
+\b[a-z0-9]+(?:'|\u2019)?s[\- ](?:macbook|mac-?mini|imac|mac-?studio|mac-?pro|mbp)\b
+
+# Street addresses: a number, one to three capitalised words, a street word.
+\b\d{1,5}\s+(?-i:(?:[A-Z][a-z]+\s+){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Crescent|Terrace|Highway|Hwy))\b
+# Postal codes: letter-digit-letter digit-letter-digit; a US state and a ZIP+4; a UK outward and inward code.
+(?-i:\b[A-Z]\d[A-Z] \d[A-Z]\d\b)
+(?-i:\b[A-Z]{2} \d{5}-\d{4}\b)
+(?-i:\b[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}\b)
+
+# Phone numbers: three, three and four digits with dashes, dots or a bracketed area code; or a + and a country code.
+(?:\(\d{3}\)\s?|\b\d{3}[\-.])\d{3}[\-.]\d{4}\b
+\+\d{1,3}[\s\-]?\(?\d{1,4}\)?[\s\-]\d{3,4}[\s\-]\d{3,4}\b
