@@ -1,19 +1,6 @@
 // world: kit.js core.js reader.js dbview.js docview.js home.js tasks.js ideas.js docs.js lookup.js start.js page/every_kind.js
 // A name in a file's text stays in the view: a task's id pins its card, an idea's opens its file there. A drawer
 // opened by its address is shut by a click outside it. A file named outside the Docs view opens in the panel.
-// What the stand-in document lacks and the reader asks for.
-var scrollY = 0;
-var NodeFilter = { SHOW_TEXT: 4 };
-function requestAnimationFrame(fn) { return setTimeout(fn, 0); }
-function getComputedStyle() { return { top: "128px" }; }
-document.createTreeWalker = function (root) {
-  var found = [];
-  DOM.walk(root, function (n) { if (n.nodeType === 3) found.push(n); });
-  var at = -1;
-  return { currentNode: null, nextNode: function () { at += 1; this.currentNode = found[at] || null; return !!found[at]; } };
-};
-var proto = Object.getPrototypeOf(document.createElement("i"));
-proto.replaceChild = function (made, old) { this.insertBefore(made, old); this.removeChild(old); return old; };
 
 var PAGE_DONE = (function () {
   "use strict";

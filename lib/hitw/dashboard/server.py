@@ -860,6 +860,9 @@ class _Handler(BaseHTTPRequestHandler):
             finally:
                 self.rfile = raw
             self._done_reading()
+            if parsed and self.request_version == "HTTP/0.9":
+                # A request without a version has no headers: some Pythons read the lines after it, others do not.
+                self.headers = self.MessageClass()
             if parsed:
                 self._serve()
         except _TooLong:

@@ -1,17 +1,5 @@
 // Run before the page's scripts: every key the dashboard keeps holds a value of the wrong type or shape, hostile
-// text, an object with a `length`, or the name `__proto__`; and what the reader asks for that the stand-in lacks.
-var scrollY = 0;
-var NodeFilter = { SHOW_TEXT: 4 };
-function requestAnimationFrame(fn) { return setTimeout(fn, 0); }
-function getComputedStyle() { return { top: "128px" }; }
-document.createTreeWalker = function (root) {
-  var found = [];
-  DOM.walk(root, function (n) { if (n.nodeType === 3) found.push(n); });
-  var at = -1;
-  return { currentNode: null, nextNode: function () { at += 1; this.currentNode = found[at] || null; return !!found[at]; } };
-};
-var proto = Object.getPrototypeOf(document.createElement("i"));
-proto.replaceChild = function (made, old) { this.insertBefore(made, old); this.removeChild(old); return old; };
+// text, an object with a `length`, or the name `__proto__`.
 
 var STORED = (function () {
   var bad = HOSTILE.text;

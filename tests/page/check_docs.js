@@ -1,19 +1,6 @@
 // world: kit.js core.js reader.js docview.js docs.js start.js page/every_kind.js
 // The Docs view's checks: the tree, the landing page, the reader with its rail, the panel over the dashboard, the kit's
 // file addresses, every kind of name a file's text links, searching the text, the week's changes, and the hostile draw.
-// What the stand-in document lacks and the reader asks for.
-var scrollY = 0;
-var NodeFilter = { SHOW_TEXT: 4 };
-function requestAnimationFrame(fn) { return setTimeout(fn, 0); }
-function getComputedStyle() { return { top: "128px" }; }
-document.createTreeWalker = function (root) {
-  var found = [];
-  DOM.walk(root, function (n) { if (n.nodeType === 3) found.push(n); });
-  var at = -1;
-  return { currentNode: null, nextNode: function () { at += 1; this.currentNode = found[at] || null; return !!found[at]; } };
-};
-var proto = Object.getPrototypeOf(document.createElement("i"));
-proto.replaceChild = function (made, old) { this.insertBefore(made, old); this.removeChild(old); return old; };
 // Where a link of the text lands: the views and the look-up bar that open these are not in this world.
 var LANDED = [];
 function openTask(id) { LANDED.push("task " + id); }

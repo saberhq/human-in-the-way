@@ -119,7 +119,8 @@ class Counting(FileCase):
             handle.write(lines(said("b", usage=(1, 0, 0, 1))))
         with mock.patch.object(records.os, "pread", wraps=os.pread) as reads:
             found.feed(fd, ROOT)
-        self.assertTrue(all(args[0][2] >= first for args in reads.call_args_list))
+        before = [args[0][1:] for args in reads.call_args_list if args[0][2] < first]
+        self.assertEqual(before, [(records.COUNT_MARK, first - records.COUNT_MARK)])
         self.assertEqual(found.counts()["total"], 4)
 
     def test_a_half_written_last_line_waits_for_its_newline(self):
@@ -165,6 +166,26 @@ class Counting(FileCase):
         self.addCleanup(os.close, fd)
         found.feed(fd, ROOT)
         self.assertEqual(found.counts()["total"], 1)
+
+    def test_a_file_rewritten_in_place_to_the_same_size_is_read_again_from_its_start(self):
+        before, after = lines(said("a", usage=(5, 0, 0, 5))), lines(said("b", usage=(1, 0, 0, 0)))
+        self.assertEqual(len(before), len(after))
+        path = self.write(before)
+        fd = self.fd(path)
+        found = records.Counts(own=True)
+        found.feed(fd, ROOT)
+        path.write_bytes(after)
+        found.feed(fd, ROOT)
+        self.assertEqual(found.counts()["total"], 1)
+
+    def test_a_file_rewritten_in_place_and_longer_is_read_again_from_its_start(self):
+        path = self.write(lines(said("a", usage=(5, 0, 0, 5))))
+        fd = self.fd(path)
+        found = records.Counts(own=True)
+        found.feed(fd, ROOT)
+        path.write_bytes(lines(said("b", usage=(1, 0, 0, 0)), said("c", usage=(2, 0, 0, 0))))
+        found.feed(fd, ROOT)
+        self.assertEqual(found.counts()["total"], 3)
 
     def test_files_read_and_changed_carry_numbers_and_never_text(self):
         data = lines(

@@ -1,6 +1,8 @@
-# human-in-the-way
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg"><img alt="human-in-the-way" src="docs/images/wordmark-light.svg"></picture>
 
 **Run many AI coding sessions on one project, and stay the one who decides.**
+
+Created by [Saber Hafezqorani](https://saberh.com)
 
 human-in-the-way is a kit for one person who runs several Claude Code sessions on one large project of their own: a
 thesis, a research paper, a codebase, a data analysis, a book. It makes each piece of work a file that a new session

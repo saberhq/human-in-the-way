@@ -324,6 +324,19 @@ class Wording(unittest.TestCase):
             self.assertEqual((ROOT / "docs" / "images" / name).read_bytes()[:8], b"\x89PNG\r\n\x1a\n", name)
         self.assertRegex(text(README), r"\]\(https://[a-z.]+/[a-z/-]*posts/[a-z-]+/\)")
 
+    def test_the_readme_opens_with_the_wordmark_for_both_themes_drawn_as_outlines(self):
+        first = text(README).split("\n")[0]
+        self.assertTrue(first.startswith("<picture>") and first.endswith("</picture>"), first)
+        self.assertIn('media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg"', first)
+        self.assertIn('src="docs/images/wordmark-light.svg"', first)
+        self.assertRegex(first, r'<img alt="[a-z-]+" ')
+        marks = [text(ROOT / "docs" / "images" / name) for name in ("wordmark-dark.svg", "wordmark-light.svg")]
+        for mark in marks:
+            self.assertTrue(mark.startswith('<svg xmlns="http://www.w3.org/2000/svg" '))
+            for part in ("<text", "font-family", "<style", "<script", "<image", "href"):
+                self.assertNotIn(part, mark)
+        self.assertNotEqual(marks[0], marks[1])
+
     def test_the_changelog_holds_one_entry_headed_by_the_version_and_its_date_of_thirteen_lines_at_most(self):
         body = text(ROOT / "CHANGELOG.md")
         entries = re.findall(r"(?m)^## (.+)$", body)

@@ -42,6 +42,8 @@ SERVER_HTML = re.compile(r"\.html\b(?!\s*\()")
 STORAGE_KEY = re.compile(r"localStorage\.(?:get|set|remove)Item\(\s*([^,)]+)")
 WORLD = re.compile(r"^// world:((?:\s+(?:page/)?[\w.-]+\.js)+)\s*$")
 LITERAL = re.compile(r"\"((?:[^\"\\\n]|\\.)*)\"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`")
+# node has no `print`: the checks' lines go to its console instead.
+PRINT = 'var print = typeof print === "function" ? print : function (line) { console.log(String(line)); };\n'
 RUN_WORLDS = """
 var PAGE_DONE = PAGE_WORLDS.reduce(function (done, world) {
   return done.then(function (failed) {
@@ -124,8 +126,8 @@ def build_script() -> str:
     if not fixtures:
         raise AssertionError("found no fixture under %s" % API)
     all_worlds = ",\n".join(world(names, checks) for names, checks in ready_worlds())
-    return "var FIXTURES = %s;\nvar PAGE_HTML = %s;\nvar PAGE_WORLDS = [\n%s\n];\n%s" % (
-        json.dumps(fixtures, ensure_ascii=False), json.dumps(page(), ensure_ascii=False), all_worlds, RUN_WORLDS)
+    return "%svar FIXTURES = %s;\nvar PAGE_HTML = %s;\nvar PAGE_WORLDS = [\n%s\n];\n%s" % (
+        PRINT, json.dumps(fixtures, ensure_ascii=False), json.dumps(page(), ensure_ascii=False), all_worlds, RUN_WORLDS)
 
 
 def engine() -> List[str]:
@@ -364,6 +366,7 @@ class ThePageDraws(unittest.TestCase):
         output = done.stdout.decode("utf-8", "replace")
         lines = [line for line in output.splitlines() if line.strip()]
         self.assertTrue(lines, "the engine printed nothing")
+        self.assertEqual(done.returncode, 0, output)
         failures = [line for line in lines if line.startswith("FAIL")]
         self.assertEqual(failures, [], output)
         summaries = [line for line in lines if re.match(r"^(?:ok|failed) \d+$", line)]

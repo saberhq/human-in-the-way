@@ -227,6 +227,7 @@ var DOM = (function () {
     this.detach(child);
     return child;
   };
+  Element.prototype.replaceChild = function (made, old) { this.insertBefore(made, old); this.removeChild(old); return old; };
   Element.prototype.remove = function () { if (this.parentNode && this.parentNode.removeChild) this.parentNode.removeChild(this); };
   Element.prototype.contains = function (other) {
     for (var n = other; n; n = n.parentNode) if (n === this) return true;
@@ -524,6 +525,12 @@ var DOM = (function () {
     addEventListener: function (type, fn, capture) { document.listeners.add(type, fn, capture); },
     removeEventListener: function (type, fn) { document.listeners.remove(type, fn); },
     execCommand: function () { return false; },
+    createTreeWalker: function (root) {
+      var found = [];
+      walk(root, function (n) { if (n.nodeType === 3) found.push(n); });
+      var at = -1;
+      return { currentNode: null, nextNode: function () { at += 1; this.currentNode = found[at] || null; return !!found[at]; } };
+    },
     write: function () { throw new Error("the stand-in refuses document.write"); }
   };
   documentElement.parentNode = document;
@@ -655,10 +662,13 @@ var DOM = (function () {
       timers = timers.filter(function (t) { return t.id !== id; });
     },
     scrollTo: function (x, y) {
-      window.scrollY = window.pageYOffset = typeof y === "number" ? y : x && typeof x.top === "number" ? x.top : 0;
+      window.scrollY = window.pageYOffset = scrollY = typeof y === "number" ? y : x && typeof x.top === "number" ? x.top : 0;
     },
     scrollY: 0,
     pageYOffset: 0,
+    requestAnimationFrame: function (fn) { return window.setTimeout(fn, 0); },
+    getComputedStyle: function () { return { top: "128px" }; },
+    NodeFilter: { SHOW_TEXT: 4 },
     history: {
       state: null,
       replaced: 0,
@@ -752,6 +762,10 @@ var clearTimeout = window.clearTimeout;
 var setInterval = window.setInterval;
 var clearInterval = window.clearInterval;
 var addEventListener = window.addEventListener;
+var scrollY = window.scrollY;
+var requestAnimationFrame = window.requestAnimationFrame;
+var getComputedStyle = window.getComputedStyle;
+var NodeFilter = window.NodeFilter;
 var Event = DOM.Event;
 var console = { log: function () {}, error: function (e) { DOM.errors.push(String(e && e.stack || e)); } };
 

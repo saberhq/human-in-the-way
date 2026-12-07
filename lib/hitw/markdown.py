@@ -365,7 +365,7 @@ def _classify(dest: str) -> Tuple[str, str]:
         return _REFUSED, ""
     if target.startswith("/"):
         return _REFUSED, ""
-    head = re.split(r"[/?#]", target, 1)[0]
+    head = re.split(r"[/?#]", target, maxsplit=1)[0]
     if ":" in head:
         return _REFUSED, ""
     return _RELATIVE, target
@@ -392,7 +392,7 @@ def _with_anchor(target: str) -> str:
 
 
 def _is_picture(target: str) -> bool:
-    return re.split(r"[?#]", target, 1)[0].lower().endswith(PICTURE_TYPES)
+    return re.split(r"[?#]", target, maxsplit=1)[0].lower().endswith(PICTURE_TYPES)
 
 
 def _kind_of(char: str) -> str:
@@ -1271,7 +1271,7 @@ class _Inline:
         if sort == _OUTSIDE:
             return self.named(address, _esc(label or address))
         if sort == _RELATIVE and _is_picture(address):
-            path = re.split(r"#", address, 1)[0]
+            path = re.split(r"#", address, maxsplit=1)[0]
             found = self.page.resolve(PICTURE, path, PICTURE_PREFIX)
             if found:
                 attrs = {"src": found, "alt": label}

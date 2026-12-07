@@ -98,6 +98,12 @@ def load(raw: bytes) -> Optional[dict]:
     return record if isinstance(record, dict) else None
 
 
+def _mark(fd: int, end: int) -> bytes:
+    """The COUNT_MARK bytes just before `end`; another file under the same inode and size shows here."""
+    size = min(COUNT_MARK, end)
+    return os.pread(fd, size, end - size)
+
+
 # ---------------------------------------------------------------- the counts
 
 class Counts:
@@ -107,6 +113,7 @@ class Counts:
         self.own = own
         self.ident: Optional[Tuple[int, int]] = None
         self.seen = 0
+        self.mark = b""
         self.skipping = False
         self.skipped_lines = 0
         self.context = 0
@@ -132,7 +139,7 @@ class Counts:
         half-written last line left for the next look."""
         info = os.fstat(fd)
         ident = (info.st_dev, info.st_ino)
-        if ident != self.ident or info.st_size < self.seen:
+        if ident != self.ident or info.st_size < self.seen or _mark(fd, self.seen) != self.mark:
             self.start_over(ident)
         size, budget = info.st_size, PASS_BYTES
         while self.seen < size and budget > 0:
@@ -161,6 +168,7 @@ class Counts:
                 self.skipping = not whole
             else:
                 self.line(line, root)
+        self.mark = _mark(fd, self.seen)
 
     def line(self, raw: bytes, root: str) -> None:
         if not any(word in raw for word in _WANTED):
@@ -574,11 +582,11 @@ def count(fd: int, root: str, end: Optional[int]) -> Optional[int]:
     key = (info.st_dev, info.st_ino)
     with _counting:
         start, n, mark = _counted.get(key, (0, 0, b""))
-        if start > end or os.pread(fd, len(mark), start - len(mark)) != mark:
+        if start > end or _mark(fd, start) != mark:
             start, n = 0, 0
         n += _count_range(fd, root, start, end)
         _counted.pop(key, None)
-        _counted[key] = (end, n, os.pread(fd, min(COUNT_MARK, end), end - min(COUNT_MARK, end)))
+        _counted[key] = (end, n, _mark(fd, end))
         while len(_counted) > COUNT_FILES:
             _counted.pop(next(iter(_counted)))
     return n

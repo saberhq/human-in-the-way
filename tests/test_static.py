@@ -54,6 +54,8 @@ NEWER_ATTRIBUTES = {
 }
 NEWER_MODULES = frozenset({"tomllib", "wsgiref.types"})
 NEWER_KEYWORDS = {"zip": {"strict"}, "dataclass": {"slots", "kw_only", "match_args"}}
+# Functions of re that newer Pythons warn about when more arguments than these are given by position.
+RE_POSITIONAL = {"split": 2, "sub": 3, "subn": 3}
 TYPE_NAMES = frozenset({"None", "int", "str", "float", "bool", "bytes", "list", "dict", "set", "tuple", "type",
                         "object", "frozenset", "complex"})
 
@@ -237,6 +239,18 @@ def newer_findings(path: Path, tree: ast.AST) -> List[str]:
     return found
 
 
+def positional_findings(path: Path, tree: ast.AST) -> List[str]:
+    found = []
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and isinstance(node.func.value, ast.Name) and node.func.value.id == "re"
+                and len(node.args) > RE_POSITIONAL.get(node.func.attr, len(node.args))):
+            found.append("%s: re.%s with an argument by position past the %s" % (
+                where(path, node.lineno), node.func.attr, "pattern and string" if node.func.attr == "split"
+                else "pattern, replacement and string"))
+    return found
+
+
 def shell_findings(path: Path) -> List[str]:
     """A line of a shell script, outside its comments, that runs a network client or eval."""
     found = []
@@ -349,6 +363,14 @@ class Python39(unittest.TestCase):
             found += newer_findings(path, parse(path))
         self.assertEqual(found, [])
 
+    def test_lib_and_tools_give_re_counts_and_flags_by_keyword(self):
+        files = python_files(LIB, TOOLS)
+        self.assertTrue(files, "found no Python file under lib/ or tools/")
+        found = []
+        for path in files:
+            found += positional_findings(path, parse(path))
+        self.assertEqual(found, [])
+
 
 # ---------------------------------------------------------------- the checks themselves catch what they must
 
@@ -405,6 +427,15 @@ class TheChecksCatchPlantedCode(unittest.TestCase):
                        "import itertools\nitertools.pairwise(x)\n", "n.bit_count()\n"):
             with self.subTest(source=source):
                 self.assertTrue(newer_findings(FAKE, _tree(source)), source)
+
+    def test_a_count_or_flags_given_to_re_by_position_is_caught_and_by_keyword_is_not(self):
+        for source in ("import re\nre.split(',', s, 1)\n", "import re\nre.sub('a', 'b', s, 1)\n",
+                       "import re\nre.subn('a', 'b', s, 0, re.I)\n"):
+            with self.subTest(source=source):
+                self.assertTrue(positional_findings(FAKE, _tree(source)), source)
+        source = ("import re\nre.split(',', s, maxsplit=1)\nre.sub('a', 'b', s, count=1)\n"
+                  "re.compile('a').split(s, 1)\n")
+        self.assertEqual(positional_findings(FAKE, _tree(source)), [])
 
     def test_a_match_statement_or_an_exception_group_does_not_parse_as_3_9(self):
         for source in ("match x:\n    case 1:\n        pass\n", "try:\n    pass\nexcept* ValueError:\n    pass\n"):

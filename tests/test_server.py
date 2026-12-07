@@ -1125,6 +1125,21 @@ class Staying(ServerCase):
         self.assertTrue(answer.startswith(b"HTTP/1.0 403"), answer[:40])
         self.assertIn(b"Content-Security-Policy", answer)
 
+    def test_a_request_without_a_version_is_refused_as_a_bad_host_even_with_a_host_line_after_it(self):
+        raw = socket.create_connection((server.ADDRESS, self.dash.port), timeout=5)
+        self.addCleanup(raw.close)
+        raw.sendall(b"GET /\r\nHost: 127.0.0.1:%d\r\n\r\n" % self.dash.port)
+        answer = b""
+        while True:
+            got = raw.recv(4096)
+            if not got:
+                break
+            answer += got
+        head, _, body = answer.partition(b"\r\n\r\n")
+        self.assertTrue(head.startswith(b"HTTP/1.0 403"), head[:40])
+        self.assertIn(b"Content-Security-Policy", head)
+        self.assertEqual(json.loads(body.decode("ascii")), {"ok": False, "error": server.BAD_HOST})
+
 
 class PersonsWords(unittest.TestCase):
     """S16 and S18, the server's half: the two writers for the person are called from the write handlers only."""

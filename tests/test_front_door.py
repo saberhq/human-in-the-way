@@ -52,22 +52,27 @@ def kit_path(span):
 
 
 def outside():
-    """The two addresses outside the repository that the README links: the page of the project the kit came out of,
-    and under it the post on why the kit is set up as it is. Shortest first."""
+    """The three addresses outside the repository that the README links, shortest first: its author's site, under
+    it the page of the project the kit came out of, and under that the post on why the kit is set up as it is."""
     found = sorted({address for address in re.findall(r"\]\((https?://[^)\s]+)\)", text("README.md"))
                     if not address.startswith(manifest()["repository"])}, key=len)
-    assert len(found) == 2 and found[1].startswith(found[0]), found
+    assert len(found) == 3 and found[1].startswith(found[0]) and found[2].startswith(found[1]), found
     return found
+
+
+def author():
+    """The site of the kit's author, which only the README links, in its line of credit."""
+    return outside()[0]
 
 
 def project():
     """The page of the project the kit came out of, which only the README links."""
-    return outside()[0]
+    return outside()[1]
 
 
 def post():
     """The one address outside the repository that an agent's files may name: the post the README links."""
-    return outside()[1]
+    return outside()[2]
 
 
 def llms_links():
@@ -177,6 +182,17 @@ class LinksAndPaths(unittest.TestCase):
         self.assertIn("[research project](%s)" % project(), readme)
         for name in FILES:
             self.assertNotIn("(%s)" % project(), text(name), name)
+
+    def test_the_readme_credits_its_author_in_one_line_under_the_opening_sentence(self):
+        lines = text("README.md").split("\n")
+        credit = [number for number, line in enumerate(lines) if line.startswith("Created by ")]
+        self.assertEqual(len(credit), 1)
+        self.assertLess(credit[0], 8)
+        found = re.fullmatch(r"Created by \[(\S+ \S+)\]\((\S+)\)", lines[credit[0]])
+        self.assertTrue(found, lines[credit[0]])
+        self.assertEqual(found.group(2), author())
+        for name in FILES:
+            self.assertNotIn("(%s)" % author(), text(name), name)
 
     def test_the_post_is_named_as_background_and_never_as_a_step_of_setup(self):
         self.assertIn("(%s)" % post(), text("README.md"))

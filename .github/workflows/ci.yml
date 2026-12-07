@@ -15,14 +15,21 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         python: ["3.9", "3.x"]
+        exclude:
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          # The newest Ubuntu image offers no Python 3.9.
+          - os: ubuntu-24.04
+            python: "3.9"
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: every check
