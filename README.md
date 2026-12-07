@@ -12,8 +12,8 @@ accept.
 
 Several AI sessions on one project sound like a team. In practice you become their inbox: each one wants a reminder
 of what it was doing, a decision or a yes, and your day goes to reading and approving. This kit is the way of working
-that turned that around during a three-month research project that one person ran with Claude Code, so that the
-sessions report to you and not the other way round. The post
+that turned that around during a three-month research project I worked on as a one-person team with Claude Code, so
+that the sessions report to you and not the other way round. The post
 [Human in the way](https://saberh.com/sidechain/posts/human-in-the-way/) tells that story, and
 [why it is set up this way](docs/why.md) gives the reason behind each piece.
 
