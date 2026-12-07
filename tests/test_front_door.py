@@ -51,13 +51,23 @@ def kit_path(span):
     return ROOT / span.rstrip("/")
 
 
+def outside():
+    """The two addresses outside the repository that the README links: the page of the project the kit came out of,
+    and under it the post on why the kit is set up as it is. Shortest first."""
+    found = sorted({address for address in re.findall(r"\]\((https?://[^)\s]+)\)", text("README.md"))
+                    if not address.startswith(manifest()["repository"])}, key=len)
+    assert len(found) == 2 and found[1].startswith(found[0]), found
+    return found
+
+
+def project():
+    """The page of the project the kit came out of, which only the README links."""
+    return outside()[0]
+
+
 def post():
-    """The one address outside the repository that these files may name: the post the README links, on why the kit
-    is set up as it is."""
-    outside = [address for address in re.findall(r"\]\((https?://[^)\s]+)\)", text("README.md"))
-               if not address.startswith(manifest()["repository"])]
-    assert len(outside) == 1, outside
-    return outside[0]
+    """The one address outside the repository that an agent's files may name: the post the README links."""
+    return outside()[1]
 
 
 def llms_links():
@@ -160,6 +170,13 @@ class LinksAndPaths(unittest.TestCase):
                 self.assertTrue(address.startswith(repository) or address.startswith(raw), "%s: %s" % (name, address))
         self.assertGreater(seen, 2)
         self.assertEqual(named, ["AGENTS.md", "llms.txt"])
+
+    def test_the_project_the_kit_came_out_of_is_linked_once_and_only_in_the_readme(self):
+        readme = text("README.md")
+        self.assertEqual(readme.count("(%s)" % project()), 1)
+        self.assertIn("[research project](%s)" % project(), readme)
+        for name in FILES:
+            self.assertNotIn("(%s)" % project(), text(name), name)
 
     def test_the_post_is_named_as_background_and_never_as_a_step_of_setup(self):
         self.assertIn("(%s)" % post(), text("README.md"))
