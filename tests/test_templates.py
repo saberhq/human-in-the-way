@@ -100,8 +100,8 @@ def rule_numbers(block):
 
 def git(cwd, *args, check=True):
     env = support.clean_env(GIT_CONFIG_NOSYSTEM="1", HOME=str(cwd))
-    command = ["git", "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false",
-               "-c", "core.hooksPath=.git/hooks", "-c", "user.name=Test Person",
+    command = ["git", "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false", "-c", "maintenance.auto=false",
+               "-c", "gc.auto=0", "-c", "core.hooksPath=.git/hooks", "-c", "user.name=Test Person",
                "-c", "user.email=test@example.com"] + list(args)
     return subprocess.run(command, cwd=str(cwd), env=env, capture_output=True, text=True, check=check, timeout=30)
 

@@ -625,7 +625,7 @@ class FiftyWritersAndATidy(support.ProjectCase):
     WRITER = (
         "import sys; sys.path.insert(0, sys.argv[1])\n"
         "from hitw import asks, sessions, store\n"
-        "with store.Ledger(sys.argv[2]) as led, led.lock():\n"
+        "with store.Ledger(sys.argv[2]) as led, led.lock(seconds=90):\n"
         "    if sys.argv[3] == 'tidy':\n"
         "        print(sessions.tidy(led))\n"
         "    else:\n"

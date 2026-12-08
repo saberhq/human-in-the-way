@@ -200,7 +200,7 @@ class Project:
                 real = paths.inside(self.root, rel)
                 if real is None or _has_dot_part(rel) or not self.plain(rel, real):
                     found.append((rel, None, NOT_ALLOWED))
-                elif not real.is_dir():
+                elif not os.path.isdir(real):
                     found.append((rel, None, NOT_FOUND))
                 elif all(real != seen for _, seen, _ in found):
                     found.append((rel, real, None))
@@ -240,7 +240,7 @@ class Project:
             return OUTSIDE, norm, None
         if not any(folder in real.parents for _, folder in self.folders()):
             return OUTSIDE, norm, None
-        if not real.is_file() or not self.exact(real):
+        if not os.path.isfile(real) or not self.exact(real):
             return MISSING, norm, None
         return OK, norm, real
 
