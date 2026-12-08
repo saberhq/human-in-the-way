@@ -128,7 +128,7 @@ def hook_root(environ: Optional[Mapping[str, str]] = None) -> Optional[Path]:
     if not text or "\x00" in text or not os.path.isabs(text):
         return None
     path = Path(text)
-    return path if path.is_dir() else None
+    return path if os.path.isdir(path) else None
 
 
 def find_root(start: Optional[os.PathLike] = None) -> Optional[Path]:

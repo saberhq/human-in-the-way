@@ -641,7 +641,7 @@ def adds(root: os.PathLike, piece: str, cfg: config.Config,
             left.append((target, OUTSIDE))
             continue
         source = (paths.plugin_root() / str(item.get("from", ""))).resolve()
-        if templates not in source.parents or not source.is_file():
+        if templates not in source.parents or not os.path.isfile(source):
             left.append((target, BAD_TEMPLATE))
             continue
         marker = item.get("marker")

@@ -56,6 +56,8 @@ NEWER_MODULES = frozenset({"tomllib", "wsgiref.types"})
 NEWER_KEYWORDS = {"zip": {"strict"}, "dataclass": {"slots", "kw_only", "match_args"}}
 # Functions of re that newer Pythons warn about when more arguments than these are given by position.
 RE_POSITIONAL = {"split": 2, "sub": 3, "subn": 3}
+# A path's own checks, which on Python 3.9 raise on some errors where os.path's answer False.
+PATH_CHECKS = {"exists": "exists", "is_dir": "isdir", "is_file": "isfile", "is_symlink": "islink"}
 TYPE_NAMES = frozenset({"None", "int", "str", "float", "bool", "bytes", "list", "dict", "set", "tuple", "type",
                         "object", "frozenset", "complex"})
 
@@ -251,6 +253,16 @@ def positional_findings(path: Path, tree: ast.AST) -> List[str]:
     return found
 
 
+def path_check_findings(path: Path, tree: ast.AST) -> List[str]:
+    found = []
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in PATH_CHECKS
+                and not node.args and not node.keywords):
+            found.append("%s: .%s() in place of os.path.%s()" % (
+                where(path, node.lineno), node.func.attr, PATH_CHECKS[node.func.attr]))
+    return found
+
+
 def shell_findings(path: Path) -> List[str]:
     """A line of a shell script, outside its comments, that runs a network client or eval."""
     found = []
@@ -363,6 +375,14 @@ class Python39(unittest.TestCase):
             found += newer_findings(path, parse(path))
         self.assertEqual(found, [])
 
+    def test_lib_checks_a_path_through_os_path(self):
+        files = python_files(LIB)
+        self.assertTrue(files, "found no Python file under lib/")
+        found = []
+        for path in files:
+            found += path_check_findings(path, parse(path))
+        self.assertEqual(found, [])
+
     def test_lib_and_tools_give_re_counts_and_flags_by_keyword(self):
         files = python_files(LIB, TOOLS)
         self.assertTrue(files, "found no Python file under lib/ or tools/")
@@ -427,6 +447,14 @@ class TheChecksCatchPlantedCode(unittest.TestCase):
                        "import itertools\nitertools.pairwise(x)\n", "n.bit_count()\n"):
             with self.subTest(source=source):
                 self.assertTrue(newer_findings(FAKE, _tree(source)), source)
+
+    def test_a_paths_own_check_is_caught_and_os_paths_and_a_folder_entrys_are_not(self):
+        for source in ("p.is_file()\n", "Path(x).is_dir()\n", "if not p.exists(): pass\n", "p.is_symlink()\n"):
+            with self.subTest(source=source):
+                self.assertTrue(path_check_findings(FAKE, _tree(source)), source)
+        source = ("os.path.isfile(p)\nos.path.exists(p)\nos.path.isdir(p)\nos.path.islink(p)\n"
+                  "entry.is_dir(follow_symlinks=False)\n")
+        self.assertEqual(path_check_findings(FAKE, _tree(source)), [])
 
     def test_a_count_or_flags_given_to_re_by_position_is_caught_and_by_keyword_is_not(self):
         for source in ("import re\nre.split(',', s, 1)\n", "import re\nre.sub('a', 'b', s, 1)\n",

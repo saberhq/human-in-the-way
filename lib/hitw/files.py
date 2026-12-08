@@ -224,7 +224,7 @@ def _real_file(root: Path, full: Path) -> Optional[Path]:
     except ValueError:
         return None
     real = paths.inside(root, Path(rel).as_posix())
-    if real is None or not real.is_file():
+    if real is None or not os.path.isfile(real):
         return None
     return real
 
@@ -360,7 +360,7 @@ def folder(root: os.PathLike, cfg: object, key: str, pattern: Pattern[str]) -> F
         return out
     out.rel, out.path = rel.rstrip("/"), path
     out.confine = getattr(cfg, "confine", None)
-    if not path.is_dir():
+    if not os.path.isdir(path):
         out.reason = MISSING_FOLDER
         return out
     try:
@@ -411,7 +411,7 @@ def ensure_folder(root: os.PathLike, cfg: object, key: str) -> Tuple[Optional[Pa
     path = cfg.folder(root, key)
     if path is None:
         return None, NO_FOLDER
-    if not path.exists():
+    if not os.path.exists(path):
         try:
             path.mkdir(parents=True, exist_ok=True)
         except OSError:
@@ -419,6 +419,6 @@ def ensure_folder(root: os.PathLike, cfg: object, key: str) -> Tuple[Optional[Pa
         path = cfg.folder(root, key)
         if path is None:
             return None, NO_FOLDER
-    if not path.is_dir():
+    if not os.path.isdir(path):
         return None, MISSING_FOLDER
     return path, ""
