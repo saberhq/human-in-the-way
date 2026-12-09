@@ -1,6 +1,6 @@
 {
   "name": "human-in-the-way",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "For one person directing many Claude Code sessions: each session ends its work with a three-line report, a hook files it in a local ledger of questions, and a local dashboard shows what needs you. No network, no telemetry; it reads Claude Code's own files only where you turn that on.",
   "author": {
     "name": "Saber HQ",

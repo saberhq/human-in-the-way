@@ -1961,7 +1961,7 @@ class Browsers(ServerCase):
 
     def test_the_ready_file_names_the_process_and_port_and_goes_at_the_stop(self):
         ready = self.run_dir / paths.RUN_READY
-        self.assertTrue(self.wait_for(ready.exists))
+        self.assertTrue(self.wait_for(lambda: os.path.isfile(ready) and ready.read_text() != ""))
         self.assertEqual(ready.read_text(), "%d %d\n" % (os.getpid(), self.dash.port))
         self.assertEqual(stat.S_IMODE(os.lstat(ready).st_mode), 0o600)
         self.assertEqual(service.ready_port(self.root), self.dash.port)

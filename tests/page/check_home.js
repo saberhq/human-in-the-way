@@ -203,13 +203,13 @@ var PAGE_DONE = (function () {
     await refresh(true);
     var said = kitLines();
     check("a project set up with an older kit is one line under kit, with both versions and /setup",
-      said.length === 1 && /set up with the kit's 0\.0\.9, older than the installed 0\.1\.0/.test(said[0]) &&
+      said.length === 1 && said[0].indexOf("set up with the kit's 0.0.9, older than the installed " + FIXTURES["state.json"].kit.version) >= 0 &&
       /\/setup in a session/.test(said[0]) && text(all("#flags-rows .chk")[0]) === "kit", said.join(" | "));
     DOM.routes["/api/state"] = kitState({ project_version: "0.2.0", ahead: true, old: true, age_days: 400 });
     await refresh(true);
     said = kitLines();
     check("a newer project and an old kit are a line each, the age in months, each saying how to update",
-      said.length === 2 && /newer than the installed 0\.1\.0/.test(said[0]) &&
+      said.length === 2 && said[0].indexOf("newer than the installed " + FIXTURES["state.json"].kit.version) >= 0 &&
       /released 13 months ago, and it never checks for newer releases itself/.test(said[1]) &&
       said.every(function (line) { return /--version shows how to update the plugin/.test(line); }), said.join(" | "));
     DOM.routes["/api/state"] = kitState({ project_version: '0.2.0"><img src=x onerror=alert(1)>', ahead: true,

@@ -21,15 +21,15 @@
     "skipped_lines": 0
   },
   "kit": {
-    "version": "0.1.0",
-    "released": "2026-12-07",
-    "project_version": "0.1.0",
+    "version": "0.1.1",
+    "released": "2026-12-08",
+    "project_version": "0.1.1",
     "behind": false,
     "ahead": false,
     "old": false,
     "age_days": null,
     "sentences": [],
-    "release_url": "https://github.com/saberhq/human-in-the-way/releases/tag/v0.1.0",
+    "release_url": "https://github.com/saberhq/human-in-the-way/releases/tag/v0.1.1",
     "releases_url": "https://github.com/saberhq/human-in-the-way/releases"
   },
   "sessions": [

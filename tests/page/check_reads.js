@@ -321,7 +321,7 @@ var PAGE_DONE = (function () {
     check("the footer draws the repository's cells and the usage, in that order among the kit's own, and the kit's version last",
       cells().join("|") === "street-trees=6 pieces on|repo main=2 to push · 4 changed|last commit=" +
         text(cellOf("last commit").querySelector(".fv")) + "|commits=52|sessions=5 · 2 need you|questions=6 · 2 blocking|" +
-        "tasks=7 open · 3 p1|ideas=10 · 2 testing|usage=5h34%7d62%|kit=v0.1.0",
+        "tasks=7 open · 3 p1|ideas=10 · 2 testing|usage=5h34%7d62%|kit=v" + FIXTURES["state.reads.json"].kit.version,
       cells().join("|"));
     check("the last commit cell gives its time, short id and subject, the whole of it on the hover",
       /4be1c07 Add the drift rule for sun-struck mounts$/.test(text(cellOf("last commit").querySelector(".fv"))) &&

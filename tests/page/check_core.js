@@ -113,7 +113,7 @@ var PAGE_DONE = (function () {
       return c.querySelector(".fk").textContent + "=" + c.querySelector(".fv").textContent;
     });
     check("the footer names the project and counts its pieces, the sessions, the questions, the open tasks and the ideas, and ends with the kit's version",
-      cells.join("|") === "street-trees=6 pieces on|sessions=5 · 2 need you|questions=6 · 2 blocking|tasks=7 open · 3 p1|ideas=10 · 2 testing|kit=v0.1.0",
+      cells.join("|") === "street-trees=6 pieces on|sessions=5 · 2 need you|questions=6 · 2 blocking|tasks=7 open · 3 p1|ideas=10 · 2 testing|kit=v" + FIXTURES["state.json"].kit.version,
       cells.join("|"));
     check("the footer draws no cell of this machine's choices", foot.querySelectorAll(".fc").every(function (c) {
       return ["address", "sign-in", "session detail", "choices"].indexOf(c.querySelector(".fk").textContent) < 0; }) &&
